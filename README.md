@@ -17,15 +17,14 @@ This repository contains an exact algebraic description of the constant and of t
 Put $(m,h,e)=(n,2,0)$ for the first class and $(\lfloor n/2\rfloor,4,n\bmod2)$ for the second. For a monic polynomial $Q$ of degree $m\ge1$ let
 
 ```math
-F=t^k(t-1)^{2e}Q^h
+F(t)=t^k(t-1)^{2e}Q(t)^h
 ```
 
 ```math
-D=kQ+htQ'\quad\text{if } e=0
-```
-
-```math
-D=\bigl((k+2)t-k\bigr)Q+ht(t-1)Q'\quad\text{if } e=1
+D(t)=\begin{cases}
+kQ(t)+htQ'(t) & \text{if } e=0 \cr
+((k+2)t-k)Q(t)+ht(t-1)Q'(t) & \text{if } e=1
+\end{cases}
 ```
 
 and divide with remainder: $F=D^2H+R$. Then $D$ divides $R'$.
