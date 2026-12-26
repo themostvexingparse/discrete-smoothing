@@ -1,0 +1,1578 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{placeins}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\usepackage{etoolbox}
+\usepackage{enumitem}
+\allowdisplaybreaks[1]
+
+% ---------------------------------------------------------------- layout only
+% Lines and paragraphs: room for formulas within the text, and always a gap between a tall formula and its neighbours.
+\linespread{1.19}
+\setlength{\emergencystretch}{3em}
+\AtBeginDocument{%
+  \setlength{\lineskiplimit}{1pt}\setlength{\lineskip}{2.5pt}\setlength{\jot}{7pt}%
+  \setlength{\parindent}{0pt}\setlength{\parskip}{6pt plus 2pt minus 1pt}%
+  \setlength{\abovedisplayskip}{9pt plus 3pt minus 3pt}\setlength{\belowdisplayskip}{9pt plus 3pt minus 3pt}%
+  \setlength{\abovedisplayshortskip}{5pt plus 2pt}\setlength{\belowdisplayshortskip}{7pt plus 2pt minus 2pt}}
+\setlist{itemsep=5pt, topsep=4pt, parsep=3pt, leftmargin=2.2em, listparindent=0pt}
+\setlist[enumerate]{label=\textbf{\textup{(\arabic*)}}}
+
+% Pages: no single lines at the top or bottom, no stretched pages.
+\widowpenalty=10000 \clubpenalty=10000 \displaywidowpenalty=5000 \raggedbottom
+
+% Headings: bold, on the left.
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{-22pt plus -6pt minus -3pt}{4pt}{\normalfont\large\bfseries\boldmath\raggedright}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{-15pt plus -4pt minus -2pt}{2pt}{\normalfont\normalsize\bfseries\boldmath\raggedright}}
+\renewcommand{\@secnumfont}{\bfseries}
+\renewcommand{\@captionheadfont}{\bfseries}
+% The same distance before and after a theorem.
+\def\thm@space@setup{\thm@preskip=10pt plus 3pt minus 1pt \thm@postskip=\thm@preskip}
+\makeatother
+
+% Steps within a proof, and the parts (1), (2), ... of a proof.
+\newcommand{\step}[1]{\par\addvspace{9pt}\noindent\textbf{\boldmath #1}\enspace\ignorespaces}
+\newcommand{\parthead}[1]{\textbf{(#1)}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+% Tables: more room between the rows.
+\renewcommand{\arraystretch}{1.15}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\F}{\mathcal{F}}
+\newcommand{\Sys}{\mathcal{S}}
+\newcommand{\sn}{\operatorname{sn}}
+\newcommand{\cn}{\operatorname{cn}}
+\newcommand{\dn}{\operatorname{dn}}
+\newcommand{\am}{\operatorname{am}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Ztwo}{\widetilde{Z2}}
+\newcommand{\Vtwo}{V2}
+
+% Names as their owners write them: amsart would print them in capitals.
+\makeatletter
+\patchcmd{\@setauthors}{\MakeUppercase{\authors}}{\authors}{}{\GenericError{}{author names: patch failed}{}{}}
+\makeatother
+
+\title[Higher-Order Discrete Smoothing]{Sharp Constants for Higher-Order Discrete Smoothing: Limits, Expansions, and Elliptic Cases}
+
+% A named human author must take responsibility for this paper. AI systems are not authors; their use is described in the disclosure below.
+\author{TODO}
+\date{26 December 2026}
+
+\begin{document}
+
+\begin{abstract}
+We consider the discrete smoothing problem of Kravitz--Steinerberger, Richardson, and Gait{\'a}n--Garz{\'o}n--Madrid: among the symmetric averaging kernels of radius $n$, with or without the condition of a non-negative Fourier transform, find the one that makes the $k$-th differences of the average smallest in $\ell^2$, and determine the sharp constant $C_{k,n,j}$.
+
+We prove that $n^k C_{k,n,j}$ converges for every order $k \ge 1$ in both classes $j = 1, 2$ (\Cref{thm:A}), with an explicit lower bound for every $n$; for $k \ge 2$ we also give explicit upper bounds, in Class~1 only from an explicit radius on. The limit is the sharp constant $E_j(k)$ of a point-evaluation problem for even entire functions of exponential type, and the two classes are linked by $E_2(k) = 2^k E_1(k/2)^2$ (\Cref{thm:B}). The extremal entire function exists, is unique, and has real simple zeros and equal peaks; for integer $k$ it is determined by $k - 1$ numbers through a second-order differential equation (\Cref{thm:C,thm:D}). For integer orders in the unrestricted class, $(n + k/2)^k C_{k,n,1}$ is an analytic function of $(2n+k)^{-2}$ for all sufficiently large $n$, with no explicit bound on how large, and we give its first four coefficients and a recursion for all of them (\Cref{thm:expansion}). For even orders $k = 2a$ with non-negative Fourier transform, even and odd radii are described by one analytic function, the square of the one for order $a$ (\Cref{thm:parity}).
+
+For the finite problem we write the equioscillation of the extremal polynomial as a polynomial system with a selection rule, at every order and radius (\Cref{thm:main-alg}); without restriction on the Fourier transform it has $k - 1$ unknowns (\Cref{cor:recurrence}). We give explicit formulas in Jacobi elliptic functions for fourth differences without restriction and eighth differences with non-negative Fourier transform (\Cref{thm:order4,thm:order8}), with the limit $(n+2)^4C_{4,n,1} \to 115.407955\ldots$, and a classification of the associated curves by genus (\Cref{prop:genus}).
+
+The description of the finite problem, the limit theorem, the link between the two classes, the theorem on the extremal function, the existence and the main properties of its $k - 1$ numbers, the bounds by Bessel functions, the expansion with all its coefficients, the parity theorem and the number of complex solutions are formally verified in Lean~4 with Mathlib. The elliptic formulas are proved by hand only; \Cref{tab:status,tab:status2} give the status of every result.
+\end{abstract}
+
+\maketitle
+
+\begin{center}
+\setlength{\fboxsep}{7pt}%
+\fbox{\parbox{0.9\textwidth}{\footnotesize
+\textbf{Use of AI.} The results, proofs, numerical experiments and formal proofs in this paper were found and written with the help of AI systems (large language models). Subtractable, a proof engine in development, was used to prove algebraic identities, inequalities and low-width special cases along the way (\Cref{sec:verification}). \Cref{tab:status,tab:status2} state for every result whether it is formally verified in Lean, proved by hand, or a numerical observation. \textbf{No human specialist has reviewed this manuscript yet.}}}
+\end{center}
+
+%=============================================================================
+\section{Introduction}\label{sec:intro}
+%=============================================================================
+
+Let $\ell^2(\Z)$ denote the real Hilbert space of square-summable sequences $f \colon \Z \to \R$ with norm $\|f\|_{\ell^2(\Z)} = \bigl(\sum_{j \in \Z} |f(j)|^2\bigr)^{1/2}$. Let $\nabla$ be the forward difference operator $(\nabla g)(j) = g(j+1) - g(j)$, with iterates $\nabla^k g = \nabla(\nabla^{k-1} g)$ for $k \ge 1$ and $\nabla^0 g = g$. For a finitely supported kernel $u \colon \Z \to \R$, the discrete convolution $(u * f)(j) = \sum_{r \in \Z} u(r) f(j - r)$ defines a bounded linear operator on $\ell^2(\Z)$.
+
+For each integer support radius $n \ge 0$, consider the two classes of averaging kernels studied by Kravitz--Steinerberger~\cite{KS21}, Richardson~\cite{Ric26}, and Gait{\'a}n--Garz{\'o}n--Madrid~\cite{GGM26}:
+\begin{align*}
+\F_{n,1} &:= \Bigl\{ u \colon \Z \to \R \;\Big|\; \supp(u) \subseteq \{-n,\dots,n\},\; u(-r) = u(r)\;\forall r,\; \sum_{r=-n}^{n} u(r) = 1 \Bigr\}, \\
+\F_{n,2} &:= \Bigl\{ u \in \F_{n,1} \;\Big|\; \widehat{u}(\xi) := \sum_{r=-n}^{n} u(r) e^{-ir\xi} \ge 0 \quad \forall \xi \in \T = \R/2\pi\Z \Bigr\}.
+\end{align*}
+For every difference order $k \ge 1$, support radius $n \ge 0$, and class $j \in \{1, 2\}$, define the optimal smoothing constant
+\begin{equation}\label{eq:C-def}
+C_{k,n,j} := \inf_{u \in \F_{n,j}} \sup_{0 \neq f \in \ell^2(\Z)} \frac{\|\nabla^k (u * f)\|_{\ell^2(\Z)}}{\|f\|_{\ell^2(\Z)}}.
+\end{equation}
+Since $u$ is real and symmetric, $\widehat{u}(\xi) = u(0) + 2\sum_{r=1}^n u(r)\cos(r\xi)$ is real and even, so the operator norm over complex sequences in $\ell^2(\Z;\C)$ equals the supremum over real sequences in $\ell^2(\Z)$.
+
+Previous work determined six cells of the two-column table indexed by $(k, j)$ (see~\cite[Table~2]{GGM26}):
+\begin{itemize}
+  \item $k = 1$, Class~1: $C_{1,n,1} = \frac{2}{2n+1}$, attained uniquely by the uniform kernel $u(r) = \frac{1}{2n+1}$ (\cite[Theorem~1]{KS21}; alternative proof in \cite[Proposition~1.1]{GGM26}).
+  \item $k = 2$, Class~2: $C_{2,n,2} = \frac{4}{(n+1)^2}$, attained uniquely by the triangular (Fej{\'e}r) kernel $u(r) = \frac{n+1-|r|}{(n+1)^2}$ (\cite[Theorem~2]{KS21}; \cite[Proposition~1.2]{GGM26}).
+  \item $k = 2$, Class~1: $C_{2,n,1} = \frac{4}{n+1}\tan\bigl(\frac{\pi}{4(n+1)}\bigr)$, attained uniquely by an explicit cosine-integral kernel (\cite[Theorem~1]{Ric26}; \cite[Remark~1.11]{GGM26}).
+  \item $k = 4$, Class~2: $C_{4,n,2} = \frac{64}{(n+2)^2}\tan^2\bigl(\frac{\pi}{2n+4}\bigr)$ via shifted Chebyshev polynomials (\cite[Theorem~1.4]{GGM26}).
+  \item $k = 6$, Class~2 and $k = 3$, Class~1: explicit formulas in terms of Jacobi elliptic functions and Lebedev's Zolotarev polynomials $Z2_M(x, k_M, 1)$ at the boundary parameter $c = 1$, linked by the doubling identity $C_{2k,2n,2} = C_{k,n,1}^2$ (\cite[Theorems~1.7, 1.10, and~1.12]{GGM26}).
+\end{itemize}
+In~\cite[\S1, Table~2]{GGM26}, the authors observe that for any order $k$ outside these six cells the problem remains open, noting that extending their elliptic-integral approach to higher even orders encounters a radical $\sqrt{-G(x)}$ of degree greater than $4$. Likewise, Hindov--Nitzan--Olsen--Rydhe~\cite[\S1]{HNOR26} list only orders $1, 2, 3$ as resolved for the unrestricted problem.
+
+\subsection{Main results}\label{sec:main-results}
+
+By \Cref{lem:fourier-cheb} below, $C_{k,n,j} = 2^k\min\max_{t \in [0,1]} t^{k/2}|P(t)|$ over polynomials $P$ of degree at most $n$ with $P(0) = 1$, and $P \ge 0$ on $[0,1]$ in Class~2. The constant is the sharp constant of a Schur-type inequality $|P(0)| \le c\,\max_{[0,1]} t^{k/2}|P(t)|$, or an $L^\infty$ Christoffel function at the zero of a power weight.
+
+\emph{Limits.} For real $a > 0$ let $E_1(a)$ be the infimum of $\sup_{x \in \R}|x|^a|g(x)|$ over even entire functions $g$ of exponential type at most $1$, real on $\R$, with $g(0) = 1$, and $E_2(a)$ the same infimum over such $g$ with $g \ge 0$ on $\R$ (\Cref{def:limit-problem}). \Cref{thm:A} proves $n^kC_{k,n,j} \to E_j(k)$ for every order and both classes, with a lower bound for every $n$, for instance $E_1(k) \le (n + k/2)^kC_{k,n,1}$; upper bounds are given only for $k \ge 2$, and in Class~1 only for $n$ with $\varepsilon_n < 1$. \Cref{thm:B} proves $E_2(a) = 2^aE_1(a/2)^2$. In particular the limit exists in Class~2 also for odd $k$, where no closed formula is known, and for $k = 8$ at odd widths.
+
+\emph{The limit function.} \Cref{thm:C} shows that $E_1(a)$ is attained by a unique function $g_a$, with only real simple zeros and with all peaks of $x^a|g_a|$ of the same height. For integer $k$, \Cref{thm:D} gives $x^kg_k(x) = E_1(k)\sin\theta(x)$ with $\theta' = x^{k-1}/\sqrt{W(x^2)}$ for a monic polynomial $W$ of degree $k - 1$, $E_1(k) = k\sqrt{W(0)}$, and $k - 1$ equations for the coefficients of $W$. Numerically $E_1(5) = 1054.396109\ldots$ and $E_1(6) = 11737.424348\ldots$ (\Cref{tab:limits}); for $k = 3, 4$ the limits agree with the elliptic formulas.
+
+\emph{Expansions.} \Cref{thm:expansion}: for integer $k$ there is an analytic function $\mathcal E_k$ with $(n + k/2)^kC_{k,n,1} = \mathcal E_k((2n+k)^{-2})$ for all large $n$, and
+\[
+\Bigl(n+\frac k2\Bigr)^k C_{k,n,1} = E_1(k)\left(1 + \frac{k\,w_{k-2}}{6\,(2n+k)^2} + \frac{c_2}{(2n+k)^4} + O(n^{-6})\right),
+\]
+with $w_{k-2}$ the second coefficient of $W$ and $c_2$ given explicitly. The proof gives no explicit bound for how large $n$ must be.
+
+\emph{Parity.} \Cref{thm:parity}: for $k = 2a$ in Class~2, $((n+a)/2)^{2a}C_{2a,n,2} = \mathcal E_a((n+a)^{-2})^2$ for all large $n$, even and odd.
+
+\emph{Finite problem.} \Cref{thm:main-alg} describes the extremal polynomial for every order and width by a polynomial system with a selection rule, and \Cref{cor:recurrence} reduces it to $k - 1$ unknowns in Class~1. \Cref{thm:order4,thm:order8} give elliptic formulas for $k = 4$ in Class~1 and $k = 8$ in Class~2, and \Cref{cor:order4-asymp} the limit for $k = 4$.
+
+\emph{Formal proofs.} The results on the finite problem, \Cref{thm:A,thm:B,thm:C,thm:expansion,thm:parity}, and \Cref{thm:D} without its part (2) are proved in Lean, together with several lemmas and closed values; see \Cref{sec:verification} and \Cref{tab:status,tab:status2}.
+
+\subsection{Related work}
+
+Our search of the literature, and its limits, are as follows; we cite only sources we read, with one exception: Lebedev's paper~\cite{Leb94}, which we could not access and whose identities we use only as stated in~\cite[\S4.1]{GGM26}. The statement that we did not find a result does not mean that it is new.
+
+The limit part of \Cref{thm:A} is of the type of the limit relations between sharp constants for polynomials and for entire functions of exponential type studied by Ganzburg; his general result~\cite[Corollary~7.1(vi)]{Gan22} applies to Schur-type inequalities with a weighted space (problem A2.2 in~\cite[\S2.3]{Gan22}) once his approximation and compactness conditions are verified, which is not done there for a weight inside the sup norm. His worked examples use $L_p$ spaces with measure weights, in which the weight disappears for $p = \infty$. The analogue of \Cref{thm:A,thm:C} for $L_p$ norms with $p < \infty$, at points where the weight is positive, is due to Levin and Lubinsky~\cite[Theorems~1.1 and~1.3]{LL15}; the $L^2$ case at the zero of a power weight was treated by Danka and Totik~\cite{DT18}. The monic minimax polynomial of the finite problem has a representation through a conformal map onto a comb domain~\cite[Proposition~1.2]{MY10}, \cite[\S6, Lemma~3]{EY12}; these papers do not treat the value at the zero of the weight, which our constant involves. Bernstein's asymptotics of weighted Chebyshev norms for weights with zeros~\cite{Ber30,Ber31}, as summarized in~\cite[Theorems~1.1 and~1.2]{CR24}, concern the norm of the monic polynomial, not its value at a zero of the weight. For $k = 1$ the sharp local Schur inequality at an endpoint is in~\cite[Theorem~1.2]{KNT15}. We did not find \Cref{thm:A,thm:B,thm:C,thm:D,thm:E,thm:expansion,thm:parity} in these sources, apart from the special cases given by closed formulas ($k = 1, 2$; $k = 4, 6$ in Class~2; $k = 3, 4$ in Class~1; \Cref{thm:parity} for $a \le 4$). We did not access Lebedev's paper~\cite{Leb94} and cite its identities through~\cite[\S4.1]{GGM26}.
+
+\subsection{Further related work}
+
+Several classical tools in approximation theory and algebraic geometry lie close to the constructions used here. Weighted minimax alternation on $[0,1]$ for monic polynomials with Jacobi weights $t^{k/h}(1-t)^{2e/h}$ is classical; see Saff and Varga~\cite[Theorem~2.1]{SV81} (domination of incomplete polynomials with vanishing left endpoint) and Christiansen and Rubin~\cite[\S1]{CR24}. Polynomial Pell--Abel equations $T^2 - 1 = G U^2$ with a degree-independent number of free parameters governed by the genus of the underlying hyperelliptic curve are well established in the work of Bogatyr{\"e}v and Gendron~\cite{BG25} and Schiefermayr~\cite[Lemma~1]{Sch13}, and differentiating such an identity to a linear differential equation and running a backward coefficient recursion is an established method in inverse polynomial images~\cite{Sch13} and Zolotarev filter design. The complex solution count $B = \binom{N-d-1}{m}$ in \Cref{prop:bezout} agrees with the Goulden--Jackson enumeration of marked bicolored plane trees (Shabat polynomials) in Lando and Zvonkin~\cite[\S1.5, \S2.2]{LZ04}; elimination by differentiation for Belyi maps is also discussed in Sijsling and Voight~\cite[\S2]{SV14}. 
+
+The case $k = 1$ of the problem also occurs in the theory of multigrid methods. There one looks for a polynomial smoother, that is, a polynomial $p$ of degree $n$ with $p(0) = 1$ for which $\sup_{0 < t \le 1} t^{1/2}|p(t)|$ is smallest. Lottes~\cite[\S2]{Lot23} gives the solution by Chebyshev polynomials of the fourth kind, with the value $\frac{1}{2n+1}$. By \Cref{lem:fourier-cheb} this is the first-order problem in Class~1, where the constant is $\frac{2}{2n+1}$. We did not find higher orders treated there, but our search of that literature was short.
+
+\Cref{thm:order4,thm:order8} are close to known formulas. They specialize Lebedev's Zolotarev polynomials $Z2_M(x, k, \mu)$~\cite{Leb94} as summarized in~\cite[\S4.1]{GGM26}. For order $4$ the family is the one that~\cite{GGM26} uses for order $3$, with $\mu = 1$; only the modulus is chosen differently, so that the critical point $c$ lies inside $(-1,1)$ and is a double zero of the polynomial, instead of $c = 1$. This is a short step from~\cite[\S4.1]{GGM26}, and we state it because we did not find it written down. For order $8$ and even $n$ the constant follows from order $4$ by the doubling identity of~\cite[Theorem~1.10]{GGM26}, so the case that identity does not cover is odd $n$. We did not access Lebedev's original text directly and cite its polynomial identities through~\cite[\S4.1]{GGM26}.
+
+%=============================================================================
+\section{Reduction to polynomials and the algebraic framework}\label{sec:main}
+%=============================================================================
+
+Let $T_r(x) = \cos(r\arccos x)$ denote the Chebyshev polynomial of the first kind of degree $r \ge 0$. Under $x = \cos\xi \in [-1, 1]$ and $t = \frac{1-x}{2} = \frac{1-\cos\xi}{2} \in [0, 1]$, a kernel $u \in \F_{n,1}$ corresponds bijectively to the polynomial $P_u(t) = u(0) + 2\sum_{r=1}^n u(r) T_r(1-2t)$ of degree at most $n$ with $P_u(0) = 1$, and $u \in \F_{n,2}$ adds the condition $P_u(t) \ge 0$ on $[0,1]$ (\Cref{sec:reduction}).
+
+\Cref{thm:main-alg} is the framework for all orders. \Cref{sec:limit,sec:extremal,sec:expansion,sec:parity} use it through \Cref{cor:recurrence}, \Cref{prop:genus}, and \Cref{lem:fourier-cheb,lem:minimax-rolle,lem:lagrange}.
+
+\subsection{All orders and widths}
+
+\begin{theorem}[All-order algebraic determination]\label{thm:main-alg}
+Fix integers $k \ge 1$, $n \ge 0$, and a class $j \in \{1, 2\}$. Define the structural parameters
+\[
+(m, h, e) := \begin{cases}
+(n, 2, 0) & \text{if } j = 1, \\
+(\lfloor n/2 \rfloor, 4, n \bmod 2) & \text{if } j = 2,
+\end{cases}
+\qquad
+N := k + hm + 2e = k + 2n,
+\qquad
+d := m + e.
+\]
+\begin{enumerate}
+  \item \emph{Case $m = 0$:} Set $Q_*(t) := 1$ and
+  \[
+  L_* := \begin{cases}
+  1 & \text{if } e = 0, \\
+  \left(\dfrac{k}{k+2}\right)^k \left(\dfrac{2}{k+2}\right)^2 & \text{if } e = 1.
+  \end{cases}
+  \]
+  \item \emph{Case $m \ge 1$:} For any monic real polynomial $Q(t) = t^m + c_1 t^{m-1} + \dots + c_m \in \R[t]$, define
+  \begin{equation}\label{eq:FD-def}
+  F_Q(t) := t^k (t-1)^{2e} Q(t)^h, \qquad
+  D_Q(t) := \begin{cases}
+  k Q(t) + h t Q'(t) & \text{if } e = 0, \\
+  \bigl((k+2)t - k\bigr) Q(t) + h t(t-1) Q'(t) & \text{if } e = 1,
+  \end{cases}
+  \end{equation}
+  and perform Euclidean division of $F_Q$ by $D_Q^2$ in $\R[t]$:
+  \begin{equation}\label{eq:euclid-div}
+  F_Q(t) = D_Q(t)^2 H_Q(t) + R_Q(t), \qquad \deg R_Q < 2d.
+  \end{equation}
+  Then $D_Q \mid R_Q'$ identically, so $S_Q := R_Q' / D_Q \in \R[t]$ satisfies $\deg S_Q \le d - 2$. Consider the polynomial system in $(c_1, \dots, c_m) \in \R^m$:
+  \begin{equation}\label{eq:system-S}
+  (\Sys_{k,n,j}) \qquad
+  \begin{cases}
+  [t^r]\, S_Q(t) = 0 \;\; (0 \le r \le d - 2) \quad\text{and}\quad H_Q(1) = 0 & \text{if } e = 0, \\
+  [t^r]\, S_Q(t) = 0 \;\; (0 \le r \le d - 2) & \text{if } e = 1.
+  \end{cases}
+  \end{equation}
+  There exists a \emph{unique} monic real polynomial $Q_*$ of degree $m$ solving~\eqref{eq:system-S} whose $m$ roots are real, distinct, and lie in the open interval $(0,1)$.
+  \item \emph{Sharp inequality and unique extremal kernel:} For \emph{every} monic real polynomial $Q$ of degree $m$ solving~\eqref{eq:system-S} (or $Q = 1$ when $m = 0$) whose $m$ roots are real, distinct, and lie in $(0,1)$---hence in particular for the unique $Q_*$---we have $L_Q := R_Q(0) > 0$ (with $L_Q := L_*$ when $m = 0$) and $Q(0) \neq 0$. Defining
+  \[
+  C_{k,n,j} := 2^k \frac{\sqrt{L_Q}}{|Q(0)|^{h/2}}, \qquad
+  P_*(t) := (1-t)^e \left(\frac{Q(t)}{Q(0)}\right)^{h/2},
+  \]
+  and
+  \begin{equation}\label{eq:u-recovery}
+  u_*(r) = u_*(-r) = \frac{1}{\pi}\int_{-1}^{1} P_*\!\left(\frac{1-x}{2}\right) T_r(x)\,\frac{dx}{\sqrt{1-x^2}}, \qquad 0 \le r \le n,
+  \end{equation}
+  with $u_*(r) = 0$ for $|r| > n$, we have $u_* \in \F_{n,j}$. Every kernel $u \in \F_{n,j}$ satisfies
+  \[
+  \sup_{0 \neq f \in \ell^2(\Z)} \frac{\|\nabla^k (u * f)\|_{\ell^2(\Z)}}{\|f\|_{\ell^2(\Z)}} \;\ge\; C_{k,n,j},
+  \]
+  with equality if and only if $u = u_*$. In particular, the infimum~\eqref{eq:C-def} equals $C_{k,n,j}$.
+\end{enumerate}
+\end{theorem}
+
+In substance \Cref{thm:main-alg} is the classical equioscillation principle in algebraic form: the identity $F_Q - L_Q = D_Q^2 H_Q$ says that all peaks of $F_Q$ have the same height $L_Q$. What the algebraic form adds is that the unknown positions of the peaks no longer occur, and that the converse holds: \emph{any} solution of $(\Sys_{k,n,j})$ that passes the root test is the extremal one. The description remains implicit, since the system has to be solved and the right solution selected.
+
+In Class~1, eliminating the $n$ coefficients of $Q$ in favor of the $k - 1$ free coefficients of $H_Q$ yields a system in which the number of unknowns depends only on the order $k$, not on the radius $n$. The number of complex solutions still grows with $n$: by \Cref{prop:bezout} it is $\binom{n+k-1}{n}$.
+
+\begin{corollary}[Fixed-dimension recurrence for Class~1]\label{cor:recurrence}
+Fix integers $k \ge 1$ and $n \ge 1$, and set $N := 2n + k$. For any $v = (v_1, \dots, v_{k-1}) \in \R^{k-1}$, put $v_0 := 1$, $v_k := -\sum_{j=0}^{k-1} v_j$, and define $q_0, \dots, q_n$ and $T_1, \dots, T_{n+k-1}$ recursively by $q_0 := 1$,
+\begin{equation}\label{eq:recurrence}
+T_r := \sum_{\substack{i + j = r \\ 0 \le i \le n,\; 1 \le j \le k}} (N - 2i - j)(N - 2i)\, q_i v_j,
+\qquad
+q_r := \frac{T_r}{4r(N - r)} \quad (1 \le r \le n),
+\end{equation}
+and $Q_v(t) := \sum_{i=0}^n q_i t^{n-i}$. Then there exists a \emph{unique} tuple $v^* \in \R^{k-1}$ satisfying the $k - 1$ polynomial equations
+\begin{equation}\label{eq:terminal-T}
+T_{n+1}(v^*) = T_{n+2}(v^*) = \dots = T_{n+k-1}(v^*) = 0
+\end{equation}
+(empty when $k = 1$) such that $Q_{v^*}$ has $n$ distinct real roots in $(0,1)$. Moreover, for \emph{every} such tuple $v$, we have $v_k < 0$, $Q_v = Q_*$ is the unique polynomial of \Cref{thm:main-alg} for $(k, n, 1)$, and
+\[
+C_{k,n,1} = \frac{2^k k}{2n + k}\sqrt{-v_k}, \qquad P_*(t) = \frac{Q_v(t)}{Q_v(0)}
+\]
+yield the sharp constant and unique optimal kernel on $\F_{n,1}$. In particular, for $k = 5$ and every width $n \ge 1$, $C_{5,n,1} = \frac{160}{2n+5}\sqrt{-v_5^*}$ is determined by four polynomial equations in $(v_1, v_2, v_3, v_4)$.
+\end{corollary}
+
+\subsection{Reduction to Polynomials and Weighted Alternation}\label{sec:reduction}
+
+We carry out the Fourier reduction and weighted minimax analysis needed for \Cref{thm:main-alg}. Every step of this section is formalized in Lean~4 + Mathlib (\Cref{sec:verification}).
+
+\begin{lemma}[Fourier multiplier norm and Chebyshev bijection]\label{lem:fourier-cheb}
+Fix $k \ge 1$ and $n \ge 0$. For every $u \in \F_{n,1}$, let
+\[
+P_u(t) := u(0) + 2\sum_{r=1}^{n} u(r)\, T_r(1 - 2t) \in \R[t].
+\]
+Then:
+\begin{enumerate}
+  \item $u \mapsto P_u$ is a bijection from $\F_{n,1}$ onto $\{P \in \R[t] : \deg P \le n,\; P(0) = 1\}$, with inverse given by~\eqref{eq:u-recovery}; it maps $\F_{n,2}$ onto the subset with $P(t) \ge 0$ for all $t \in [0,1]$.
+  \item For every $u \in \F_{n,1}$ and $f \in \ell^2(\Z)$, $\nabla^k(u * f) \in \ell^2(\Z)$, and
+  \[
+  \sup_{0 \neq f \in \ell^2(\Z)} \frac{\|\nabla^k (u * f)\|_{\ell^2(\Z)}}{\|f\|_{\ell^2(\Z)}}
+  = 2^k \max_{t \in [0,1]} t^{k/2} |P_u(t)|.
+  \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (1), the Chebyshev recurrence $T_{r+2}(x) = 2x T_{r+1}(x) - T_r(x)$ with $T_0(x) = 1$, $T_1(x) = x$, and $T_r(1) = 1$ shows that $\{T_r(1-2t)\}_{r=0}^n$ is a basis of polynomials of degree at most $n$ with $P_u(0) = u(0) + 2\sum_{r=1}^n u(r) = \sum_{r=-n}^n u(r) = 1$. Orthogonality of $\{T_r\}$ against $(1-x^2)^{-1/2}\,dx$ on $[-1,1]$ yields the inverse formula~\eqref{eq:u-recovery}. Under $x = \cos\xi$ and $t = (1-\cos\xi)/2 \in [0,1]$, $\widehat{u}(\xi) = u(0) + 2\sum_{r=1}^n u(r)\cos(r\xi) = P_u(t)$, so $\widehat{u} \ge 0$ on $\T$ if and only if $P_u \ge 0$ on $[0,1]$.
+
+For (2), since $u$ is finitely supported, $\nabla^k(u * f) = (\nabla^k u) * f$ is a finite linear combination of translates of $f \in \ell^2(\Z)$, hence belongs to $\ell^2(\Z)$. On finitely supported sequences $f$, Plancherel's identity on $\T$ gives
+\[
+\|\nabla^k(u * f)\|_{\ell^2(\Z)}^2
+= \frac{1}{2\pi}\int_0^{2\pi} |e^{i\xi} - 1|^{2k} |\widehat{u}(\xi)|^2 |\widehat{f}(\xi)|^2\,d\xi.
+\]
+Using $|e^{i\xi} - 1|^2 = (1 - \cos\xi)^2 + \sin^2\xi = 4t$, we have
+\[
+|e^{i\xi} - 1|^{2k} |\widehat{u}(\xi)|^2
+= 4^k t^k P_u(t)^2
+\le \Bigl(2^k \max_{s \in [0,1]} s^{k/2}|P_u(s)|\Bigr)^2,
+\]
+which yields the upper bound on finitely supported sequences and, by truncation, on all of $\ell^2(\Z)$. For the reverse inequality, pick $t_0 = (1 - \cos\xi_0)/2 \in [0,1]$ maximizing $t^{k/2}|P_u(t)|$. Testing on real finite cosine wave packets $f_L(j) = \cos(j\xi_0)\mathbf{1}_{[-L,L]}(j)$ (or $f_L(j) = \mathbf{1}_{[-L,L]}(j)$ if $\xi_0 \in \{0,\pi\}$), the geometric-sum estimate shows that $\|\nabla^k(u * f_L)\|_{\ell^2(\Z)} / \|f_L\|_{\ell^2(\Z)}$ converges to $2^k t_0^{k/2}|P_u(t_0)|$ as $L \to \infty$ (see also~\cite[(2.1)]{GGM26}).
+\end{proof}
+
+Now fix $k \ge 1$, $m \ge 1$, $e \in \{0, 1\}$, and $h \in \{2, 4\}$. Define the continuous non-negative weight $w(t) := t^{k/h}(1-t)^{2e/h}$ on $[0,1]$, so that $F_Q(t) = |w(t) Q(t)|^h$ on $[0,1]$.
+
+\begin{lemma}[Existence, alternation, and Rolle peak structure]\label{lem:minimax-rolle}
+For $m \ge 1$, $e \in \{0,1\}$, and $h \in \{2,4\}$:
+\begin{enumerate}
+  \item Let $M(Q) := \max_{t \in [0,1]} |w(t) Q(t)|$. Over all monic degree-$m$ polynomials $Q \in \R[t]$, $M(Q)$ attains a strictly positive minimum $M_* := M(Q_*) > 0$ at some monic $Q_*$.
+  \item For every monic polynomial $Q$ of degree $m$, $F_Q' = W_Q D_Q$ identically in $\R[t]$, where $W_Q(t) = t^{k-1}(t-1)^e Q(t)^{h-1}$ and $D_Q$ is given by~\eqref{eq:FD-def}; moreover $\deg D_Q = d = m + e$ with leading coefficient $N = k + hm + 2e > 0$.
+  \item Every minimizer $Q_*$ has $m$ distinct simple roots $0 < y_1 < \dots < y_m < 1$, and $D_{Q_*}$ has $d$ distinct simple roots $p_0, \dots, p_{d-1}$ interlacing the roots of $Q_*$:
+  \[
+  0 < p_0 < y_1 < p_1 < \dots < y_m < 1 \quad (e = 0),
+  \qquad
+  0 < p_0 < y_1 < \dots < y_m < p_m < 1 \quad (e = 1).
+  \]
+  Setting $p_m := 1$ when $e = 0$, the $m + 1$ points $p_0 < p_1 < \dots < p_m$ are the unique maxima of $F_{Q_*}$ on the $m + 1$ subintervals separated by $\{y_1, \dots, y_m\}$, and all $m + 1$ peak values are equal:
+  \[
+  F_{Q_*}(p_0) = F_{Q_*}(p_1) = \dots = F_{Q_*}(p_m) = M_*^h.
+  \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\parthead{1} Choose $m$ fixed distinct points $a_1, \dots, a_m \in (0,1)$, where $w(a_i) \ge c_0 > 0$. For any monic $Q(t) = t^m + \sum_{r=0}^{m-1} c_r t^r$, $|Q(a_i)| \le c_0^{-1} M(Q)$. By Lagrange interpolation of $Q(t) - t^m$ at $\{a_i\}$, the coefficient vector $(c_0, \dots, c_{m-1})$ is bounded linearly by $M(Q) + 1$. Thus the sublevel set $\{Q : M(Q) \le M(t^m)\}$ is compact in $\R^m$, and continuity of $M$ yields a minimizer $Q_*$; $M_* > 0$ since $w Q_*$ cannot vanish identically on $(0,1)$.
+
+\parthead{2} Direct product-rule differentiation of $F_Q = t^k(t-1)^{2e}Q^h$ yields $F_Q' = W_Q D_Q$. Since $Q$ is monic of degree $m$, the coefficient of $t^{m+e}$ in $D_Q$ is $k + hm + 2e = N > 0$.
+
+\parthead{3} The contact set $E := \{t \in (0,1] : |w(t) Q_*(t)| = M_*\}$ is finite, because it lies in the zero set of the nonconstant polynomial $F_{Q_*} - M_*^h$; it avoids $0$, and also avoids $1$ when $e = 1$. Partition $E$ into maximal contiguous blocks on which $Q_*$ has constant sign. If there were at most $m$ blocks, choosing a polynomial $U \in \R[t]$ of degree at most $m - 1$ with one simple root strictly between each pair of consecutive blocks and matching the sign of $Q_*$ on every block, a small perturbation $Q_* - \delta U$ ($\delta > 0$) would strictly decrease $|w(Q_* - \delta U)|$ on a neighborhood of $E$ while remaining strictly below $M_*$ on the compact complement $[0,1] \setminus U_E$, contradicting minimality (cf.~\cite[\S1]{CR24}). Hence $w Q_*$ has at least $m + 1$ alternating contact points in $(0,1]$, forcing $m$ distinct simple roots $0 < y_1 < \dots < y_m < 1$ of $Q_*$ by the Intermediate Value Theorem.
+
+By Rolle's theorem applied to $F_{Q_*}$ on each of the $d$ open gaps $(0, y_1), (y_1, y_2), \dots, (y_{m-1}, y_m)$ (and $(y_m, 1)$ when $e = 1$), $F_{Q_*}' = W_{Q_*} D_{Q_*}$ has a root in each gap. Since $W_{Q_*}$ is nonzero on every open gap, $D_{Q_*}$ has a root $p_i$ in each of the $d$ gaps. As $\deg D_{Q_*} = d$, these exhaust all roots of $D_{Q_*}$, so each $p_i$ is simple and is the unique critical point (hence unique maximum) of $F_{Q_*}$ on its gap. When $e = 0$, $F_{Q_*}$ has no critical point in $(y_m, 1)$ and increases strictly from $0$ to $F_{Q_*}(1)$ on $[y_m, 1]$. Because each of the $m + 1$ subintervals contains at least one contact point from the $m + 1$ alternating contacts (and no two contacts of opposite sign can share a subinterval), every peak value $F_{Q_*}(p_i)$ equals $M_*^h$.
+\end{proof}
+
+\subsection{Optimality and Strict Uniqueness via Lagrange Interpolation}\label{sec:uniqueness}
+
+A single elementary interpolation argument gives simultaneously the sharp lower bound and strict uniqueness in both classes, even for Class~2 competitors that are not squares of polynomials.
+
+\begin{lemma}[Lagrange interpolation at $0$ and alternating weights]\label{lem:lagrange}
+Let $0 < x_0 < x_1 < \dots < x_n$ be real numbers. For every polynomial $U \in \R[t]$ of degree at most $n$,
+\[
+U(0) = \sum_{i=0}^{n} U(x_i)\, w_i, \qquad
+w_i := \prod_{\substack{0 \le j \le n \\ j \neq i}} \frac{-x_j}{x_i - x_j},
+\]
+and $(-1)^i w_i > 0$ for every $i \in \{0, \dots, n\}$. Consequently, if $U(0) = 0$ and $(-1)^i U(x_i) \le 0$ for all $0 \le i \le n$, then $U \equiv 0$.
+\end{lemma}
+
+\begin{proof}
+The Lagrange interpolant $L_U(t) := \sum_{i=0}^n U(x_i)\prod_{j \neq i}\frac{t - x_j}{x_i - x_j}$ has degree at most $n$ and agrees with $U$ at the $n + 1$ distinct points $x_0, \dots, x_n$, so $U = L_U$; evaluating at $t = 0$ gives the identity. Since $x_j > 0$ for all $j$, the product of numerators has sign $(-1)^n$. In the denominator $\prod_{j \neq i}(x_i - x_j)$, the $i$ factors with $j < i$ are positive and the $n - i$ factors with $j > i$ are negative, giving sign $(-1)^{n-i}$. Thus $w_i$ has sign $(-1)^n / (-1)^{n-i} = (-1)^i$, i.e., $(-1)^i w_i > 0$. If $U(0) = 0$ and $(-1)^i U(x_i) \le 0$, then every term $U(x_i) w_i = \bigl((-1)^i U(x_i)\bigr)\bigl((-1)^i w_i\bigr)$ is non-positive and sums to $0$, forcing $U(x_i) = 0$ for all $i$ and hence $U \equiv 0$.
+\end{proof}
+
+\begin{proposition}[Equioscillation optimality and strict uniqueness]\label{prop:opt-uniq}
+Fix $k \ge 1$, $n \ge 0$, $j \in \{1, 2\}$, and parameters $(m, h, e)$ as in \Cref{thm:main-alg}. Suppose $m \ge 1$ and $Q \in \R[t]$ is a monic polynomial of degree $m$ with $m$ distinct real roots $0 < y_1 < \dots < y_m < 1$ such that the $m + 1$ peaks $p_0 < \dots < p_m$ of $F_Q$ on $[0,1]$ (with $p_m = 1$ if $e = 0$) all have the same positive height $L > 0$. Set
+\[
+P_*(t) := (1-t)^e \left(\frac{Q(t)}{Q(0)}\right)^{h/2}, \qquad
+M_* := \frac{\sqrt{L}}{|Q(0)|^{h/2}}.
+\]
+Then $P_*$ is admissible in class $j$ ($\deg P_* \le n$, $P_*(0) = 1$, and $P_* \ge 0$ on $[0,1]$ if $j = 2$), $\max_{t \in [0,1]} t^{k/2}|P_*(t)| = M_*$, and every admissible polynomial $P \in \R[t]$ in class $j$ satisfies
+\[
+\max_{t \in [0,1]} t^{k/2} |P(t)| \;\ge\; M_*,
+\]
+with equality if and only if $P = P_*$. Moreover, $P_*$ determines the monic polynomial $Q$ uniquely.
+\end{proposition}
+
+\begin{proof}
+Since $0 < y_1 < \dots < y_m < 1$, we have $Q(0) = (-1)^m \prod_{i=1}^m y_i \neq 0$, $P_*(0) = 1$, $\deg P_* = e + \frac{h}{2}m = n$, and $t^k P_*(t)^2 = F_Q(t) / |Q(0)|^h$. By \Cref{lem:minimax-rolle}(2) and Rolle's theorem, the maximum of $F_Q$ on $[0,1]$ is $L$, so $\max_{[0,1]} t^{k/2}|P_*(t)| = M_*$, attained at every peak $p_i$.
+
+Let $P$ be any admissible competitor in class $j$ with $\max_{[0,1]} t^{k/2}|P(t)| \le M_*$, and set $U := P - P_*$, so $\deg U \le n$ and $U(0) = 0$.
+\begin{itemize}
+  \item \emph{Class~1 ($j = 1$, $m = n$, $e = 0$, $h = 2$):} Take $x_i := p_i$ ($0 \le i \le n$). Since $P_*(0) = 1 > 0$ and $Q$ changes sign once between consecutive peaks, $(-1)^i P_*(x_i) > 0$, hence $(-1)^i x_i^{k/2} P_*(x_i) = M_*$. Because $|x_i^{k/2} P(x_i)| \le M_*$, we have $(-1)^i U(x_i) \le 0$ for all $0 \le i \le n$.
+  \item \emph{Class~2 ($j = 2$, $n = 2m + e$, $h = 4$):} Interleave the $m + 1$ peaks and $m$ roots of $Q$ in increasing order:
+  \[
+  x_{2r} := p_r \;\; (0 \le r \le m), \qquad
+  x_{2r+1} := y_{r+1} \;\; (0 \le r \le m - 1),
+  \]
+  and if $e = 1$ append $x_n = x_{2m+1} := 1$. This gives $n + 1$ strictly positive ordered nodes $0 < x_0 < \dots < x_n \le 1$. At even indices (peaks), $x_i^{k/2} P_*(x_i) = M_*$ and $x_i^{k/2} P(x_i) \le M_*$, so $U(x_i) \le 0$. At odd indices (zeros of $P_*$), $P_*(x_i) = 0$ and $P(x_i) \ge 0$, so $U(x_i) = P(x_i) \ge 0$. Thus $(-1)^i U(x_i) \le 0$ for all $0 \le i \le n$.
+\end{itemize}
+In both classes, \Cref{lem:lagrange} gives $U \equiv 0$, i.e., $P = P_*$. Finally, the monic factor $Q$ is uniquely recovered from $P_*$ because $(1-t)^e Q(t)^{h/2} = Q(0)^{h/2} P_*(t)$ has the same monic degree-$m$ root set in $(0,1)$ (or simply by comparing leading coefficients and taking the unique monic $(h/2)$-th root in $\R[t]$).
+\end{proof}
+
+\subsection{The Squared-Division System and Complex Solution Count}\label{sec:squared-div}
+
+\subsubsection{Proof of \texorpdfstring{\Cref{thm:main-alg}}{Theorem 2.1}}
+
+\begin{proof}[Proof of \Cref{thm:main-alg}]
+If $m = 0$: when $e = 0$ ($n = 0$), the sole admissible polynomial is $P_*(t) = 1$, attaining maximum $1$ at $t = 1$, so $L_* = 1$, $C_{k,0,j} = 2^k$, and $u_*(0) = 1$ is unique by \Cref{lem:fourier-cheb}.
+
+When $e = 1$ (Class~2, $n = 1$), any admissible $P(t) = 1 - a t$ satisfying $P(1) \ge 0$ has $a \le 1$, so $P(t) \ge 1 - t = P_*(t)$ on $[0,1]$ with equality at $t = \frac{k}{k+2}$ only if $a = 1$; differentiating $t^k(1-t)^2$ gives its unique peak at $t = \frac{k}{k+2}$ with value $L_* = \bigl(\frac{k}{k+2}\bigr)^k \bigl(\frac{2}{k+2}\bigr)^2$.
+
+Now assume $m \ge 1$. For any monic $Q \in \R[t]$ of degree $m$, \Cref{lem:minimax-rolle}(2) gives $\deg D_Q = d$ with leading coefficient $N \ge 2d > 0$, so Euclidean division~\eqref{eq:euclid-div} yields unique polynomials $H_Q, R_Q \in \R[t]$ with $\deg R_Q < 2d$. Differentiating $F_Q = D_Q^2 H_Q + R_Q$ and substituting $F_Q' = W_Q D_Q$ yields
+\[
+R_Q' = D_Q \cdot S_Q, \qquad S_Q := W_Q - 2 D_Q' H_Q - D_Q H_Q' \in \R[t].
+\]
+Since $\deg R_Q' < 2d - 1$ and $\deg D_Q = d$, we have $\deg S_Q \le d - 2$ (with $S_Q \equiv 0$ when $d = 1$). Because $\operatorname{char}(\R) = 0$ and $D_Q \not\equiv 0$,
+\[
+\bigl(\forall\, 0 \le r \le d - 2,\; [t^r]\, S_Q(t) = 0\bigr)
+\;\Longleftrightarrow\; S_Q \equiv 0
+\;\Longleftrightarrow\; R_Q' \equiv 0
+\;\Longleftrightarrow\; R_Q \equiv R_Q(0).
+\]
+
+\step{Universal optimality of every solution passing the root rule.}
+Suppose $Q \in \R[t]$ is \emph{any} monic polynomial of degree $m$ solving $(\Sys_{k,n,j})$ whose $m$ roots $0 < y_1 < \dots < y_m < 1$ are real and distinct. By~\eqref{eq:system-S}, $S_Q \equiv 0$, so $R_Q \equiv L := R_Q(0)$ is constant and $F_Q - L = D_Q^2 H_Q$ (with $H_Q(1) = 0$ if $e = 0$).
+
+By \Cref{lem:minimax-rolle}(2) and Rolle's theorem on the $d$ open gaps separated by $\{0, y_1, \dots, y_m\}$ (and $1$ if $e = 1$), the $d$ distinct roots $p_0, \dots, p_{d-1}$ of $D_Q$ are the unique interior peaks of $F_Q$ on these gaps. Evaluating $F_Q - L = D_Q^2 H_Q$ at each $p_i$ gives $F_Q(p_i) = L$, and when $e = 0$ evaluating at $p_m := 1$ gives $F_Q(1) = L + D_Q(1)^2 H_Q(1) = L$. Since $F_Q > 0$ on $(0, y_1)$, $L = F_Q(p_0) > 0$.
+
+By \Cref{prop:opt-uniq} and \Cref{lem:fourier-cheb}, $Q(0) \neq 0$, $u_* \in \F_{n,j}$, and $C_{k,n,j} = 2^k \sqrt{L}/|Q(0)|^{h/2}$ is the sharp lower bound on $\F_{n,j}$ attained uniquely at $u_*$.
+
+\step{Existence and uniqueness of $Q_*$.}
+By \Cref{lem:minimax-rolle}(1,3), a minimax monic polynomial $Q_*$ of degree $m$ exists, has $m$ distinct roots in $(0,1)$, and satisfies $F_{Q_*}(p_i) = L_* := M_*^h$ and $F'_{Q_*}(p_i) = 0$ at all $d$ distinct roots $p_0, \dots, p_{d-1}$ of $D_{Q_*}$. Hence $(t - p_i)^2 \mid (F_{Q_*} - L_*)$ for every $i$, so $D_{Q_*}^2 \mid (F_{Q_*} - L_*)$. By uniqueness of Euclidean division, $R_{Q_*} \equiv L_*$ and $S_{Q_*} \equiv 0$. When $e = 0$, $D_{Q_*}(1) \neq 0$ (all $m$ roots of $D_{Q_*}$ lie in $(0,1)$) and $F_{Q_*}(1) = L_*$ force $H_{Q_*}(1) = 0$. Thus $Q_*$ solves $(\Sys_{k,n,j})$ and passes the root rule.
+
+Finally, if $Q_1$ and $Q_2$ both solve $(\Sys_{k,n,j})$ and pass the root rule, the universal optimality established above forces both to yield the unique optimal kernel $u_*$, hence the same polynomial $P_*$ by \Cref{lem:fourier-cheb}(1), and hence $Q_1 = Q_2$ by \Cref{prop:opt-uniq}.
+\end{proof}
+
+\subsubsection{Complex solution count via projective B{\'e}zout's theorem}
+
+Although the proof of \Cref{thm:main-alg} is purely real-variable and does not require complex algebraic geometry, counting the full complex fiber of $(\Sys_{k,n,j})$ shows that the system has no extraneous complex components, no root collisions, and a finite bound on the algebraic degree of $C_{k,n,j}^2$.
+
+Care is needed with homogenization: in the coefficient coordinates $Q = t^m + c_1 t^{m-1} + \dots + c_m$, ordinary equation-by-equation homogenization can introduce extraneous solutions at infinity (for instance, at $(k,n,j) = (1,2,1)$, $Q = t^2 + at + b$ yields $4a + 5 = 0$ and $a^2 - 5b = 0$, whose naive homogenizations $4a + 5z = 0$ and $a^2 - 5bz = 0$ vanish at $[a:b:z] = [0:1:0]$). Working instead in \emph{ordered root coordinates} $[y_1 : \dots : y_m : w] \in \PP^m(\C)$ eliminates all solutions at infinity.
+
+\begin{proposition}[Complex solution count]\label{prop:bezout}
+Let $k \ge 1$, $n \ge 0$, $j \in \{1,2\}$, and let $(m, h, e, N, d)$ be as in \Cref{thm:main-alg}. Over $\C$, the polynomial system $(\Sys_{k,n,j})$ has exactly
+\[
+B := \binom{N - d - 1}{m}
+\]
+distinct solutions $Q \in \C[t]$. Every complex solution has $L = R_Q(0) \neq 0$, $m$ distinct roots in $\C \setminus \{0, 1\}$, $d$ simple roots of $D_Q$, square-free quotient $H_Q$ with $H_Q(0) \neq 0$ (and $H_Q(1) \neq 0$ when $e = 1$), and invertible Jacobian.
+\end{proposition}
+
+\begin{proof}
+For $m = 0$, $Q = 1$ is unique and $B = 1$. Assume $m \ge 1$, and let $Q \in \C[t]$ be any monic degree-$m$ solution of $(\Sys_{k,n,j})$, so $F_Q - L = D_Q^2 H_Q$ with $L = R_Q(0)$ (and $H_Q(1) = 0$ if $e = 0$).
+
+\step{Step 1: No zero level ($L \neq 0$).} Suppose $L = 0$, so every root of $D_Q$ is a root of $F_Q = t^k(t-1)^{2e}Q^h$. Let $a := \ord_0(Q)$ and let the distinct roots of $Q$ outside $\{0\}$ (resp.\ $\{0,1\}$ if $e = 1$) have multiplicities $r_1, \dots, r_s \ge 1$.
+
+When $e = 0$, $D_Q = kQ + htQ'$ satisfies $\ord_0(D_Q) = a$ (since $k + ha > 0$) and $\ord_\zeta(D_Q) = r_i - 1$ at each nonzero root $\zeta$ of $Q$ (since $h \zeta r_i \neq 0$), so $m = \deg D_Q = a + \sum_{i=1}^s (r_i - 1) = m - s$, forcing $s = 0$ and $Q = t^m$; then $H_Q = t^{N - 2m}/N^2$, contradicting $H_Q(1) = 0$.
+
+When $e = 1$, letting $b_1 := \ord_1(Q)$, $D_Q = ((k+2)t - k)Q + ht(t-1)Q'$ satisfies $\ord_0(D_Q) = a$ ($-(k+ha) \neq 0$), $\ord_1(D_Q) = b_1$ ($2 + hb_1 > 0$), and $\ord_\zeta(D_Q) = r_i - 1$ at every root $\zeta \notin \{0,1\}$, giving $\deg D_Q = m - s \le m < m + 1 = d$, contradiction.
+
+\step{Step 2: No collisions and square-freeness of $H_Q$.} Since $L \neq 0$, at any root $\rho$ of $D_Q$ of multiplicity $r \ge 1$ we have $F_Q(\rho) = L \neq 0$, so $W_Q(\rho) \neq 0$. Thus $\ord_\rho(F_Q') = r$, hence $\ord_\rho(F_Q - L) = r + 1$; on the other hand $D_Q^2 \mid (F_Q - L)$ forces $\ord_\rho(F_Q - L) \ge 2r$, so $r = 1$ and $H_Q(\rho) \neq 0$. In particular, when $e = 0$, $H_Q(1) = 0$ implies $D_Q(1) \neq 0$.
+
+Any root of $H_Q$ satisfies $F_Q = L \neq 0$, so $W_Q \neq 0$ there; if it were a multiple root of $H_Q$, it would also be a root of $F_Q' = W_Q D_Q$, hence of $D_Q$, contradicting $H_Q(\rho) \neq 0$. Thus $H_Q$ is square-free, $H_Q(0) \neq 0$ (since $F_Q(0) = 0 \neq L$), and when $e = 1$, $H_Q(1) \neq 0$ (since $F_Q(1) = 0 \neq L$).
+
+Any repeated root of $Q$, root of $Q$ at $0$, or (for $e = 1$) root of $Q$ at $1$ is a common zero of $F_Q$ and $D_Q$, impossible since $L \neq 0$; for $e = 0$, $Q(1) = 0$ contradicts $F_Q(1) = L \neq 0$. Thus $Q$ has $m$ distinct roots in $\C \setminus \{0,1\}$.
+
+\step{Step 3: Simple solutions.} Let $\delta$ be a first-order tangent vector annihilating the linearized equations of $(\Sys_{k,n,j})$ at $Q$. From $R_Q' = D_Q S_Q$ and $S_Q = \delta S_Q = 0$, we obtain $(\delta R_Q)' = 0$, so $\delta R_Q = \delta L$ is constant. Applying $\delta$ to $F_Q = R_Q + D_Q^2 H_Q$ gives $\delta F_Q = \delta L$ at all $d$ distinct roots of $D_Q$, and also at $t = 1$ when $e = 0$ (since $H_Q(1) = \delta(H_Q(1)) = 0$ and $D_Q(1) \neq 0$). This yields $m + 1$ distinct points $z_0, \dots, z_m$ where $F_Q(z_i) = L$ and $\delta F_Q(z_i) = \delta L$.
+
+Since $Q \cdot \delta F_Q = h F_Q \cdot \delta Q$, the polynomial $h L \cdot \delta Q - (\delta L) Q$ (of degree $\le m$) vanishes at all $m + 1$ points, hence vanishes identically. Comparing coefficients of $t^m$ forces $\delta L = 0$, and then $h L \neq 0$ forces $\delta Q = 0$. Since the roots $y_1, \dots, y_m$ of $Q$ are distinct, the elementary symmetric map has nonzero Jacobian determinant $\pm\prod_{i<j}(y_i - y_j)$, so the system is also nonsingular in ordered root coordinates $(y_1, \dots, y_m)$.
+
+\step{Step 4: Homogenization in ordered root coordinates and no solutions at infinity.} Write $Q(t; y) := \prod_{i=1}^m (t - y_i)$ and introduce a homogenizing variable $w$ (with affine chart $w = 1$), setting
+\[
+F(t; y, w) := t^k (t - w)^{2e} Q(t; y)^h, \qquad
+D(t; y, w) := \begin{cases}
+k Q + h t Q' & e = 0, \\
+((k+2)t - k w) Q + h t(t - w) Q' & e = 1.
+\end{cases}
+\]
+Here $F$ and $D$ are homogeneous in $(t, y_1, \dots, y_m, w)$ of degrees $N$ and $d$, and the leading coefficient of $D^2$ in $t$ is the constant $N^2 \neq 0$. Every step of polynomial Euclidean division in $\C[y, w][t]$ therefore preserves total homogeneity: $H(t; y, w)$ has total degree $N - 2d$, $R(t; y, w)$ has total degree $N$, and $R' = D S$ gives $S(t; y, w)$ homogeneous of total degree $N - d - 1$. Thus the coefficient $s_i(y, w) := [t^i]\, S(t; y, w)$ ($0 \le i \le d - 2$) is homogeneous of degree $N - d - 1 - i$ in $(y_1, \dots, y_m, w)$, and for $e = 0$ the homogenized boundary equation $H(w; y, w) = 0$ is homogeneous of degree $N - 2m$.
+
+At $w = 0$, the vanishing of $s_i(y, 0)$ yields $F(t; y, 0) = L + D(t; y, 0)^2 H(t; y, 0)$ for some constant $L \in \C$. If $e = 0$, evaluating at $t = 0$ with $H(0; y, 0) = 0$ gives $L = 0$. If $e = 1$, $F(t; y, 0) = t^{k+2} Q(t; y)^h$ and $D(t; y, 0) = t\bigl((k+2)Q + htQ'\bigr)$ both vanish at $t = 0$, again forcing $L = 0$. Hence $D_0(t) := (k + 2e)Q + htQ'$ divides $t^{k+2e} Q^h$. Applying the multiplicity count of Step~1 (for $e = 0$ with $k$ replaced by $k + 2e \ge 1$) forces $Q(t; y) = t^m$, i.e., $y_1 = \dots = y_m = 0$, which is not a point in $\PP^m(\C)$.
+
+\step{Step 5: B{\'e}zout count.} Every solution in $\PP^m(\C)$ lies in the affine chart $w = 1$ and is nonsingular, hence isolated in compact $\PP^m(\C)$, so the intersection is finite of multiplicity $1$ at every point. The $m$ homogeneous equations have consecutive degrees $N - d - m, N - d - m + 1, \dots, N - d - 1$ (for $e = 0$, $H(w;y,w)$ supplies degree $N - 2m = N - d - m$ and $s_i$ supplies degrees $N - 2m + 1, \dots, N - m - 1$; for $e = 1$, $s_i$ for $0 \le i \le m - 1$ supplies degrees $N - 2m - 1, \dots, N - m - 2$).
+
+By projective B{\'e}zout's theorem, there are $\prod_{r=0}^{m-1}(N - d - 1 - r)$ ordered root tuples. Dividing by $m!$ (as all roots are distinct) yields $B = \binom{N - d - 1}{m}$.
+\end{proof}
+
+\begin{remark}\label{rem:weighted-count}
+The Lean proof of the count does not use B{\'e}zout's theorem, and it holds over every algebraically closed field of characteristic~$0$. It works with the coefficients $c_1, \dots, c_m$ of $Q$ and gives $c_j$ the weight $j$. The $m$ equations $f_i = 0$ then have weights $\kappa_i = N - d - 1 - i$, $0 \le i < m$, and by Step~4 their leading forms have only the zero $c = 0$ in common. By the Nullstellensatz every polynomial $u$ in $c$ of weight at most $r$ is a combination of finitely many monomials in $c$ with coefficients that are polynomials in the $f_i$, each term of weight at most $r$, if $f_i$ gets the weight $\kappa_i$. Let $p_1, \dots, p_s$ be solutions and $b_1, \dots, b_s$ polynomials with $b_j(p_i) = 1$ if $i = j$ and $0$ otherwise. Because the Jacobians are invertible, the $b_j$ are linearly independent over $\C[f_1, \dots, f_m]$, and if the $p_i$ are all solutions, a multiple $\rho u$ of every polynomial $u$, with a fixed polynomial $\rho \ne 0$ in the $f_i$, is a combination of the $b_j$ over $\C[f_1, \dots, f_m]$ (Nakayama's lemma). The number of monomials of weight at most $r$ grows like $r^m/(m!\prod_j j)$ in the $c_j$ and like $r^m/(m!\prod_i\kappa_i)$ in the $f_i$. Comparing the two gives $s = \prod_i\kappa_i/m! = \binom{N-d-1}{m}$.
+\end{remark}
+
+
+\subsection{The Width-Independent Class~1 Recurrence}\label{sec:recurrence}
+
+\begin{proof}[Proof of \Cref{cor:recurrence}]
+Fix $k \ge 1$, $n \ge 1$, and $N := 2n + k$. For any monic $Q(t) = \sum_{i=0}^n q_i t^{n-i}$ ($q_0 = 1$) and monic $V(t) = \sum_{j=0}^k v_j t^{k-j}$ ($v_0 = 1$), set $F := t^k Q^2$ and $D := k Q + 2 t Q'$.
+
+\step{Step 1: Differential equation equivalence.} We claim that
+\begin{equation}\label{eq:ode-class1}
+2 D' V + D V' = N^2 t^{k-1} Q
+\;\Longleftrightarrow\;
+\exists\, L \in \R,\quad N^2 F - L = D^2 V.
+\end{equation}
+Indeed, multiplying the left-hand side of~\eqref{eq:ode-class1} by $D$ gives $(D^2 V)' = 2 D D' V + D^2 V'$, while multiplying the right-hand side by $D$ gives $N^2 t^{k-1} Q D = N^2 F'$ by \Cref{lem:minimax-rolle}(2). Since $D \not\equiv 0$ and $\operatorname{char}(\R) = 0$, cancelling $D$ and integrating yields~\eqref{eq:ode-class1}.
+
+\step{Step 2: Coefficient-by-coefficient equivalence with~\eqref{eq:recurrence}--\eqref{eq:terminal-T}.}
+Write $D(t) = \sum_{i=0}^n (N - 2i) q_i t^{n-i}$. By the product rule, for every $0 \le r \le n + k$, the coefficient of $t^{n + k - 1 - r}$ in $2 D' V + D V'$ is
+\[
+\sum_{\substack{i + j = r \\ 0 \le i \le n,\; 0 \le j \le k}} \bigl(2(n - i) + (k - j)\bigr)(N - 2i) q_i v_j
+= \sum_{\substack{i + j = r \\ 0 \le i \le n,\; 0 \le j \le k}} (N - 2i - j)(N - 2i) q_i v_j,
+\]
+since $2(n-i) + (k-j) = N - 2i - j$. Comparing with the coefficient of $t^{n+k-1-r}$ in $N^2 t^{k-1} Q = \sum_{r=0}^n N^2 q_r t^{n+k-1-r}$:
+\begin{itemize}
+  \item For $r = 0$, both sides equal $N^2 q_0 v_0 = N^2$.
+  \item For $1 \le r \le n$, separating the $j = 0$ term $(N - 2r)^2 q_r v_0 = (N - 2r)^2 q_r$ yields $\bigl(N^2 - (N - 2r)^2\bigr) q_r = T_r$, i.e., $4r(N - r) q_r = T_r$. Since $1 \le r \le n < N$, $4r(N - r) > 0$, so this is equivalent to $q_r = T_r / (4r(N - r))$.
+  \item For $n + 1 \le r \le n + k - 1$, $j = 0$ is absent ($i = r > n$) and the right-hand side is $0$, yielding $T_r = 0$.
+  \item For $r = n + k$, the only index pair is $(i, j) = (n, k)$, whose factor $N - 2n - k = 0$ vanishes identically.
+\end{itemize}
+Moreover, $V(1) = 0 \iff \sum_{j=0}^k v_j = 0 \iff v_k = -\sum_{j=0}^{k-1} v_j$.
+
+\step{Step 3: Bijection with $(\Sys_{k,n,1})$ and constant formula.}
+Let $Q_*$ be the unique solution of $(\Sys_{k,n,1})$ with $n$ distinct roots in $(0,1)$ from \Cref{thm:main-alg}. Setting $V_* := N^2 H_{Q_*}$ (which is monic of degree $k$ with $V_*(1) = 0$), we have $N^2 F_{Q_*} - N^2 L_* = D_{Q_*}^2 V_*$. By Steps~1--2, the coefficients $v^* = (v_1^*, \dots, v_{k-1}^*)$ of $V_*$ satisfy~\eqref{eq:terminal-T} and generate $Q_{v^*} = Q_*$.
+
+Conversely, if \emph{any} $v \in \R^{k-1}$ satisfies~\eqref{eq:terminal-T} and $Q_v$ has $n$ distinct roots in $(0,1)$, then Steps~1--2 yield $N^2 F_{Q_v} - L' = D_{Q_v}^2 V$ for a monic degree-$k$ polynomial $V$ with $V(1) = 0$. By uniqueness of Euclidean division of $F_{Q_v}$ by $D_{Q_v}^2$, we have $H_{Q_v} = N^{-2} V$ (so $H_{Q_v}(1) = 0$) and $R_{Q_v} \equiv N^{-2} L'$ (so $S_{Q_v} \equiv 0$). Thus $Q_v$ solves $(\Sys_{k,n,1})$ and passes the root rule, forcing $Q_v = Q_*$ by \Cref{thm:main-alg}, hence $V = N^2 H_{Q_*} = V_*$ and $v = v^*$.
+
+Finally, evaluating $N^2 F_{Q_*} - N^2 L_* = D_{Q_*}^2 V_*$ at $t = 0$ gives $-N^2 L_* = k^2 Q_*(0)^2 v_k^*$. Since $L_* > 0$ and $Q_*(0) \neq 0$, this forces $v_k^* < 0$ and
+\[
+C_{k,n,1} = 2^k \frac{\sqrt{L_*}}{|Q_*(0)|} = \frac{2^k k}{N}\sqrt{-v_k^*}. \qedhere
+\]
+\end{proof}
+
+
+%=============================================================================
+\section{The limit theorem}\label{sec:limit}
+%=============================================================================
+
+\subsection{The limit problem}
+
+By \Cref{lem:fourier-cheb}, with $p(\xi) = P_u(\sin^2(\xi/2)) = u(0) + 2\sum_{r=1}^n u(r)\cos(r\xi)$ and $4t = |2\sin(\xi/2)|^2$,
+\begin{equation}\label{eq:trig-form}
+C_{k,n,j} = \min_{u \in \F_{n,j}} \max_{\xi \in \R} |2\sin(\xi/2)|^k\,|p(\xi)|,
+\end{equation}
+where $p$ runs through the real even trigonometric polynomials of degree at most $n$ with $p(0) = 1$, and in Class~2 also $p \ge 0$. For a real exponent $a > 0$ we define $C_j(a, n)$ by the same formula with the weight $|2\sin(\xi/2)|^a$, so that $C_{k,n,j} = C_j(k, n)$. The minimum exists by the compactness argument of \Cref{lem:minimax-rolle}(1).
+
+\begin{definition}\label{def:limit-problem}
+Let $\mathcal G_1$ be the set of even entire functions $g$ of exponential type at most $1$ that are real on $\R$ and satisfy $g(0) = 1$, and $\mathcal G_2$ the set of those $g \in \mathcal G_1$ with $g \ge 0$ on $\R$. For real $a > 0$ put
+\[
+E_j(a) = \inf_{g \in \mathcal G_j}\ \sup_{x \in \R} |x|^a\,|g(x)|, \qquad j \in \{1, 2\}.
+\]
+\end{definition}
+
+These are the sharp constants of the continuous version of the problem: for a real even distribution $u$ supported in $[-1,1]$ with $\widehat u(0) = 1$, the norm of $f \mapsto (u*f)^{(k)}$ on $L^2(\R)$ is $\sup_x |x|^k|\widehat u(x)|$, and by the Paley--Wiener--Schwartz theorem the possible $\widehat u$ with finite norm are the functions $g \in \mathcal G_1$ (and those in $\mathcal G_2$ if $\widehat u \ge 0$). We do not use this interpretation.
+
+\begin{theorem}[Limit theorem]\label{thm:A}
+Let $a > 0$ and $j \in \{1, 2\}$. Then $0 < E_j(a) < \infty$ and
+\[
+\lim_{n\to\infty} n^a\, C_j(a,n) = E_j(a).
+\]
+More precisely, with $r = \lceil a/2 \rceil$:
+\begin{enumerate}
+  \item $E_1(a) \le (n + a/2)^a\, C_1(a,n)$ for all $n \ge 0$ when $a$ is an integer, and $E_j(a) \le (n + r)^a\, C_j(a, n)$ for all $n \ge 0$, all real $a$ and both classes.
+  \item If $a \ge 2$, then $C_2(a,n) \le E_2(a)/(n+1)^a$ for all $n \ge 0$.
+  \item If $a \ge 2$ and $\varepsilon_n := 2\zeta(a)E_1(a)/(2\pi(n+1))^a < 1$, then $C_1(a,n) \le E_1(a)/\bigl((n+1)^a(1-\varepsilon_n)\bigr)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[One function for both classes]\label{thm:B}
+For every real $a > 0$ and $m \ge 0$, $C_2(a, 2m) = C_1(a/2, m)^2$, and $E_2(a) = 2^a E_1(a/2)^2$.
+\end{theorem}
+
+Consequently, for every order $k \ge 1$,
+\begin{equation}\label{eq:both-limits}
+\lim_{n\to\infty} n^k C_{k,n,1} = E_1(k), \qquad \lim_{n\to\infty} n^k C_{k,n,2} = 2^k E_1(k/2)^2 .
+\end{equation}
+For $k = 2$ in Class~2, parts (1) and (2) of \Cref{thm:A} give $C_{2,n,2} = 4/(n+1)^2$ for every $n$, the theorem of Kravitz and Steinerberger~\cite[Theorem~2]{KS21}.
+
+\subsection{Proof of \texorpdfstring{\Cref{thm:A}}{the limit theorem}}
+
+All results of this section are formalized in Lean (\Cref{sec:verification}).
+
+\step{Finiteness and positivity.} The function $(\sin(x/2q)/(x/2q))^{2q}$ lies in $\mathcal G_2$ and has finite weighted supremum for $2q \ge a$, so $E_j(a) < \infty$. If $g \in \mathcal G_1$ has $S = \sup|x|^a|g| < \infty$, then $g$ is bounded on $\R$; let $M = \sup_{\R}|g| \ge 1$. If $S < 1/2$, then $|g| < 1/2$ for $|x| \ge 1$, so $M$ is attained at some $x_0 \in (-1, 1)$, where $g'(x_0) = 0$. By Bernstein's inequality for entire functions of exponential type, $|g''| \le M$ on $\R$, so by Taylor's formula $|g(x_0 \pm 1)| \ge M/2 \ge 1/2$, and one of $x_0 \pm 1$ has modulus in $[1, 2]$; then $S \ge 1/2$. Hence $E_j(a) \ge 1/2$.
+
+\step{Lower bounds (part 1).} Let $s(z) = \sin z / z$, an even entire function of type $1$ with $|s| \le 1$ on $\R$. Let $p$ be optimal for $C_1(k, n)$, $k$ an integer, and $N = n + k/2$. Put $g(z) = p(z/N)\,s(z/2N)^k$. It is even, real, $g(0) = 1$, of type at most $n/N + k/(2N) = 1$, and for real $x$, with $\xi = x/N$,
+\[
+|x|^k |g(x)| = |p(\xi)|\,|x\, s(x/2N)|^k = |p(\xi)|\,|2N\sin(\xi/2)|^k \le N^k C_1(k,n).
+\]
+For real $a$ and either class take $N = n + r$ and $g(z) = p(z/N)\,s(z/2N)^{2r}$, which is non-negative if $p \ge 0$; since $2r \ge a$ and $|s| \le 1$, $|x|^a|g(x)| \le |p(\xi)|\,|x\,s(x/2N)|^a \le N^a C_j(a, n)$.
+
+\step{Upper bounds (parts 2 and 3), $a \ge 2$.} Let $g \in \mathcal G_j$ with $S = \sup|x|^a|g| < \infty$, and $M = n + 1$. Then $g \in L^1 \cap L^2$. By the Paley--Wiener theorem its Fourier transform $\widehat g(\tau) = \int g(x)e^{-ix\tau}\,dx$ vanishes almost everywhere outside $[-1,1]$; since $g \in L^1$, $\widehat g$ is continuous, so it vanishes on $|\tau| \ge 1$, the endpoints included. Put
+\[
+p(\xi) = \sum_{l \in \Z} g\bigl(M(\xi + 2\pi l)\bigr).
+\]
+The series converges uniformly, so $p$ is continuous, real, even, $2\pi$-periodic, and $p \ge 0$ in Class~2. Its Fourier coefficients are $\widehat g(m/M)/(2\pi M)$, which vanish for $|m| \ge M$, so $p$ is a trigonometric polynomial of degree at most $n$. Since $\sum_l (\xi + 2\pi l)^{-2} = (2\sin(\xi/2))^{-2}$ and $\sum |c_l|^{a/2} \le (\sum |c_l|)^{a/2}$ for $a \ge 2$,
+\[
+M^a |p(\xi)| \le S \sum_l |\xi + 2\pi l|^{-a} \le S\,|2\sin(\xi/2)|^{-a}.
+\]
+At $\xi = 0$, $p(0) = 1 + 2\sum_{l \ge 1} g(2\pi M l)$, which is at least $1$ in Class~2 and at least $1 - 2S\zeta(a)/(2\pi M)^a$ in Class~1. When $p(0) > 0$, $p/p(0)$ is admissible, so $C_j(a,n) \le S/(M^a p(0))$. Letting $S$ decrease to $E_j(a)$ gives parts (2) and (3).
+
+\step{Upper bound for $0 < a < 2$.} Let $g \in \mathcal G_j$ with $S < \infty$ and $0 < \delta < 1$. Then $g_\delta(x) = g((1-\delta)x)\,s(\delta x/2)^2 \in \mathcal G_j$, $\sup|x|^a|g_\delta| \le S/(1-\delta)^a$, and $|g_\delta(x)| \le A_\delta|x|^{-a-2}$. Periodizing $g_\delta$ at scale $n$ as above gives a trigonometric polynomial $p$ of degree at most $n$. For $|\xi| \le \pi$, using $|2\sin(\xi/2)| \le |\xi|$ and $|\xi + 2\pi l| \ge \pi|l|$ for $l \ne 0$,
+\[
+n^a |2\sin(\xi/2)|^a |p(\xi)| \le |n\xi|^a |g_\delta(n\xi)| + O_\delta(n^{-2}) \le S(1-\delta)^{-a} + O_\delta(n^{-2}),
+\]
+and $p(0) = 1 + O_\delta(n^{-a-2})$. Hence $\limsup n^a C_j(a, n) \le S(1-\delta)^{-a}$; let $\delta \to 0$ and $S \to E_j(a)$. Together with part (1) this proves the limit for every $a > 0$. \qed
+
+\subsection{Proof of \texorpdfstring{\Cref{thm:B}}{the identity for the two classes}}
+
+\begin{lemma}[Finite problem, real exponent]\label{lem:finite-real}
+Let $a > 0$ and $n \ge 1$. The minimum of $\max_{[0,1]} t^{a/2}|P(t)|$ over real polynomials $P$ of degree at most $n$ with $P(0) = 1$ is attained. Every minimizer has $n$ simple zeros $y_1 < \cdots < y_n$ in $(0,1)$; the function $t^{a/2}|P|$ has exactly one critical point $t_i$ in each of $(0, y_1), \ldots, (y_{n-1}, y_n)$ and increases on $(y_n, 1]$; with $t_n = 1$, all $n + 1$ heights $t_i^{a/2}|P(t_i)|$ equal the minimum, and $(-1)^iP(t_i) > 0$.
+\end{lemma}
+
+\begin{proof}
+Existence follows by compactness as in \Cref{lem:minimax-rolle}(1). If the contact set split into at most $n$ blocks of constant sign, the polynomial $P - \varepsilon U$ with $U(t) = t\prod(t - c_i)$, the $c_i$ chosen between the blocks and the sign of $U$ equal to that of $P$ on each block, would be better for small $\varepsilon > 0$. Hence there are $n + 1$ alternating contacts, and so $n$ zeros in $(0,1)$. Now $(t^{a/2}P)' = \frac12 t^{a/2-1}(aP + 2tP')$, and $aP + 2tP'$ has degree $n$ and, by Rolle's theorem, a zero in each of the $n$ intervals named, so exactly one there and none elsewhere. The contacts lie in different intervals, so all heights are equal.
+\end{proof}
+
+\begin{proof}[Proof of \Cref{thm:B}]
+Let $q$ be optimal for $C_1(a/2, m)$. Then $q^2$ is admissible in Class~2 for width $2m$, and $|2\sin(\xi/2)|^a q^2 = (|2\sin(\xi/2)|^{a/2}|q|)^2 \le C_1(a/2,m)^2$, so $C_2(a, 2m) \le C_1(a/2,m)^2$. Conversely, by \Cref{lem:finite-real}, $q^2$ (as a polynomial in $t$) has $2m + 1$ nodes in $(0, 1]$, alternately peaks of $t^{a/2}q^2$ and zeros of $q$, beginning and ending with a peak. If a non-negative $P$ of degree at most $2m$ with $P(0) = 1$ had a smaller weighted maximum, then $V = P - q^2$ would be negative at the peaks and non-negative at the zeros, with $V(0) = 0$. In the Lagrange formula $V(0) = \sum_i V(x_i)w_i$ at these nodes, $(-1)^iw_i > 0$ by \Cref{lem:lagrange}, so every term is at most $0$ and the peak terms are negative, a contradiction. Hence $C_2(a, 2m) = C_1(a/2, m)^2$. Multiplying by $(2m)^a$,
+\[
+(2m)^a C_2(a, 2m) = 2^a\bigl(m^{a/2} C_1(a/2, m)\bigr)^2 \longrightarrow 2^a E_1(a/2)^2,
+\]
+and by \Cref{thm:A} the left side tends to $E_2(a)$.
+\end{proof}
+
+For integer orders the finite identity $C_{2k,2n,2} = C_{k,n,1}^2$ is due to Gait{\'a}n, Garz{\'o}n and Madrid~\cite{GGM26}.
+
+%=============================================================================
+\section{The extremal function and the limit equations}\label{sec:extremal}
+%=============================================================================
+
+\begin{theorem}[The extremal function]\label{thm:C}
+For every real $a > 0$ the infimum $E_1(a)$ is attained by exactly one function $g_a \in \mathcal G_1$. It has exponential type exactly $1$ and infinitely many zeros, all real and simple, $\pm x_1, \pm x_2, \ldots$ with $0 < x_1 < x_2 < \cdots$. With $x_0 = 0$, the function $x^a|g_a(x)|$ has on each interval $(x_i, x_{i+1})$ exactly one critical point $p_i$, and all these peaks have the height $E_1(a)$. If $P_n$ is the extremal polynomial of \Cref{lem:finite-real}, then $P_n(\sin^2(x/2n)) \to g_a(x)$ uniformly on compact subsets of $\C$. The infimum $E_2(a)$ is attained by exactly one function, $g_{a/2}(x/2)^2$.
+\end{theorem}
+
+\begin{theorem}[Integer order: $k - 1$ numbers]\label{thm:D}
+Let $k \ge 1$ be an integer, $g = g_k$, $E = E_1(k)$ and $D = kg + xg'$. There is a unique real polynomial $W$ with
+\begin{equation}\label{eq:A}
+E^2 - x^{2k} g(x)^2 = D(x)^2\, W(x^2).
+\end{equation}
+It is monic, of degree $k-1$, positive on $[0,\infty)$, and for all real $x$
+\begin{equation}\label{eq:theta}
+E_1(k) = k\sqrt{W(0)}, \qquad x^k g(x) = E \sin\theta(x), \qquad \theta(x) = \int_0^x \frac{u^{k-1}\,du}{\sqrt{W(u^2)}} .
+\end{equation}
+\begin{enumerate}
+  \item \emph{(Selection rule.)} Let $W$ be a real monic polynomial of degree $k - 1$ with $W(0) > 0$ for which $\Phi = k\sqrt{W(0)}\,\sin\theta$, defined near $0$ by~\eqref{eq:theta}, continues to an entire function, and $g = \Phi/x^k$ has only real zeros. Then $g = g_k$, $W$ is the polynomial of~\eqref{eq:A}, and $E_1(k) = k\sqrt{W(0)}$.
+  \item \emph{(The equations.)} $\Phi$ continues to an entire function if and only if the roots of $W(z^2)$ are simple and, for one root $\alpha$ of each pair $\pm\alpha$, $\cos\theta(\alpha) = 0$, with $\theta$ continued along fixed disjoint arcs from $0$. These are $k - 1$ analytic equations for the $k-1$ unknown coefficients of $W$.
+  \item \emph{(Power series form.)} Write $W = \sum_{i<k} w_i X^i$ with $w_{k-1} = 1$ and $D = \sum_j d_j X^j$ with $X = x^2$. Then~\eqref{eq:A} is equivalent to $d_0 = k$, $E^2 = k^2 w_0$, $g_j = d_j/(k+2j)$ and
+  \[
+  \sum_{i=0}^{k-1} (2s - i)\, w_i\, d_{s-i} + \frac{d_{s-k}}{2s-k} = 0 \qquad (s \ge 1),
+  \]
+  where $d_j = 0$ for $j < 0$, so that the last term occurs only for $s \ge k$. For every $w$ with $w_0 > 0$ and $w_{k-1} = 1$ this recurrence determines a power series $D$, and $w$ is the extremal one if and only if $D$ is entire and all zeros of $g = \sum_j g_jx^{2j}$ are real. The second condition cannot be omitted: for $k = 2$, $D$ is entire for $w_0 = (\pi/2 + \pi l)^2$ with every integer $l \ge 0$, and only $l = 0$ is extremal.
+\end{enumerate}
+\end{theorem}
+
+In $X = x^2$, $\theta = \frac12\int_0^{x^2} X^{(k-2)/2}\,dX/\sqrt{W(X)}$ lives on the curve $y^2 = W(X)$ for even $k$ and $y^2 = X\,W(X)$ for odd $k$, of genus $\lfloor (k-1)/2 \rfloor$, the genus of the curves of the finite problem (\Cref{prop:genus}). The recurrence in part~(3) is the limit of the recurrence of \Cref{cor:recurrence} under $t \approx x^2/4n^2$.
+
+\begin{theorem}[Bounds by Bessel functions]\label{thm:E}
+Let $A(a) = 2^a\Gamma(a+\tfrac12)/\sqrt\pi$, and let $B(a)$ be the height of the first positive peak of $2^{a-1/2}\Gamma(a+\tfrac12)\sqrt{x}\,J_{a-1/2}(x)$. Then $A(a) < E_1(a) \le B(a)$ for $a > 1$, $E_1(1) = 1$, and $B(a) \le E_1(a) \le A(a)$ for $0 < a < 1$. In particular $E_1(a)^{1/a}/a \to 2/e$ as $a \to \infty$, and $E_1(k) \ge (2k-1)!!$ for integers $k \ge 1$, with equality only for $k = 1$. For $a > 1$ also $B(a) \le A(a)\sqrt{(a+2)/2}$.
+\end{theorem}
+
+\subsection{Proof of \texorpdfstring{\Cref{thm:C}}{the theorem on the extremal function}}
+
+The uniqueness rests on an elementary estimate: Lagrange interpolation at the peaks bounds the difference of two polynomials in the whole complex plane, not only at $0$.
+
+\begin{lemma}[Stability]\label{lem:stability}
+Let $P$ be a minimizer of \Cref{lem:finite-real} of degree $n$, with nodes $t_0 < \cdots < t_n = 1$ and minimum $m$, and let $R$ be a real polynomial of degree at most $n$ with $R(0) = 1$ and $\max_{[0,1]}t^{a/2}|R(t)| \le m'$. Then for every complex $\tau$
+\[
+|R(\tau) - P(\tau)| \le 2\Bigl(\frac{m'}{m} - 1\Bigr)\prod_{i=0}^n\Bigl(1 + \frac{|\tau|}{t_i}\Bigr) .
+\]
+The same holds in Class~2 for $P = q^2$, $q$ a minimizer of degree $n/2$ for the exponent $a/2$, for $R \ge 0$ on $[0,1]$, with the $n + 1$ nodes of $q^2$ (peaks and zeros in turn) in place of the $t_i$.
+\end{lemma}
+
+\begin{proof}
+Let $V = R - P$ and let $w_i$ be the Lagrange weights at $0$ of the nodes, so that $(-1)^iw_i > 0$ (\Cref{lem:lagrange}). Put $\omega_i = |w_i|\,t_i^{-a/2}$. In Class~1, $1 = P(0) = \sum_i P(t_i)w_i = m\sum_i\omega_i$, and $(-1)^iV(t_i) \le (m' - m)t_i^{-a/2}$, so $V(t_i)w_i \le (m' - m)\omega_i$. The positive terms of $\sum_i V(t_i)w_i$ therefore add up to at most $m'/m - 1$, and since the whole sum is $V(0) = 0$, $\sum_i|V(t_i)w_i| \le 2(m'/m - 1)$. For every $\tau$, Lagrange interpolation gives
+\[
+V(\tau) = \sum_{i=0}^n V(t_i)\,w_i\prod_{j \ne i}\Bigl(1 - \frac{\tau}{t_j}\Bigr),
+\]
+because $(\tau - t_j)/(t_i - t_j) = \frac{-t_j}{t_i - t_j}(1 - \tau/t_j)$. This proves the claim. In Class~2 the terms at the zeros of $q$ are at most $0$, since there $V = R \ge 0$ and $w_i < 0$, and the terms at the peaks are estimated as before.
+\end{proof}
+
+With $m' = m$ the lemma shows that the minimizer of \Cref{lem:finite-real} is unique; we call it $P_n$.
+
+Fix $a > 0$ and put $E = E_1(a)$. For $n \ge 1$ let $p_n(\xi) = P_n(\sin^2(\xi/2))$, $g_n(x) = p_n(x/n)$, $b_n(x) = 2n\sin(x/2n)$, and $S_n = n^a C_1(a, n)$. Then $|b_n(x)|^a|g_n(x)| \le S_n$, with equality at the points $q_i^{(n)} \in (0, \pi n]$ with $\sin^2(q_i^{(n)}/2n) = t_i$, and $S_n \to E$ by \Cref{thm:A}.
+
+\step{Existence.} For $1 \le |x| \le \pi n$ we have $|b_n(x)| \ge 2|x|/\pi$, so $|g_n| \le (\pi/2)^aS_n$ there. If $M_n = \max_{\R}|g_n|$ is attained in $(-1,1)$, Bernstein's inequality ($|g_n''| \le M_n$) and Taylor's formula give $|g_n| \ge M_n/2$ at a point with $1 \le |x| \le 2$. Hence $M_n \le 2(\pi/2)^aS_n$ is bounded, say by $B$, and $|g_n(x+iy)| \le Be^{|y|}$. So the $g_n$ form a normal family; let $g$ be a limit along a subsequence. It is even, real, $g(0) = 1$, of type at most $1$, and $|x|^a|g(x)| \le E$: so $g$ is extremal. Its type is exactly $1$: type $\sigma < 1$ would make $g(x/\sigma') \in \mathcal G_1$, $\max(\sigma, \frac12) \le \sigma' < 1$, better.
+
+\step{The product in \Cref{lem:stability} is bounded.} Let $\tau = \sin^2(z/2n)$, so that $|\tau| \le \sinh^2(|z|/2n)$. Since $t_i > y_i$ for $i \ge 1$ and $P_n(t) = \prod_i(1 - t/y_i)$,
+\[
+\prod_{i=1}^n\Bigl(1 + \frac{|\tau|}{t_i}\Bigr) \le P_n\bigl(-\sinh^2(|z|/2n)\bigr) = g_n(i|z|) \le Be^{|z|} .
+\]
+For the first factor, $S_n = (4n^2t_0)^{a/2}|P_n(t_0)| \le (4n^2t_0)^{a/2}B$, so $4n^2t_0$ is bounded below by a positive constant. Hence the product is at most $C(z)$, independent of $n$.
+
+\step{Uniqueness in Class~1.} Let $f \in \mathcal G_1$ with $\sup|x|^a|f| = E$. For $0 < \delta < 1$ let $f_\delta(x) = f((1-\delta)x)\,s(\delta x/2)^2$ and $Q_n(\xi) = \sum_l f_\delta(n(\xi + 2\pi l))$. As in the proof of \Cref{thm:A}, $Q_n$ is an even trigonometric polynomial of degree at most $n$, that is, a polynomial of degree at most $n$ in $t = \sin^2(\xi/2)$, with $Q_n(0) = 1 + O_\delta(n^{-a-2})$, $Q_n(x/n) = f_\delta(x) + O_\delta(n^{-a-2})$ for $|x| \le \pi n$, and $\max|n\,2\sin(\xi/2)|^a|Q_n| \le (1-\delta)^{-a}E + O_\delta(n^{-2})$. Applying \Cref{lem:stability} to $R = Q_n/Q_n(0)$ at $\tau = \sin^2(x/2n)$ and letting $n \to \infty$ along the subsequence,
+\[
+|f_\delta(x) - g(x)| \le 2\bigl((1-\delta)^{-a} - 1\bigr)C(x) \qquad (x \in \R).
+\]
+As $\delta \to 0$, $f(x) = g(x)$. So the extremal function is unique; and since every subsequence of $(g_n)$ has a subsequence tending to an extremal function, $g_n \to g$ locally uniformly on $\C$. We write $g_a = g$.
+
+\step{The nodes stay bounded.} For fixed $i$ the numbers $4n^2t_i$ (with $t_i = t_i^{(n)}$) are bounded in $n$. Let $K$ be the minimizer of degree $n - i$ for the exponent $a' = a + 2i + 2$, and $R(t) = K(t)\prod_{j<i}(1 - t/t_j)$. Then $\deg R \le n$, $R(0) = 1$ and $R(t_j) = 0$ for $j < i$. By \Cref{thm:A} for $a'$, $(4n^2t)^{a'/2}|K(t)|$ is bounded on $[0,1]$ independently of $n$, and $|1 - t/t_j| \le t/t_0 \le c\,4n^2t$ for $t \ge t_j$; so $(4n^2t)^{a/2}|R(t)| \le c_i/(4n^2t)$ for $t \ge t_i$. If $4n^2t_i$ were too large, this would be less than $S_n$ at all nodes $t_j$, $j \ge i$, and then $P_n - R$ would have the sign of $w_j$ at every node, which contradicts $0 = (P_n - R)(0) = \sum_j(P_n - R)(t_j)w_j$.
+
+\step{Zeros and peaks.} By the last step and a diagonal argument there is a subsequence along which, for every $i$, $q_i^{(n)} \to p_i$ and the $i$-th positive zero of $g_n$ tends to a number $x_i$ (in the order $q_0^{(n)}, x_1^{(n)}, q_1^{(n)}, x_2^{(n)}, \dots$). In the limit $p_i^a(-1)^ig(p_i) = E$ and $g(x_i) = 0$, so $0 < p_0 < x_1 < p_1 < x_2 < \cdots$. The $p_i$ tend to infinity: at a finite limit point $g$ would be discontinuous, because the signs alternate.
+
+There are no other zeros. By Hurwitz's theorem every zero of $g$ is a limit of zeros of the $g_n$, which in every fixed disc and for large $n$ are among $\pm x_i^{(n)}$; since the $x_i$ tend to infinity, only finitely many indices occur, so the zero is one of $\pm x_i$. The same argument applies to $D := ag + xg'$, the limit of $aP_n + 2tP_n'$ at $t = \sin^2(x/2n)$, whose zeros are $t_0, \dots, t_{n-1}$ (\Cref{lem:finite-real}): the zeros of $D$ are exactly $\pm p_0, \pm p_1, \dots$. So $x^a|g|$, whose derivative is $\pm x^{a-1}D$, has exactly one critical point in each interval. The zeros of $g$ are simple, since at a multiple zero $D = 0$, while $g(p_i) \ne 0$.
+
+\step{Class~2.} The function $G(x) = g_{a/2}(x/2)^2$ is extremal for $E_2(a)$ by \Cref{thm:B}. Take $n = 2m$ and $P = q_m^2$ with $q_m$ the minimizer for the exponent $a/2$ and degree $m$; then $P(\sin^2(x/2n)) \to G(x)$. The product over the $2m + 1$ nodes is at most the square of the product for $q_m$, because each zero of $q_m$ lies beyond the peak before it; so it is bounded by $C(z/2)^2$ as above. For $f \in \mathcal G_2$ extremal, $f_\delta$ and $Q_n$ are non-negative, and the second part of \Cref{lem:stability} gives $f = G$ as in Class~1. \qed
+
+\subsection{Proof of \texorpdfstring{\Cref{thm:D}}{the theorem on integer orders}}
+
+\step{Existence of $W$, degree and convergence.} Let $a = k$ be an integer. We use \Cref{lem:finite-shape} below, whose proof needs only \Cref{sec:main}: with $N = 2n + k$, $\Phi_\nu(z) = z^kP_n(z^2/N^2)$ and $E_\nu = (n + k/2)^kC_{k,n,1}$ there is a real monic polynomial $W_\nu$ of degree $k-1$ with
+\[
+E_\nu^2 - \Phi_\nu(z)^2 = D_\nu(z)^2\,(1 - z^2/N^2)\,W_\nu(z^2), \qquad D_\nu(z) = \bigl(kP_n + 2tP_n'\bigr)\big|_{t = z^2/N^2} .
+\]
+For real $z$, $z^2/N^2 = \sin^2(x_n/2n)$ with $x_n \to z$, so by \Cref{thm:C} $\Phi_\nu(z) \to z^kg(z)$ and $D_\nu(z) \to D(z)$, and $E_\nu \to E$ by \Cref{thm:A}. Hence $W_\nu(z^2) \to (E^2 - z^{2k}g(z)^2)/D(z)^2$ whenever $D(z) \ne 0$. Choosing $k - 1$ points $z_i \in (0, p_0)$, where $D \ne 0$, we see that the monic polynomials $W_\nu$ of degree $k - 1$ converge at $k - 1$ points, so their coefficients converge to those of a real monic polynomial $W$ of degree $k-1$, and~\eqref{eq:A} holds for real, hence for all complex $z$. A real polynomial is determined by~\eqref{eq:A} because $D \not\equiv 0$, and at $x = 0$, $E^2 = k^2W(0)$.
+
+\step{A first-order equation, and $W > 0$ on $[0,\infty)$.} Differentiating~\eqref{eq:A} and dividing by $2D$, since $\Phi := x^kg$ has $\Phi' = x^{k-1}D$,
+\begin{equation}\label{eq:first-order}
+D'(x)\,W(x^2) + x\,D(x)\,W'(x^2) = -x^{2k-1}g(x) .
+\end{equation}
+By~\eqref{eq:A} and $|\Phi| \le E$, $W(x^2) \ge 0$ for real $x$ (at the zeros of $D$ by continuity). If $W(x^2) = 0$ with $x > 0$, then $\Phi(x)^2 = E^2$ is a maximum, so $D(x) = 0$, and~\eqref{eq:first-order} gives $g(x) = 0$, a contradiction.
+
+\step{The formula~\eqref{eq:theta}, for all real $x$.} Let $\theta$ be the integral in~\eqref{eq:theta}, $\mathcal A = \Phi/E$ and $\mathcal B = \sqrt{W(x^2)}\,D/E$. Then $\mathcal A' = \theta'\mathcal B$, and $\mathcal B' = -\theta'\mathcal A$ by~\eqref{eq:first-order}, with $\mathcal A(0) = 0$ and $\mathcal B(0) = k\sqrt{W(0)}/E = 1$. So $\mathcal A\cos\theta - \mathcal B\sin\theta$ and $\mathcal A\sin\theta + \mathcal B\cos\theta$ are constant, equal to $0$ and $1$, and $\mathcal A = \sin\theta$.
+
+\step{Part (3).} Differentiating $E^2 - X^kg^2 = D^2W$ in $X$, with $D = kg + 2Xg_X$, gives $-X^{k-1}gD = 2DD_XW + D^2W_X$; cancel $D$ and compare coefficients of $X^{s-1}$. Conversely the recurrence integrates back to~\eqref{eq:A}. The term with $i = 0$ is $2s\,w_0d_s$, so the recurrence determines $D$. If $W$ is the extremal polynomial, $D$ is entire because $g_k$ is, and the zeros of $g_k$ are real by \Cref{thm:C}. If $D$ is entire and $g$ has only real zeros, then~\eqref{eq:A} holds with $E = k\sqrt{w_0}$, and $W$ is extremal by the argument for part~(1). For $k = 2$ we have $\theta(x) = \sqrt{x^2 + w_0} - \sqrt{w_0}$, and $\sin\theta$ is entire exactly when $\cos\sqrt{w_0} = 0$; then $x^2g(x) = \mp 2\sqrt{w_0}\cos\sqrt{x^2 + w_0}$ vanishes at $x^2 = \pi^2/4 - w_0$, which is negative if $l \ge 1$.
+
+\step{Part (2).} Let $W$ be real, monic, of degree $k-1$, $W(0) > 0$, $E = k\sqrt{W(0)}$, and $\Phi = E\sin\theta$ near $0$. If $\Phi$ is entire, every root $\alpha$ of $W(z^2)$ is simple: $\alpha \ne 0$, and if $u$ and $v$ are the orders at $\alpha$ of $\Phi - \Phi(\alpha)$ and of $W(z^2)$, the differential equation gives $2(u-1) + v = u$, so $u = v = 1$. If the roots are simple, choose disjoint simple arcs from $0$ to them, symmetric under $z \mapsto -z$. Near $\alpha$, $\theta(z)$ is $\theta(\alpha)$ plus an odd power series in $\sqrt{z - \alpha}$ with nonzero first term, so $\sin\theta$ is regular at $\alpha$ exactly when $\cos\theta(\alpha) = 0$; the opposite root gives the same condition since $\theta(-z) = (-1)^k\theta(z)$. Loops along these arcs around one puncture each generate the fundamental group of the punctured plane, and under these conditions each of them returns the germ of $\Phi$ to itself; so $\Phi$ is single-valued on the punctured plane and bounded near the punctures, hence entire. Conversely, if $\Phi$ is entire the conditions hold.
+
+\step{Part (1).} Let $W$ and $g = \Phi/x^k$ be as in part~(1), with only real zeros, and $E' = k\sqrt{W(0)}$. Let $R$ exceed the moduli of all roots of $W(z^2)$. In $|z| > R$, $z^{k-1}/\sqrt{W(z^2)}$ has a branch $1 + O(z^{-2})$, which is even and so has no residue at infinity, with single-valued primitive $\theta(z) = z + \beta + O(1/z)$, and $\Phi = E'\cos\theta$ there after renaming $\beta$. Since $\Phi$ is real on the real axis, comparing at large integer and half-integer multiples of $\pi$ shows that $\beta$ is real. Hence $\Phi$ is bounded on $\R$, $g$ has type $1$, $g \in \mathcal G_1$, and $g$ has infinitely many zeros, which are real by assumption and simple: at a zero $x_i > 0$, \eqref{eq:A} gives $E'^2 = x_i^2g'(x_i)^2W(x_i^2)$. So $x^k|g|$ has exactly one critical point $p_i$ between consecutive zeros (first paragraph of the proof of \Cref{lem:peaks}, which uses only this), $D(p_i) = 0$, and~\eqref{eq:A} gives the height $E'$ at all of them: $\sup|x|^k|g| = E' \ge E_1(k)$. Parity gives $2\beta \equiv k\pi \pmod{2\pi}$, so on the circles $|z| = R_m$, $R_m = m\pi + \pi/2 - \beta$, which stay a fixed distance from the zeros of $\sin(z + \beta)$,
+\begin{equation}\label{eq:H}
+|D(z)| = |z|^{1-k}|\Phi'(z)| \ge c\,|z|^{1-k}e^{|\mathrm{Im}\,z|}.
+\end{equation}
+\Cref{lem:peaks} below then gives $E_1(k) \ge E'$. So $E' = E_1(k)$, $g$ is extremal, and $g = g_k$ by \Cref{thm:C}. \qed
+
+\begin{lemma}[Lower bound from peaks]\label{lem:peaks}
+Let $W$ and $f = \Phi/x^k$ be as in part~(1) of \Cref{thm:D}, with only real zeros, and $E' = k\sqrt{W(0)}$. Then $E_1(k) \ge E'$.
+\end{lemma}
+
+\begin{proof}
+As shown above, $f \in \mathcal G_1$, its zeros $\pm x_j$ are simple, all heights $p_i^k|f(p_i)|$ are $E'$, where $p_i$ are the critical points of $x^k|f|$ between consecutive zeros, and $D = kf + zf'$ satisfies~\eqref{eq:H}. The zeros of $D$ are exactly the $\pm p_i$, all simple: since $f$ is even, of exponential type, and $f(0) = 1$, Hadamard's theorem gives $f = \prod_j(1 - z^2/x_j^2)$, so with $\zeta = z^2$, $D/f = k - \sum_j 2\zeta/(x_j^2 - \zeta)$. For non-real $\zeta$ each $\mathrm{Im}(\zeta/(x_j^2 - \zeta))$ has the sign of $\mathrm{Im}\,\zeta$, for $\zeta \le 0$ the value is at least $k$, and at the zeros of $f$ we have $D = zf' \ne 0$. For $\zeta > 0$ the derivative of $D/f$ in $\zeta$ is $-\sum_j 2x_j^2/(x_j^2 - \zeta)^2 < 0$; so $D/f$ decreases strictly from $k$ to $-\infty$ on $[0, x_1^2)$ and from $+\infty$ to $-\infty$ on each $(x_j^2, x_{j+1}^2)$, and has exactly one zero there, which is simple. (This also shows that $x^k|f|$ has exactly one critical point between consecutive zeros.) Suppose that some $g \in \mathcal G_1$ has $\sup|x|^k|g| < E'$, and let $h = f - g$: it is even, $h(0) = 0$, and $h(p_i)$ has the sign of $f(p_i)$. The function $h/(zD)$ is regular at $0$. At $p_i$ its residue is $h(p_i)/(p_iD'(p_i))$, and $D'(p_i) = p_i^{1-k}(x^kf)''(p_i)$ has the sign opposite to $f(p_i)$; so all residues at $\pm p_i$ are negative and $\frac1{2\pi i}\oint_{|z|=R_m} h/(zD) \le 2h(p_0)/(p_0D'(p_0)) < 0$. On the other hand $|h(z)| \le C|z|^{-k}e^{|\mathrm{Im}\,z|}$, where $C = \sup_{\R}|x|^k|h(x)| < \infty$. To see this, note that $z^kh(z)$ is entire, of exponential type at most $1$, and bounded by $C$ on $\R$, so $|z^kh(z)| \le C\,e^{|\mathrm{Im}\,z|}$ by the Phragm{\'e}n--Lindel{\"o}f principle, applied to $z^kh(z)e^{\pm iz}$ in the two half planes. With~\eqref{eq:H}, $|h/(zD)| = O(R_m^{-2})$ on the circles, so the integrals tend to $0$, a contradiction.
+\end{proof}
+
+\subsection{Proof of \texorpdfstring{\Cref{thm:E}}{the Bessel bounds}}
+
+For $a = 1$, $C_{1,n,1} = 2/(2n+1)$ and \Cref{thm:A} give $E_1(1) = 1$. Let $a \ne 1$, $b = a + \frac12$ and $c = a(a-1)$. The proof uses the finite problem with the polynomials
+\[
+P_n(t) = {}_2F_1(-n, n+a; b; t) = \sum_{m=0}^n \frac{(-n)_m(n+a)_m}{(b)_m\,m!}\,t^m, \qquad D_n = \tfrac a2P_n + tP_n' .
+\]
+
+\step{Zeros.} More generally let $P_{n,\alpha,\beta} = {}_2F_1(-n, n+\alpha; \beta; t)$ with $0 < \beta < \alpha + 1$. It satisfies
+\begin{equation}\label{eq:hyp}
+t(1-t)P'' + \bigl(\beta - (\alpha+1)t\bigr)P' + n(n+\alpha)P = 0, \qquad P_{n,\alpha,\beta}' = -\tfrac{n(n+\alpha)}{\beta}\,P_{n-1,\alpha+2,\beta+1} .
+\end{equation}
+By induction on $n$ it has $n$ distinct zeros in $(0,1)$: the function $t^\beta(1-t)^{\alpha+1-\beta}P'$ vanishes at $0$, at $1$ and at the $n - 1$ zeros of $P'$, and its derivative is $-n(n+\alpha)\,t^{\beta-1}(1-t)^{\alpha-\beta}P$, so Rolle's theorem applies. At $t = 1$, \eqref{eq:hyp} gives $P_{n,\alpha,\beta}(1) = \frac{\beta-\alpha-1}{\beta}P_{n-1,\alpha+2,\beta+1}(1)$, hence
+\[
+|P_n(1)| = \prod_{i=0}^{n-1}\frac{\frac12 + i}{a + \frac12 + i} .
+\]
+
+\step{Peaks.} Let $y_0 < \dots < y_{n-1}$ be the zeros of $P_n$. $D_n$ has the value $a/2$ at $0$ and alternating signs at the $y_i$, so it has zeros $t_0 < y_0 < t_1 < y_1 < \dots < t_{n-1} < y_{n-1}$, and no others because its degree is at most $n$. Put $t_n = 1$. The $t_i$, $i < n$, are the critical points of $t^{a/2}P_n$, and $(-1)^iP_n(t_i) > 0$ for $i \le n$. Let $h_i = t_i^{a/2}|P_n(t_i)|$ and $M = 2n + a$. By~\eqref{eq:hyp},
+\[
+t(1-t)D_n' = \frac{1 - a + at}{2}\,D_n - \frac{M^2t - c}{4}\,P_n ,
+\]
+and the function
+\[
+S_n(t) = t^a\Bigl(P_n^2 + \frac{4(1-t)D_n^2}{M^2t - c}\Bigr), \qquad S_n'(t) = -\frac{4c(1-t)\,t^{a-1}D_n^2}{(M^2t - c)^2},
+\]
+has the values $S_n(t_i) = h_i^2$ for all $i \le n$. (With $t = \sin^2\varphi$ and $u = \sin^a\varphi\,P_n(\sin^2\varphi)$ this is $u^2 + u'^2/q$ for the equation $u'' + qu = 0$, $q = M^2 - c/\sin^2\varphi$, as in Sonine's method.) For $a < 1$ we have $c < 0$ and the heights increase, $h_0 \le \dots \le h_n = |P_n(1)|$. For $a > 1$ they decrease, $h_0 \ge \dots \ge h_n$, as soon as $M^2t_0 > c$.
+
+\step{Bounds by the peaks.} The maximum of $t^{a/2}|P_n|$ on $[0,1]$ is the largest $h_i$. Conversely let $R$ be a polynomial of degree at most $n$ with $R(0) = 1$ and $t^{a/2}|R| \le \mu$ on $[0,1]$. Let $w_i$ be the Lagrange weights at $0$ of the nodes $t_i$ and $\omega_i = |w_i|\,t_i^{-a/2}$. Since $(-1)^iw_i > 0$ (\Cref{lem:lagrange}), interpolation at $0$ gives $1 = \sum_i h_i\omega_i$ and $1 \le \mu\sum_i\omega_i$. So $\mu \ge \min_i h_i$; and if $h_n$ is the smallest height, then, because $|w_0| = \prod_{j\ge1}t_j/(t_j - t_0) \ge 1$,
+\begin{equation}\label{eq:gain}
+h_n + \mu\,(h_0 - h_n)\,t_0^{-a/2} \le \mu .
+\end{equation}
+Let $m_n$ be the minimum of $\max_{[0,1]}t^{a/2}|R|$. Then $h_0 \le m_n \le h_n$ for $a < 1$, and $h_n \le m_n \le h_0$ for $a > 1$ and $M^2t_0 > c$.
+
+\step{The limit.} Let $\lambda = 4n(n+a)$. The coefficient of $s^m$ in $P_n(s/\lambda)$ is
+\[
+\frac{(-1/4)^m}{(b)_m\,m!}\prod_{i<m}\Bigl(1 - \frac{i(i+a)}{n(n+a)}\Bigr)
+\]
+for $m \le n$ and $0$ for $m > n$, and the product lies in $[0,1]$. So, uniformly on bounded sets, $P_n(s/\lambda) \to F(s) = \sum_m(-s/4)^m/((b)_m\,m!)$ and $D_n(s/\lambda) \to G = \frac a2F + sF'$. By the power series of $J_{a-1/2}$,
+\[
+\psi(x) := 2^{a-1/2}\,\Gamma(a+\tfrac12)\sqrt x\,J_{a-1/2}(x) = x^aF(x^2), \qquad \psi'(x) = 2x^{a-1}G(x^2) .
+\]
+As above, $sG' = \frac{1-a}{2}G - \frac{s-c}{4}F$. Let $y = s^{a/2}F$ and $H = s^{(a-1)/2}G$; then
+\[
+y' = s^{-1/2}H, \qquad H' = -\frac{s-c}{4s}\,s^{-1/2}\,y .
+\]
+We have $G(0) = a/2 > 0$. If $G$ had no zero on $(0,\infty)$, $y$ would be positive and increasing, and $H' \le -\frac18s^{-1/2}y(s_1)$ for $s \ge s_1 = 2|c| + 1$, so $H$ would become negative, a contradiction. Let $s_0$ be the first zero. On $(0, s_0]$ we have $y > 0$; if $c > 0$, then $H$ increases from $0$ on $(0,c)$, so in all cases $s_0 > c$, and $G'(s_0) < 0$. So $x_0 = \sqrt{s_0}$ is the first positive peak of $\psi$. By the uniform convergence $\lambda t_0 \to s_0$. Since $M^2 \ge \lambda$, the condition $M^2t_0 > c$ holds for large $n$, and $\lambda^{a/2}h_0 \to s_0^{a/2}F(s_0) = B(a)$. Euler's limit formula for $\Gamma$ gives $\lambda^{a/2}h_n = \lambda^{a/2}|P_n(1)| \to 2^a\,\Gamma(a+\frac12)/\Gamma(\frac12) = A(a)$, and $\lambda^{a/2}m_n \to E_1(a)$ by \Cref{thm:A} and \Cref{lem:finite-real}. This proves $B(a) \le E_1(a) \le A(a)$ for $a < 1$ and $A(a) \le E_1(a) \le B(a)$ for $a > 1$.
+
+\step{Strictness for $a > 1$.} The limit of~\eqref{eq:gain} with $\mu = m_n$ is $A(a) + E_1(a)\bigl(B(a) - A(a)\bigr)s_0^{-a/2} \le E_1(a)$, so it is enough that $B(a) > A(a)$. For $s > c$ let $S(s) = s^a\bigl(F^2 + 4G^2/(s-c)\bigr)$, the limit of $\lambda^aS_n(s/\lambda)$. From $S_n(s/\lambda) \ge S_n(1) = h_n^2$ we get $S(s) \ge A(a)^2$. On the other hand $S(s_0) = B(a)^2$, and $S' = -4c\,s^{a-1}G^2/(s-c)^2 < 0$ on an interval to the right of $s_0$.
+
+\step{Integer and large orders.} For integers, $\Gamma(k+\frac12) = (2k-1)!!\,\sqrt\pi/2^k$ gives $A(k) = (2k-1)!!$. For large $a$ we bound $B(a)$ by $A(a)$. The function $T_n(t) = t^{a-1}\bigl((M^2t - c)P_n^2 + 4(1-t)D_n^2\bigr)$ has the derivative $c\,t^{a-2}P_n^2 \ge 0$. Comparing $t_0$ with $1$ and passing to the limit we get $B(a)^2(s_0 - c) \le s_0A(a)^2$. Moreover $s_0 - c \ge 2\sqrt c$: $H$ increases on $(0,c)$ and decreases on $(c, s_0)$, so $y' = s^{-1/2}H$ gives $y(s) \le 2\sqrt s\,H(c)$, hence $H' \ge -\frac{s-c}{2c}H(c)$ on $(c, s_0)$, and $0 = H(s_0) \ge H(c)\bigl(1 - (s_0-c)^2/4c\bigr)$. Since $c < a^2$, it follows that $s_0/(s_0 - c) \le (a+2)/2$ and
+\[
+A(a) < E_1(a) \le B(a) \le A(a)\sqrt{(a+2)/2} \qquad (a > 1) .
+\]
+Stirling's formula gives $A(a)^{1/a}/a \to 2/e$. \qed
+
+\subsection{How explicit is the limit function?}\label{sec:explicit}
+
+\begin{itemize}
+  \item $k = 1$: $W = 1$, $\theta = x$, $g = \sin x/x$, $E_1(1) = 1$.
+  \item $k = 2$: $W = X + w_0$ and $\theta = \sqrt{x^2 + w_0} - \sqrt{w_0}$; the equation $\cos\theta(\pm i\sqrt{w_0}) = \cos\sqrt{w_0} = 0$ and the real-zero rule give $\sqrt{w_0} = \pi/2$: $x^2g(x) = -\pi\cos\sqrt{x^2 + \pi^2/4}$ and $E_1(2) = \pi$, the limit of Richardson's formula. The values $E_1(1) = 1$, $E_1(2) = \pi$ and $W = X + \pi^2/4$ are also proved in Lean, from the finite constants $C_{1,n,1} = 2/(2n+1)$ and $C_{2,n,1} = \frac{4}{n+1}\tan\frac{\pi}{4(n+1)}$ and \Cref{thm:A,thm:D}.
+  \item $k = 3$: $\theta$ is an elliptic integral in $X$; numerically $(E_1(3)/3)^2 = K(k_0)^4$ with $K(k_0) = 2E(k_0)$, the constant in~\cite[Remark~1.8]{GGM26} (to $30$ digits).
+  \item $k = 4$: $\theta = \frac12\int_0^{x^2} X\,dX/\sqrt{W(X)}$ is an elliptic integral, and $E_1(4)$ agrees with \Cref{cor:order4-asymp} (to $27$ digits).
+  \item $k = 5, 6$: the curves $y^2 = XW(X)$ and $y^2 = W(X)$ have genus $2$ for $\deg W = 4, 5$. The limit function is $x^kg_k = E\sin\theta$ with four or five real parameters fixed by the equations of \Cref{thm:D}(2). We have no reduction to elliptic or classical functions.
+\end{itemize}
+
+%=============================================================================
+\section{The analytic expansion and its first coefficients}\label{sec:expansion}
+%=============================================================================
+
+Throughout this section $k \ge 1$ is an integer, $g = g_k$, $E = E_1(k)$, and $W(X) = X^{k-1} + w_{k-2}X^{k-2} + \cdots + w_0$ is the polynomial of \Cref{thm:D}; we put $w_j = 0$ for $j < 0$. We write $\nu = n + k/2$, $N = 2n + k = 2\nu$ and $\varepsilon = N^{-2}$.
+
+\begin{theorem}[Analytic expansion]\label{thm:expansion}
+There is a function $\mathcal E_k(\varepsilon)$, analytic in a neighbourhood of $\varepsilon = 0$ and real for real $\varepsilon$, and an $n_0$, such that
+\[
+\Bigl(n+\frac k2\Bigr)^k C_{k,n,1} = \mathcal E_k\bigl((2n+k)^{-2}\bigr) \qquad (n \ge n_0),
+\]
+with $\mathcal E_k(0) = E_1(k)$. With $w = w_{k-2}$, $w' = w_{k-3}$, $w'' = w_{k-4}$, $w''' = w_{k-5}$,
+\begin{multline*}
+\log\frac{\mathcal E_k(\varepsilon)}{E_1(k)} = \frac{k\,w}{6}\varepsilon + \frac{k\,(7w^2 + 2w')}{180}\varepsilon^2 + \frac{k\,(62w^3 + 67ww' + 6w'')}{5670}\varepsilon^3 \\
++ \frac{k\,(1143w^4 + 2404w^2w' + 446w'^2 + 696ww'' + 36w''')}{340200}\varepsilon^4 + O(\varepsilon^5).
+\end{multline*}
+\end{theorem}
+
+The theorem holds for $n \ge n_0$; our proof gives no explicit value of $n_0$, and no explicit radius of convergence. For $k = 1$ it is the identity $(n + \frac12)C_{1,n,1} = 1$. For $k = 2$, $w_0 = \pi^2/4$ and the expansion is that of Richardson's formula, $4(n+1)\tan(\pi/(4(n+1))) = \pi\,\tan x/x$ with $x^2 = \pi^2\varepsilon/4$, since $\log(\tan x/x) = x^2/3 + 7x^4/90 + 62x^6/2835 + 127x^8/18900 + \cdots$. In general the terms of the expansion that contain only $w$ are those of $\frac k2\log(\tan x/x)$ with $x^2 = w\,\varepsilon$; see \Cref{rem:pure-terms}. In the form of the constants,
+\[
+\Bigl(n+\frac k2\Bigr)^k C_{k,n,1} = E_1(k)\left(1 + \frac{k\,w_{k-2}}{24\,(n+k/2)^2} + O(n^{-4})\right).
+\]
+
+\subsection{The finite problem has the shape of the limit problem}
+
+\begin{lemma}\label{lem:finite-shape}
+Let $n \ge 1$, let $P_n = Q_\ast/Q_\ast(0)$ be the extremal polynomial of \Cref{thm:main-alg} for $(k, n, 1)$, and
+\[
+\Phi_\nu(z) = z^k P_n(z^2/N^2), \qquad E_\nu = \nu^k C_{k,n,1}.
+\]
+Then $\Phi_\nu$ is a polynomial, $E_\nu$ is the common height of the $n + 1$ peaks of $|\Phi_\nu|$ on $0 \le z \le N$, and there is a real monic polynomial $W_\nu$ of degree $k - 1$ with
+\[
+z^{2k-2}\bigl(E_\nu^2 - \Phi_\nu(z)^2\bigr) = \Phi_\nu'(z)^2\,(1 - \varepsilon z^2)\,W_\nu(z^2), \qquad E_\nu = k\sqrt{W_\nu(0)} .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $Q = Q_\ast$, $F = t^kQ^2$ and $D = kQ + 2tQ'$. \Cref{cor:recurrence} (its proof, Step~3) gives $N^2(F - L) = D^2V$ with $V$ monic of degree $k$ and $V(1) = 0$; write $V = (t-1)\tilde V$. Put $t = z^2/N^2$. Then $\Phi_\nu = N^k t^{k/2}Q/Q(0)$, so $F = Q(0)^2N^{-2k}\Phi_\nu^2$ and, the peaks of $F$ having height $L$, $L = Q(0)^2N^{-2k}E_\nu^2$. From $\frac{d}{dt}(t^{k/2}Q) = \frac12 t^{k/2-1}D$ and $dt/dz = 2z/N^2$ we get $\Phi_\nu' = z^{k-1}D/Q(0)$. Substituting,
+\[
+N^{2-2k}\bigl(\Phi_\nu^2 - E_\nu^2\bigr) = \Phi_\nu'^2\, z^{2-2k}\,(t-1)\tilde V(t).
+\]
+With $W_\nu(X) = N^{2k-2}\tilde V(X/N^2)$, which is monic of degree $k - 1$, we have $(t - 1)\tilde V(t) = -(1 - \varepsilon z^2)N^{2-2k}W_\nu(z^2)$. At $z = 0$, $\Phi_\nu = z^k + O(z^{k+2})$ gives $E_\nu^2 = k^2W_\nu(0)$.
+\end{proof}
+
+So near $z = 0$, $\Phi_\nu = E_\nu\sin\Theta_\nu$ with $\Theta_\nu(z) = \int_0^z u^{k-1}\,du/\sqrt{W_\nu(u^2)(1 - \varepsilon u^2)}$: the finite problem is the limit problem with the extra factor $(1 - \varepsilon u^2)^{-1/2}$ in the differential.
+
+\begin{lemma}\label{lem:Wnu-conv}
+$E_\nu \to E$, and the coefficients of $W_\nu$ converge to those of $W$.
+\end{lemma}
+
+\begin{proof}
+$E_\nu \to E$ is \Cref{thm:A}, and the convergence of the coefficients was shown in the proof of \Cref{thm:D}, which uses \Cref{lem:finite-shape} but nothing else from this section.
+\end{proof}
+
+\subsection{The equations in the variable \texorpdfstring{$X = z^2$}{X = z squared}}
+
+For the finite problem let $G(X) = P_n(\varepsilon X)$ and $V(X) = (1 - \varepsilon X)W_\nu(X)$; for the limit problem let $\varepsilon = 0$, $G(z^2) = g(z)$ and $V = W$. In both cases put $D = kG + 2XG'$. \Cref{lem:finite-shape} and \Cref{thm:D} say that $G(0) = 1$ and
+\begin{equation}\label{eq:energy}
+E^2 - X^kG^2 = D^2V
+\end{equation}
+with the respective $E$. Since $(X^kG^2)' = X^{k-1}GD$, differentiating~\eqref{eq:energy} and dividing by $D$ gives
+\begin{equation}\label{eq:N}
+2D'V + DV' + X^{k-1}G = 0,
+\end{equation}
+and conversely~\eqref{eq:N} with $G(0) = 1$ gives~\eqref{eq:energy} with $E^2 = k^2V(0)$. With $D = \sum_j d_jX^j$ and $V = \sum_i v_iX^i$, \eqref{eq:N} is the recurrence
+\begin{equation}\label{eq:rec-d}
+\sum_{i=0}^{k}(2s - i)\,v_i\,d_{s-i} + \frac{d_{s-k}}{2s-k} = 0 \qquad (s \ge 1), \qquad d_0 = k, \quad d_j = 0 \ (j < 0),
+\end{equation}
+where the last term, which is the coefficient of $X^{s-k}$ in $G$, occurs only for $s \ge k$.
+
+For a polynomial $V$ and a power series $p$ let
+\[
+\mathcal L_V(p) = 2XV'p - 2kVp - 4XVp' .
+\]
+
+\begin{lemma}[Linearized equation]\label{lem:linearized}
+Let $G$ and $V$ satisfy~\eqref{eq:N}, $G(0) = 1$, $V(0) \ne 0$. Let $\mathfrak g$ be a power series, $v$ a polynomial, $\mathfrak d = k\mathfrak g + 2X\mathfrak g'$, and
+\begin{equation}\label{eq:lin}
+2\mathfrak d'V + \mathfrak dV' + 2D'v + Dv' + X^{k-1}\mathfrak g = 0 .
+\end{equation}
+If $G$ and $\mathfrak g$ converge for $|X| < R$, there are a constant $e$ and a function $p$, holomorphic for $|X| < R$, with $\mathfrak g = eG + Dp$ and $v = \mathcal L_V(p)$.
+\end{lemma}
+
+\begin{proof}
+The derivative of $2D\mathfrak dV + D^2v + 2X^kG\mathfrak g$ is $D$ times the left side of~\eqref{eq:lin} plus $\mathfrak d$ times that of~\eqref{eq:N}. So this function is a constant $c$, as $D^2V + X^kG^2$ is the constant $c_0 = k^2V(0) \ne 0$. Let $e = c/(2c_0)$. At a zero $x$ of $D$ we have $x^kG(x)^2 = c_0$ and $2x^kG(x)\mathfrak g(x) = c$, so $x \ne 0$, $G(x) \ne 0$ and $\mathfrak g(x) = eG(x)$; and $2D'(x)V(x) = -x^{k-1}G(x) \ne 0$, so the zero is simple. Hence $p = (\mathfrak g - eG)/D$ is holomorphic. Now $\mathfrak d = eD + kDp + 2X(D'p + Dp')$. We insert this and $\mathfrak g = eG + Dp$ into $2D\mathfrak dV + D^2v + 2X^kG\mathfrak g = c$; the terms with $e$ add up to $2ec_0 = c$, and after division by $D$ there remains
+\[
+Dv + 2kDVp + 4XDVp' + (4XD'V + 2X^kG)\,p = 0 .
+\]
+By~\eqref{eq:N} the bracket is $-2XDV'$, which gives $v = \mathcal L_V(p)$.
+\end{proof}
+
+\begin{lemma}\label{lem:contraction}
+Let $V = \sum_i v_iX^i$ be monic of degree $k-1$ and $r > 0$ with $(3k-2)\sum_{i<k-1}|v_i|\,r^{-(k-1-i)} \le \frac12$. If $p = \sum_m p_mX^m$ with $\sup_m|p_m|r^m < \infty$, and $\mathcal L_V(p)$ is a polynomial of degree less than $k-1$, then $p = 0$.
+\end{lemma}
+
+\begin{proof}
+The coefficient of $X^{k-1+m}$ in $\mathcal L_V(p)$, $m \ge 0$, is $-(2+4m)p_m - \sum_{i<k-1}\bigl(2 + 4m + 6(k-1-i)\bigr)v_i\,p_{m+k-1-i}$. It vanishes, and $2 + 4m + 6(k-1-i) \le (3k-2)(2+4m)$. So with $M = \sup_m|p_m|r^m$ we get $|p_m|r^m \le \frac12M$ for all $m$, and $M = 0$.
+\end{proof}
+
+\subsection{The branch of solutions}
+
+Let $\mathbb B$ be the Banach space of bounded real sequences. Fix $R > 0$ so large that \Cref{lem:contraction} applies to $V = W$ and $r = R/2$. We describe a pair $(W, D)$, $W = X^{k-1} + \sum_{i<k-1}w_iX^i$ and $D = k + \sum_{j \ge 1}d_jX^j$, by the sequence
+\[
+\beta = \bigl(w_0R^{-(k-1)}, \dots, w_{k-2}R^{-1},\; d_1R,\, d_2R^2, \dots\bigr).
+\]
+Take~\eqref{eq:rec-d} with $V = (1 - \varepsilon X)W$, multiply the equation with number $s$ by $R^{s-k+1}/s$, and let $F_s(\varepsilon, \beta)$ be the left side. The factors $(2s-i)/s$ and $1/(s(2s-k))$, $s \ge k$, are bounded, so $F = (F_s)_{s \ge 1}$ maps $\R \times \mathbb B$ to $\mathbb B$. It is a finite sum of products of bounded affine maps, hence analytic. Let $\beta^\ast$ be the sequence of the limit problem. Since $g$ is entire, $\beta^\ast \in \mathbb B$, and its entries are $O(1/s)$.
+
+\begin{proposition}\label{prop:branch}
+There are a neighbourhood $U$ of $(0, \beta^\ast)$ and a map $\varepsilon \mapsto \beta(\varepsilon)$ into $\mathbb B$, analytic at $0$, with $\beta(0) = \beta^\ast$, such that for $(\varepsilon, \beta) \in U$, $F(\varepsilon, \beta) = 0$ holds exactly when $\beta = \beta(\varepsilon)$.
+\end{proposition}
+
+\begin{proof}
+By the implicit function theorem it is enough that $A = \partial_\beta F(0, \beta^\ast)$ is invertible. Let $\omega_i = w_iR^{i-(k-1)}$ be the first $k - 1$ entries of $\beta^\ast$ and $\omega_{k-1} = 1$, and let $S = 2\sum_{i \le k-1}\omega_iT_{k-1-i}$, where $T_l$ is the left shift by $l$ places. The term with $i = k-1$ is twice the identity and the others have total norm less than $2$ by the choice of $R$, so $S$ is invertible. The entry with number $s$ of $(A - S)x$ is at most $C\|x\|/s$: replacing $(2s-i)/s$ by $2$ changes a bounded term by $O(1/s)$, the last term of~\eqref{eq:rec-d} has a factor $1/s$, and the terms that contain a variation of the $w_i$ are multiplied by entries of $\beta^\ast$ or occur only for $s \le k-1$, as do the entries of $Sx$ in which a shift reaches the first $k-1$ places. So $A - S$ is a limit of operators of finite rank, hence compact, and by the Fredholm alternative $A$ is invertible if it is injective.
+
+Let $Ax = 0$. The sequence $x$ describes a polynomial $v$ of degree less than $k-1$ and a series $\mathfrak d$ with $\mathfrak d(0) = 0$ that converges for $|X| < R$, and with $\mathfrak d = k\mathfrak g + 2X\mathfrak g'$, $Ax = 0$ is~\eqref{eq:lin}. By \Cref{lem:linearized} $v = \mathcal L_W(p)$ with $p$ holomorphic for $|X| < R$, and by \Cref{lem:contraction} $p = 0$. So $v = 0$ and $\mathfrak g = eG$; and $e = \mathfrak g(0) = 0$. Hence $x = 0$.
+\end{proof}
+
+\begin{proposition}\label{prop:all-on-branch}
+Let $\varepsilon_n \to 0$ be real numbers, let $W_n$ be real monic polynomials of degree $k-1$ whose coefficients converge to those of $W$, and let $G_n$ be real power series with $G_n(0) = 1$ that satisfy~\eqref{eq:N} with $V = (1 - \varepsilon_nX)W_n$. Assume that for every $r > 0$ the numbers $|[X^j]G_n|\,r^j$ are bounded, uniformly in $j$ and all large $n$. Then for all large $n$ the pair $(W_n, D_n)$ is given by $\beta(\varepsilon_n)$.
+\end{proposition}
+
+\begin{proof}
+Since $W_n(0) \to W(0) \ne 0$, the recurrence~\eqref{eq:rec-d} determines the coefficients of $D_n$ one after another, and they converge to those of the limit problem. With the uniform bounds for some $r > R$, the sequences of $(W_n, D_n)$ converge to $\beta^\ast$ in $\mathbb B$. Now apply \Cref{prop:branch}.
+\end{proof}
+
+\begin{proof}[Proof of \Cref{thm:expansion}, analyticity]
+We apply \Cref{prop:all-on-branch} to the finite problems, $\varepsilon_n = N^{-2}$. The $W_\nu$ converge by \Cref{lem:Wnu-conv}. All zeros of $P_n$ are positive and $P_n(0) = 1$, so the coefficients of $P_n(-\varepsilon X)$ are non-negative, and for $y = \sqrt r$
+\[
+|[X^j]G|\,r^j \le P_n(-\varepsilon r) \le P_n\bigl(-\sinh^2(y/2n)\bigr) = g_n(iy) \le Be^y
+\]
+with the bound of the proof of \Cref{thm:C}, because $\varepsilon r \le y^2/4n^2 \le \sinh^2(y/2n)$. So for all large $n$ the coefficients of $W_\nu$ are $w_i(N^{-2})$, where $w_i(\varepsilon)$ are the analytic functions given by $\beta(\varepsilon)$. Put $\mathcal E_k(\varepsilon) = k\sqrt{w_0(\varepsilon)}$. \Cref{lem:finite-shape} gives $\nu^kC_{k,n,1} = E_\nu = \mathcal E_k(N^{-2})$, and $\mathcal E_k(0) = E_1(k)$.
+\end{proof}
+
+\subsection{The coefficients}\label{sec:coefficients}
+
+Along the branch the derivative in $\varepsilon$ solves~\eqref{eq:lin}, so by \Cref{lem:linearized} it has the form $\partial_\varepsilon V = \mathcal L_V(P)$. We now compute $P$ as a formal power series in $\varepsilon$.
+
+\begin{proposition}[Recursion for all coefficients]\label{prop:flow}
+There are unique polynomials $P_r(X)$ of degree at most $r + 1$, $r \ge 0$, such that with $P = \sum_r\varepsilon^rP_r(X)$ the formal solution $V \in \R[X][[\varepsilon]]$ of
+\[
+\partial_\varepsilon V = \mathcal L_V(P), \qquad V|_{\varepsilon=0} = W,
+\]
+is $(1 - \varepsilon X)$ times a monic polynomial of degree $k-1$ in $X$. This polynomial is the Taylor series at $\varepsilon = 0$ of the polynomial $W_\varepsilon$ described by $\beta(\varepsilon)$, and
+\[
+\log\frac{\mathcal E_k(\varepsilon)}{E_1(k)} = -k\sum_{r \ge 0}\frac{P_r(0)}{r+1}\,\varepsilon^{r+1}
+\]
+as formal power series.
+\end{proposition}
+
+\begin{proof}
+\emph{The recursion.} Write $V = \sum_su_s(\varepsilon)X^{k-s}$ and $P = \sum_jp_j(\varepsilon)X^j$. The coefficient of $X^{k-t}$ in $\partial_\varepsilon V = \mathcal L_V(P)$ is
+\begin{equation}\label{eq:flowcoef}
+-\sum_{j \ge 0}(2t + 6j)\,u_{t+j}\,p_j = \partial_\varepsilon u_t ,
+\end{equation}
+and $V$ has the required form exactly when $u_s = 0$ for $s < 0$, $u_0 = -\varepsilon$ and $\sum_su_s\varepsilon^s = 0$, that is, $u_1 = 1 - \sum_{s \ge 2}u_s\varepsilon^{s-1}$. Suppose that $P_0, \dots, P_{r-1}$ are known, so that $V$ is known up to the order $\varepsilon^r$. In the coefficient of $\varepsilon^r$ of~\eqref{eq:flowcoef} with $t = 1 - l$, the unknown $[\varepsilon^r]p_l$ has the factor $-(4l+2)$, because $u_1(0) = 1$, and $[\varepsilon^r]p_j$ with $j < l$ does not occur, because $u_s(0) = 0$ for $s \le 0$. So $l = r+1, r, \dots, 1$ determine $[\varepsilon^r]p_l$ one after another, with right side $0$ for $l \ge 2$ and $-1$ or $0$ for $l = 1$; and $l = 0$ determines $[\varepsilon^r]p_0$, since the coefficient of $\varepsilon^{r+1}$ in $u_1$ is known. For $t < -r$ all terms vanish.
+
+\emph{A formal solution.} Let $e = -kP(\varepsilon, 0)$, and let $G$ be the formal solution of $\partial_\varepsilon G = DP + eG$, $D = kG + 2X\partial_XG$, that belongs to the limit problem at $\varepsilon = 0$. The choice of $e$ keeps $G(0) = 1$. Let $\mathcal N = 2D'V + DV' + X^{k-1}G$ and $H = D^2V + X^kG^2$, with $' = \partial_X$. Then $\partial_XH = D\mathcal N$, and a short calculation gives
+\[
+\partial_\varepsilon H = 2XP\,\partial_XH + 2eH .
+\]
+Differentiating in $X$ and comparing the coefficients of $\varepsilon^0, \varepsilon^1, \dots$ we see that $\partial_XH$, which vanishes at $\varepsilon = 0$, vanishes to all orders. So $\mathcal N = 0$, and $V$ and $G$ solve~\eqref{eq:N} formally. The coefficient of $\varepsilon^r$ in $G$ is an entire function of $X$, since it is built from $g$ by differentiation and multiplication by polynomials. So the formal solution is a formal power series in $\varepsilon$ with coefficients in $\mathbb B$, and it can be inserted into $F$, which is polynomial. As $\partial_\beta F(0, \beta^\ast)$ is invertible, $F(\varepsilon, \beta) = 0$ has only one formal solution that starts with $\beta^\ast$, the Taylor series of $\beta(\varepsilon)$.
+
+\emph{The constants.} At $X = 0$ the equation for $V$ is $\partial_\varepsilon V(0) = -2kP(\varepsilon, 0)V(0)$, and $\mathcal E_k^2 = k^2V(0)$.
+\end{proof}
+
+\begin{proof}[Proof of \Cref{thm:expansion}, coefficients]
+For $r = 0$, \eqref{eq:flowcoef} with $t = 0$ and $t = 1$ reads $-6[\varepsilon^0]p_1 = -1$ and $-2[\varepsilon^0]p_0 - 8w[\varepsilon^0]p_1 = -w$, so
+\begin{equation}\label{eq:P0}
+P_0 = \frac{X - w}{6} ,
+\end{equation}
+and $\mathcal E_k'(0)/\mathcal E_k(0) = k\,w/6$. For $r = 1$, $t = -1, 0, 1$ give
+\[
+P_1 = \frac{X^2}{15} + \frac{w}{30}X - \frac{7w^2 + 2w'}{90} ,
+\]
+which is the second coefficient. The third and the fourth are the same finite calculation with
+\begin{align*}
+P_2(0) &= -\frac{62w^3 + 67ww' + 6w''}{1890} , \\
+P_3(0) &= -\frac{1143w^4 + 2404w^2w' + 446w'^2 + 696ww'' + 36w'''}{85050} .
+\end{align*}
+The script \texttt{numerics/flow\_coefficients.py} prints all $P_r$, $r \le 3$. In Lean the four coefficients are also proved in the form $\log(\mathcal E_k(\varepsilon)/E_1(k)) = k(c_1\varepsilon + \dots + c_4\varepsilon^4) + O(\varepsilon^5)$.
+\end{proof}
+
+\begin{remark}\label{rem:pure-terms}
+The number $k$ does not occur in~\eqref{eq:flowcoef}, nor in the conditions on the $u_s$. So the coefficients of $\frac1k\log(\mathcal E_k/E_1(k))$ are polynomials with rational coefficients in $w_{k-2}, w_{k-3}, \dots$ that are the same for all $k$, and the coefficient of $\varepsilon^m$ is homogeneous of degree $m$ if $w_{k-1-i}$ has degree $i$. For $k = 2$, where $W = X + w$ and $w = \pi^2/4$, they are given by $\log(\mathcal E_2/E_1(2)) = \log(\tan x/x)$ with $x^2 = w\varepsilon$. This is why the terms of \Cref{thm:expansion} that contain only $w$ are those of $\frac k2\log(\tan x/x)$.
+\end{remark}
+
+\begin{corollary}\label{cor:first-order}
+\begin{enumerate}
+  \item The whole first-order correction of the polynomial is
+  \[
+  W_\nu(X) = W(X) + \frac{W_1(X)}{N^2} + O(N^{-4}), \qquad W_1(X) = \frac{X(X - w)W'(X) - \bigl((k-1)X - k\,w\bigr)W(X)}{3},
+  \]
+  where the terms of degree $k$ and $k-1$ cancel.
+  \item Let $x_j$ be the $j$-th positive zero of $g_k$ and $y_j$ the $j$-th zero of $P_n$. For fixed $j$,
+  \[
+  N\sqrt{y_j} = x_j + \frac{w\,x_j - x_j^3}{6N^2} + O(N^{-4}),
+  \]
+  and the same holds for the peaks.
+  \item $w_{k-2} \ge 0$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(1) $\partial_\varepsilon\bigl((1 - \varepsilon X)W_\varepsilon\bigr) = \mathcal L_W(P_0)$ at $\varepsilon = 0$, so $W_1 = XW + \mathcal L_W(P_0)$, and~\eqref{eq:P0} gives the formula. (2) The zeros of $P_n(\varepsilon X)$ are the numbers $N^2y_j$. We may enlarge $R$ so that $R > x_j^2$; by uniqueness this does not change the branch. The function $G(X, \varepsilon)$ described by $\beta(\varepsilon)$ is then analytic near $(x_j^2, 0)$, and $\partial_XG \ne 0$ there, so it has an analytic zero $X_j(\varepsilon)$ near $x_j^2$. By Hurwitz's theorem $X_j(N^{-2}) = N^2y_j$ for large $n$, since $P_n(\varepsilon X) \to G(X, 0)$ locally uniformly and all zeros are simple. At the zero $D = 2X\partial_XG$, and $\partial_\varepsilon G = DP + eG$ gives $X_j'(0) = -2X_jP_0(X_j)$ with $X_j = x_j^2$; for $\sqrt{X_j}$ this is the claim. At a zero of $D$, which is simple by the proof of \Cref{lem:linearized}, in the same way $\partial_\varepsilon D = 2XP\,\partial_XD$. (3) By \Cref{thm:A}(1), $\mathcal E_k(\varepsilon) \ge \mathcal E_k(0)$ for the points $\varepsilon = N^{-2}$, which accumulate at $0$; hence $\mathcal E_k'(0) \ge 0$.
+\end{proof}
+
+\subsection{Numerical test}
+
+\Cref{tab:expansion} lists the numbers needed and compares the first coefficient with the finite constants. These computations are independent of the proofs.
+
+\begin{table}[ht]
+\centering
+\caption{The limit polynomial $W$ and the first two coefficients $c_1 = k\,w_{k-2}/6$ and $c_2$ of $(n+k/2)^kC_{k,n,1} = E_1(k)(1 + c_1\varepsilon + c_2\varepsilon^2 + \cdots)$, $\varepsilon = (2n+k)^{-2}$. Last column: $c_1$ estimated from the finite constants for $40 \le n \le 160$ by extrapolation (\texttt{numerics/limit\_real\_exponent.py}).}\label{tab:expansion}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rllllll@{}}
+\toprule
+$k$ & $E_1(k)$ & $w_{k-2}$ & $w_{k-3}$ & $c_1$ & $c_2$ & $c_1$ from $C_{k,n,1}$ \\
+\midrule
+2 & 3.14159265359 & 2.4674011 & 0 & 0.8224670334 & 0.8117424253 & 0.82247 \\
+3 & 16.1618155826 & 7.027475609 & 29.0226981 & 3.513737804 & 12.90223152 & 3.51374 \\
+4 & 115.407955246 & 13.63715622 & 141.223024 & 9.091437481 & 76.53267899 & 9.09146 \\
+5 & 1054.39610964 & 22.27953792 & 415.4068243 & 18.5662816 & 291.9494706 & 18.5664 \\
+6 & 11737.4243488 & 32.94579022 & 954.8121703 & 32.94579022 & 859.6325462 & 32.9462 \\
+7 & 154087.794131 & 45.63056835 & 1886.993519 & 53.23566307 & 2130.591239 & 53.2367 \\
+8 & 2330470.28072 & 60.33032733 & 3363.751232 & 80.44043644 & 4666.698184 & 80.4431 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A least-squares fit of the finite constants for $30 \le n \le 160$ gives $c_2 = 0.8117486$, $12.902227$, $76.53268$, $291.94948$, $859.632578$, $2130.591401$ for $k = 2, \ldots, 7$; the third coefficient of the logarithm agrees with such a fit to a relative $1.4\cdot10^{-3}$, $2\cdot10^{-5}$, $5\cdot10^{-8}$, $2\cdot10^{-6}$ for $k = 3, 4, 5, 6$, and the fourth to $2\cdot10^{-4}$, $6\cdot10^{-5}$, $4\cdot10^{-5}$ for $k = 5, 6, 7$. The identity of \Cref{lem:finite-shape} holds numerically for $(k, n) = (3, 2), (4, 3), (5, 4)$, and the zero displacement of \Cref{cor:first-order}(2) holds for the first six zeros for $k = 3, 4$.
+
+%=============================================================================
+\section{Even orders in Class~2: one function for both parities}\label{sec:parity}
+%=============================================================================
+
+For an integer $a \ge 1$ let $\mathcal E_a$ be the function of \Cref{thm:expansion} for the order $a$ in Class~1.
+
+\begin{theorem}[Both parities]\label{thm:parity}
+Let $k = 2a$ be even. There is an $n_0$ such that for all $n \ge n_0$, even and odd,
+\[
+\Bigl(\frac{n+a}{2}\Bigr)^{2a} C_{2a,n,2} = \mathcal E_a\Bigl(\frac{1}{(n+a)^2}\Bigr)^2 .
+\]
+Consequently
+\[
+C_{2a,n,2} = \frac{4^a E_1(a)^2}{(n+a)^{2a}}\left(1 + \frac{a\,w_{a-2}}{3\,(n+a)^2} + O(n^{-4})\right),
+\]
+where $w_{a-2}$ is the coefficient of the polynomial $W$ of order $a$ in \Cref{thm:D}.
+\end{theorem}
+
+As in \Cref{thm:expansion}, $n_0$ is not explicit. For even $n = 2m$ the identity is \Cref{thm:B} combined with \Cref{thm:expansion}, since $m + a/2 = (n+a)/2$. The content is the odd widths: an odd width in Class~2 behaves exactly like the half-integer width $m + \frac12$ in Class~1 of order $a$. Checks against closed formulas:
+\begin{itemize}
+  \item $a = 1$: $\mathcal E_1 = 1$, so $C_{2,n,2} = 4/(n+1)^2$, which Kravitz and Steinerberger proved for every width~\cite[Theorem~2]{KS21}.
+  \item $a = 2$: $\mathcal E_2(\varepsilon) = 2\varepsilon^{-1/2}\tan(\pi\varepsilon^{1/2}/2)$ by Richardson's formula, and the theorem gives $C_{4,n,2} = \frac{64}{(n+2)^2}\tan^2\frac{\pi}{2n+4}$, the formula of~\cite[Theorem~1.4]{GGM26} for both parities. The correction is $\pi^2/(6(n+2)^2)$.
+  \item $a = 4$: \Cref{thm:order8} describes $C_{8,n,2}$ for all $n$ with $\mu/M = 2/(n+4) = 1/((n+4)/2)$, the parameter of \Cref{thm:order4} at the half-integer width $n/2$.
+\end{itemize}
+
+\subsection{The odd widths have the shape of Class~1}
+
+\begin{lemma}\label{lem:odd-shape}
+Let $n = 2m + 1$ with $m \ge 1$, $\nu = (n+a)/2$, $N = k + 2n = 4\nu$, and $\varepsilon = 1/(4\nu^2)$. Let $Q$ be the monic polynomial $Q_\ast$ of \Cref{thm:main-alg} for $(2a, n, 2)$, and for $|z| < 2\nu$ put
+\[
+\Psi(z) = z^a\,\sqrt{1 - \varepsilon z^2}\;\frac{Q(\varepsilon z^2)}{Q(0)}, \qquad E' = \nu^a\sqrt{C_{2a,n,2}} .
+\]
+Then there is a real monic polynomial $W_\nu$ of degree $a - 1$ with
+\[
+z^{2a-2}\bigl(E'^2 - \Psi(z)^2\bigr) = \Psi'(z)^2\,(1 - \varepsilon z^2)\,W_\nu(z^2), \qquad E' = a\sqrt{W_\nu(0)} .
+\]
+\end{lemma}
+
+This is the identity of \Cref{lem:finite-shape} for the order $a$, with the same relation $\varepsilon = 1/(4\nu^2)$; the only difference is that $\Psi$ is analytic in the disc $|z| < 2\nu$ rather than entire.
+
+\begin{proof}
+Let $A = t^a(1-t)Q^2$ and $D = ((k+2)t - k)Q + 4t(t-1)Q'$, the polynomial $D_Q$ of \Cref{thm:main-alg} for $e = 1$, of degree $m + 1$ with leading coefficient $N$. By \Cref{prop:genus}(3), $A - \sqrt{L} = D^2\tilde H$ with $\deg \tilde H = a - 1$; comparing leading coefficients, since $A$ has leading coefficient $-1$, we get $-\tilde H = \tilde V/N^2$ with $\tilde V$ monic of degree $a - 1$. Differentiating, $A' = -\frac12 t^{a-1}QD$. With $t = \varepsilon z^2$ we have $\Psi^2 = (2\nu)^{2a}A(t)/Q(0)^2$, and by \Cref{thm:main-alg}(3), $C_{2a,n,2} = 2^{2a}\sqrt{L}/Q(0)^2$, so $E'^2 = (2\nu)^{2a}\sqrt{L}/Q(0)^2$. Hence, with $c = (2\nu)^{2a}/Q(0)^2$,
+\[
+2\Psi\Psi' = c\,A'(t)\,2\varepsilon z = -c\,\varepsilon z\,t^{a-1}QD, \qquad E'^2 - \Psi^2 = c\,(\sqrt L - A) = -c\,D^2\tilde H .
+\]
+Dividing the square of the first identity by four times $\Psi^2(E'^2 - \Psi^2) = -c^2 t^a(1-t)Q^2D^2\tilde H$ gives
+\[
+\frac{\Psi'^2}{E'^2 - \Psi^2} = \frac{\varepsilon^2 z^2\,t^{a-2}}{4(1-t)(-\tilde H(t))} = \frac{\varepsilon z^2\,t^{a-2}}{(1-t)\tilde V(t)},
+\]
+using $N^2 = 4/\varepsilon$. Put $W_\nu(X) = \varepsilon^{1-a}\tilde V(\varepsilon X)$, monic of degree $a - 1$. Since $t = \varepsilon z^2$, the right side is $z^{2a-2}/((1 - \varepsilon z^2)W_\nu(z^2))$, which is the identity. At $z = 0$, $\Psi = z^a + O(z^{a+2})$ gives $E'^2 = a^2W_\nu(0)$.
+\end{proof}
+
+\subsection{Proof of \texorpdfstring{\Cref{thm:parity}}{the parity theorem}}
+
+Even $n$: see above. Odd $n = 2m + 1$: let $G(X) = \sqrt{1 - \varepsilon X}\,Q(\varepsilon X)/Q(0)$ for $|X| < 1/\varepsilon$, so that $\Psi(z) = z^aG(z^2)$. \Cref{lem:odd-shape} is~\eqref{eq:energy} for the order $a$, with $E = E'$ and $V = (1 - \varepsilon X)W_\nu$, so~\eqref{eq:N} holds and we can apply \Cref{prop:all-on-branch} for the order $a$.
+\begin{enumerate}
+  \item \emph{Convergence.} Let $p_n$ be the Class~2 extremal trigonometric polynomial. The normal-family argument in the proof of \Cref{thm:C} applies verbatim in Class~2, every limit is extremal for $E_2(2a)$ by \Cref{thm:A}, and that extremal function is unique, $g_a(x/2)^2$, by \Cref{thm:C}. So $p_n(x/n) \to g_a(x/2)^2$ locally uniformly. Since $\Psi(z)^2 = z^{2a}p_n(x/n)$ with $x = 2n\arcsin(z/(2\nu))$ and $x \to 2z$ locally uniformly, $\Psi^2 \to z^{2a}g_a(z)^2$. The functions $\Psi/z^a$ are analytic, equal to $1$ at $0$, and their squares converge locally uniformly; so they form a normal family, and every limit $h$ satisfies $h^2 = g_a^2$ and $h(0) = 1$, hence $h = g_a$. Thus $\Psi \to z^ag_a$ with all derivatives, $E' \to E_1(a)$ by \Cref{thm:A,thm:B}, and as in \Cref{lem:Wnu-conv} the coefficients of $W_\nu$ converge to those of the polynomial $W$ of order $a$.
+  \item \emph{Bounds.} Let $r > 0$ and $n$ so large that $\varepsilon r \le 1$. The coefficient of $X^j$ in $\sqrt{1 - \varepsilon X}$ is at most $\varepsilon^j$ in absolute value, and the coefficients of $Q(-\varepsilon X)/Q(0)$ are non-negative, since the zeros of $Q$ are positive. In the product of the two series the coefficient $q_l$ of $Q(\varepsilon X)/Q(0)$ is multiplied by a number of absolute value at most $\varepsilon^{j-l} \le r^{-(j-l)}$. Hence $|[X^j]G|\,r^j \le \sum_l|q_l|r^l = Q(-\varepsilon r)/Q(0) \le P_n(-\varepsilon r)^{1/2}$ with $P_n(t) = (1-t)Q(t)^2/Q(0)^2$, and $P_n(-\varepsilon r)$ is bounded as in the proof of \Cref{thm:expansion}.
+  \item \emph{Conclusion.} For all large odd $n$ the coefficients of $W_\nu$ are those of $W_\varepsilon$ with $\varepsilon = 1/(4\nu^2) = 1/(n+a)^2$, and $E' = a\sqrt{W_\nu(0)} = \mathcal E_a(1/(n+a)^2)$.
+\end{enumerate}
+The correction follows from $\mathcal E_a'(0)/\mathcal E_a(0) = a\,w_{a-2}/6$, squared. \qed
+
+\subsection{Numerical test}
+
+The Class~2 constants for $20 \le n \le 60$, computed by equal peaks (for even $n$ with the weight $t^{a/2}$ and degree $n/2$, for odd $n$ with the weight $t^{a/2}(1-t)^{1/2}$ and degree $(n-1)/2$), give values $((n+a)/2)^{2a}C_{2a,n,2}$ that lie on one smooth function of $1/(n+a)^2$: a polynomial of degree $4$ fitted to the even widths predicts the odd widths with relative error $3\cdot10^{-14}$, $2\cdot10^{-13}$, $9\cdot10^{-12}$, $1.4\cdot10^{-10}$ for $a = 2, 3, 4, 5$, the size of the fit error itself (\texttt{numerics/class\_two\_even\_orders.py}). For $a = 2$ the values agree with the closed formula to $2\cdot10^{-14}$.
+
+%=============================================================================
+\section{Elliptic formulas for \texorpdfstring{$k = 4$ and $k = 8$}{k = 4 and k = 8}}\label{sec:elliptic}
+%=============================================================================
+
+Following Lebedev~\cite{Leb94} as presented in~\cite[\S4.1]{GGM26}, for integers $M \ge 3$, $1 \le \mu < M/2$, and elliptic modulus $k \in (0, 1)$ (with complementary modulus $k' = \sqrt{1-k^2}$, complete elliptic integrals $K(k), E(k)$, Jacobi elliptic functions $\sn, \cn, \dn$, and Jacobi zeta function $Z(u, k) = E(\am(u, k), k) - \frac{E(k)}{K(k)} u$), define
+\begin{equation}\label{eq:zolo-params}
+a := \frac{\mu K(k)}{M}, \qquad
+\gamma := \frac{\cn(2a)}{\dn^2(2a)}, \qquad
+\varepsilon := \frac{k k' \sn^2(2a)}{\dn^2(2a)},
+\end{equation}
+\begin{equation}\label{eq:zolo-c}
+c := 1 + \frac{\cn(2a) - 1 + 2\sn(2a)\, Z(a, k)}{\dn(2a)},
+\end{equation}
+and the quartic $G(x) := (x^2 - 1)\bigl((x - \gamma)^2 + \varepsilon^2\bigr)$. Let $\Ztwo_M(x, k, \mu)$ denote the Zolotarev polynomial of the first kind and second type of degree $M$, normalized so that $\Ztwo_M(1, k, \mu) = 1$, and let $\Vtwo_{M-2}(x, k, \mu)$ be the accompanying polynomial of degree $M - 2$. By~\cite[Lemma~4.1]{GGM26}, for every $1 \le \mu \le M/2$ and $k \in (0,1)$,
+\begin{equation}\label{eq:lebedev-id}
+\max_{x \in [-1,1]} |\Ztwo_M(x, k, \mu)| = 1, \quad
+\Ztwo_M^2 - G\, \Vtwo_{M-2}^2 = 1, \quad
+\Ztwo_M'(x) = M(x - c)\Vtwo_{M-2}(x),
+\end{equation}
+and on $[-1,1]$ the phase integral satisfies
+\begin{equation}\label{eq:lebedev-phase}
+\Ztwo_M(x, k, \mu) = \cos\!\left(M \int_x^1 \frac{s - c}{\sqrt{-G(s)}}\,ds\right), \qquad
+M \int_{-1}^{1} \frac{c - s}{\sqrt{-G(s)}}\,ds = (M - 2\mu)\pi.
+\end{equation}
+In \Cref{lem:c-range}, we prove independently for every $1 \le \mu < M/2$ that $c(k) > -1$ on $(0, 1)$, $\lim_{k \to 0^+} c(k) = \cos(\mu\pi/M) \in (0,1)$, and $\lim_{k \to 1^-} c(k) = +\infty$, so the first crossing $k_{M,\mu}^* := \inf\{k \in (0,1) : c(k) = 1\}$ lies in $(0,1)$ and $-1 < c(k) < 1$ on $(0, k_{M,\mu}^*)$.
+
+\begin{theorem}[Order $4$, Class~1, in elliptic functions]\label{thm:order4}
+Let $n \ge 1$ be an integer, and set $M = n + 2$, $\mu = 1$. There exists a unique elliptic modulus $k_n \in (0, 1)$ with $c_n = c(k_n) \in (-1, 1)$ satisfying the phase integral equation
+\begin{equation}\label{eq:order4-phase}
+(n + 2) \int_{c_n}^{1} \frac{x - c_n}{\sqrt{(1-x^2)\bigl((x - \gamma_n)^2 + \varepsilon_n^2\bigr)}}\,dx = \frac{\pi}{2},
+\end{equation}
+where $(c_n, \gamma_n, \varepsilon_n)$ are given by~\eqref{eq:zolo-params}--\eqref{eq:zolo-c} with $M = n + 2$, $\mu = 1$, and in fact $k_n \in (0, k_{n+2,1}^*)$. For every $u \in \F_{n,1}$,
+\[
+\sup_{0 \neq f \in \ell^2(\Z)} \frac{\|\nabla^4 (u * f)\|_{\ell^2(\Z)}}{\|f\|_{\ell^2(\Z)}}
+\;\ge\;
+C_{4,n,1} = \frac{32}{n+2}\sqrt{\frac{1 - c_n}{(1 + c_n)^3}\bigl((c_n - \gamma_n)^2 + \varepsilon_n^2\bigr)},
+\]
+with equality if and only if $u$ is recovered via~\eqref{eq:u-recovery} from the degree-$n$ polynomial
+\[
+p_{4,n}(x) = \frac{C_{4,n,1}}{4(1 - x)^2}\,\Ztwo_{n+2}\!\left(c_n - \frac{1 + c_n}{2}(1 - x),\, k_n,\, 1\right).
+\]
+(For $n = 0$, $C_{4,0,1} = 16$, attained uniquely by $u(0) = 1$.)
+\end{theorem}
+
+\begin{corollary}[Asymptotic behavior of $C_{4,n,1}$]\label{cor:order4-asymp}
+Let $\beta(k) := \frac{2E(k)}{K(k)} - 1$, and let $k_{\mathrm{crit}} \in (0, 1)$ be the unique root of $\beta(k) = 0$ ($k_{\mathrm{crit}} \approx 0.90890856$). Then the limiting phase function
+\[
+\Phi_\infty(k) := K(k)\int_0^{\beta(k)} \frac{\beta(k) - s}{\sqrt{s\bigl(s^2 - 2(1 - 2k^2)s + 1\bigr)}}\,ds
+\]
+is strictly decreasing on $(0, k_{\mathrm{crit}})$ with range $(0, \pi)$, so there is a unique $k^* \in (0, k_{\mathrm{crit}})$ solving $\Phi_\infty(k^*) = \pi/2$ ($k^* \approx 0.4846477565740384$). As $n \to \infty$, the moduli $k_n$ of \Cref{thm:order4} converge to $k^*$, and with $\beta^* := \beta(k^*)$,
+\[
+\lim_{n \to \infty} (n + 2)^4 C_{4,n,1}
+= 32\, K(k^*)^3 \sqrt{\beta^*\bigl((\beta^*)^2 - 2(1 - 2(k^*)^2)\beta^* + 1\bigr)}
+\approx 115.407955245867.
+\]
+\end{corollary}
+For comparison, \cite[Theorem~1.4]{GGM26} gives $(n+2)^4 C_{4,n,2} \to 16\pi^2 \approx 157.913670417430$ in Class~2.
+
+\begin{theorem}[Order $8$, Class~2, in elliptic functions]\label{thm:order8}
+Let $n \ge 1$ be an integer (even or odd), and set $M = n + 4$, $\mu = 2$. There exists a unique elliptic modulus $k_n \in (0, 1)$ with $c_n = c(k_n) \in (-1, 1)$ satisfying the phase integral equation
+\begin{equation}\label{eq:order8-phase}
+(n + 4) \int_{c_n}^{1} \frac{x - c_n}{\sqrt{(1-x^2)\bigl((x - \gamma_n)^2 + \varepsilon_n^2\bigr)}}\,dx = \pi,
+\end{equation}
+where $(c_n, \gamma_n, \varepsilon_n)$ are given by~\eqref{eq:zolo-params}--\eqref{eq:zolo-c} with $M = n + 4$, $\mu = 2$, and in fact $k_n \in (0, k_{n+4,2}^*)$. For every $u \in \F_{n,2}$,
+\[
+\sup_{0 \neq f \in \ell^2(\Z)} \frac{\|\nabla^8 (u * f)\|_{\ell^2(\Z)}}{\|f\|_{\ell^2(\Z)}}
+\;\ge\;
+C_{8,n,2} = \frac{2^{12}}{(n+4)^2}\,\frac{1 - c_n}{(1 + c_n)^3}\bigl((c_n - \gamma_n)^2 + \varepsilon_n^2\bigr),
+\]
+with equality if and only if $u$ is recovered via~\eqref{eq:u-recovery} from the non-negative degree-$n$ polynomial
+\[
+p_{8,n}(x) = \frac{C_{8,n,2}}{32(1 - x)^4}\left(1 + \Ztwo_{n+4}\!\left(c_n - \frac{1 + c_n}{2}(1 - x),\, k_n,\, 2\right)\right).
+\]
+Moreover, for even $n = 2r$ ($r \ge 1$), the moduli coincide with \Cref{thm:order4} ($k_{2r}^{(8)} = k_r^{(4)}$) and $C_{8,2r,2} = C_{4,r,1}^2$, recovering~\cite[Theorem~1.10]{GGM26}. (For $n = 0$, $C_{8,0,2} = 256$.)
+\end{theorem}
+
+Note that we formulate~\eqref{eq:order4-phase} and~\eqref{eq:order8-phase} directly as integral equations rather than as $\Ztwo_M(c_n) = 0$ or $-1$, because a cosine value alone admits multiple phase branches; by~\eqref{eq:lebedev-phase}, \eqref{eq:order4-phase} implies $\Ztwo_{n+2}(c_n, k_n, 1) = 0$ and \eqref{eq:order8-phase} implies $\Ztwo_{n+4}(c_n, k_n, 2) = -1$.
+
+\subsection{Proofs}
+
+We now prove \Cref{thm:order4}, \Cref{cor:order4-asymp}, and \Cref{thm:order8}. The key preliminary establishes the parameter interval $(0, k_{M,\mu}^*)$ for every $1 \le \mu < M/2$ directly from~\eqref{eq:zolo-params}--\eqref{eq:lebedev-phase}, without relying on the $\mu = 1$ boundary equation~\cite[(1.10)]{GGM26}.
+
+\begin{remark}\label{rem:ggm-mu}
+In~\cite[\S4.1]{GGM26}, it is noted that $c = 1$ occurs as the extreme case only when $\mu = 1$. That remark refers to attaining $M - 1$ equioscillation points on $[-1,1]$ in~\cite[Problem~4.2]{GGM26}, because at $c = 1$ the identity~\eqref{eq:lebedev-phase} yields $M - 2\mu + 1$ equioscillation points on $[-1,1]$, which equals $M - 1$ only for $\mu = 1$. As a function of $k \in (0,1)$, however, the parameter $c(k)$ in~\eqref{eq:zolo-c} depends only on the ratio $\alpha = \mu/M \in (0, 1/2)$ and crosses $1$ for every $1 \le \mu < M/2$.
+\end{remark}
+
+\begin{lemma}[Parameter range and phase limits for all $1 \le \mu < M/2$]\label{lem:c-range}
+Fix integers $M \ge 3$ and $1 \le \mu < M/2$, and set $\alpha := \mu/M \in (0, 1/2)$. Let $a, \gamma, \varepsilon, c$ be given by~\eqref{eq:zolo-params}--\eqref{eq:zolo-c} for $k \in (0, 1)$. Then:
+\begin{enumerate}
+  \item For every $k \in (0,1)$, we have $\varepsilon(k) > 0$ and $c(k) > -1$.
+  \item $\lim_{k \to 0^+} c(k) = \cos(\alpha\pi) \in (0, 1)$ and $\lim_{k \to 1^-} c(k) = +\infty$.
+  \item Defining $k_{M,\mu}^* := \inf\{k \in (0,1) : c(k) = 1\}$, we have $k_{M,\mu}^* \in (0,1)$, $c(k_{M,\mu}^*) = 1$, and $-1 < c(k) < 1$ for every $k \in (0, k_{M,\mu}^*)$.
+  \item The continuous phase function
+  \begin{equation}\label{eq:Phi-def}
+  \Phi_{M,\mu}(k) := M \int_{c(k)}^{1} \frac{x - c(k)}{\sqrt{(1-x^2)\bigl((x - \gamma(k))^2 + \varepsilon(k)^2\bigr)}}\,dx
+  \end{equation}
+  on $(0, k_{M,\mu}^*)$ satisfies $\lim_{k \to 0^+} \Phi_{M,\mu}(k) = \mu\pi$ and $\lim_{k \to (k_{M,\mu}^*)^-} \Phi_{M,\mu}(k) = 0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\parthead{1} Since $0 < 2\alpha < 1$, we have $0 < a < 2a < K(k)$ for every $k \in (0,1)$, so $\sn(2a)$, $\cn(2a)$, $\dn(2a)$, and $\varepsilon(k)$ are all strictly positive. By~\eqref{eq:lebedev-phase},
+\[
+M \int_{-1}^{1} \frac{c(k) - s}{\sqrt{(1-s^2)\bigl((s - \gamma(k))^2 + \varepsilon(k)^2\bigr)}}\,ds = (M - 2\mu)\pi > 0.
+\]
+If $c(k) \le -1$, then $c(k) - s < 0$ for every $s \in (-1,1)$ while the denominator is strictly positive, making the integral strictly negative, a contradiction. Hence $c(k) > -1$.
+
+\parthead{2} As $k \to 0^+$, $K(k) \to \pi/2$, $2a \to \alpha\pi \in (0, \pi/2)$, $\cn(2a) \to \cos(\alpha\pi)$, $\dn(2a) \to 1$, and $Z(a,k) \to 0$, so $c(k) \to \cos(\alpha\pi) \in (0,1)$.
+
+As $k \to 1^-$, $K(k) \to +\infty$ and $E(k) \to 1$. For any $u \in [0, K(k))$ with $\phi = \am(u, k) \in [0, \pi/2)$, $1 - k^2\sin^2\theta \ge \cos^2\theta$ implies
+\[
+u = \int_0^\phi \frac{d\theta}{\sqrt{1 - k^2\sin^2\theta}} \le \int_0^\phi \frac{d\theta}{\cos\theta} = \operatorname{artanh}(\sin\phi),
+\]
+and hence $\tanh(u) \le \sn(u, k) \le 1$. Since $a = \alpha K(k) \to +\infty$, we get $\sn(a, k) \to 1$, $\sn(2a, k) \to 1$, and $\cn(2a, k) \to 0$. Moreover,
+\[
+\sn(a, k) = \int_0^{\am(a,k)} \cos\theta\,d\theta \le E(\am(a,k), k) \le E(k) \to 1,
+\]
+so $E(\am(a,k), k) \to 1$ and $Z(a, k) = E(\am(a,k), k) - \alpha E(k) \to 1 - \alpha$. Therefore the numerator of $c(k) - 1$ in~\eqref{eq:zolo-c} converges to $0 - 1 + 2(1 - \alpha) = 1 - 2\alpha > 0$, while $\dn(2a, k) = \sqrt{1 - k^2\sn^2(2a, k)} \to 0^+$, so $c(k) \to +\infty$.
+
+\parthead{3} Immediate from continuity of $c$ on $(0,1)$ together with~(1) and~(2).
+
+\parthead{4} As $k \to (k_{M,\mu}^*)^-$, $c(k) \to 1^-$ and $\varepsilon(k) \to \varepsilon(k_{M,\mu}^*) > 0$, so
+\[
+0 \le \Phi_{M,\mu}(k) \le \frac{M(1 - c(k))}{\varepsilon(k)}\int_{c(k)}^1 \frac{dx}{\sqrt{1 - x^2}} \longrightarrow 0.
+\]
+As $k \to 0^+$, put $\theta_0 := \alpha\pi \in (0, \pi/2)$. Expanding $(1 - k^2\sin^2\theta)^{\pm 1/2} = 1 + O(k^2)$ uniformly shows $2a = \theta_0 + O(k^2)$, $\sn(2a) = \sin\theta_0 + O(k^2)$, $\cn(2a) = \cos\theta_0 + O(k^2)$, $\dn(2a) = 1 + O(k^2)$, and $Z(a, k) = O(k^2)$. Hence $\gamma(k) = \cos\theta_0 + O(k^2)$ and $c(k) = \cos\theta_0 + O(k^2)$, so $|c(k) - \gamma(k)| = O(k^2)$, while $\varepsilon(k) = k\sin^2\theta_0 + O(k^3)$ with $\sin^2\theta_0 > 0$. For $x \in [c(k), 1]$,
+\[
+0 \le \frac{x - c(k)}{\sqrt{(x - \gamma(k))^2 + \varepsilon(k)^2}}
+\le \frac{|x - \gamma(k)| + |\gamma(k) - c(k)|}{\sqrt{(x - \gamma(k))^2 + \varepsilon(k)^2}}
+\le 1 + \frac{|c(k) - \gamma(k)|}{\varepsilon(k)} = 1 + O(k),
+\]
+and the ratio converges pointwise to $1$ for every $x \in (\cos\theta_0, 1)$. Since $(1-x^2)^{-1/2} \in L^1(-1,1)$, dominated convergence yields $\Phi_{M,\mu}(k) \to M \int_{\cos\theta_0}^1 (1-x^2)^{-1/2}\,dx = M\theta_0 = \mu\pi$.
+\end{proof}
+
+\begin{lemma}[Modulus recovery from the Zolotarev polynomial]\label{lem:mod-recovery}
+Let $M \ge 3$, $1 \le \mu < M/2$, and $k \in (0,1)$ with $c = c(k) \in (-1,1)$. Then the polynomial $Z(t) := \Ztwo_M(c - (1+c)t, k, \mu)$ uniquely determines the quadruple $(c, \gamma, \varepsilon, k)$.
+\end{lemma}
+
+\begin{proof}
+Differentiating $\Ztwo_M^2 - 1 = G\, \Vtwo_{M-2}^2$ and substituting $\Ztwo_M' = M(x - c)\Vtwo_{M-2}$ from~\eqref{eq:lebedev-id} gives
+\[
+2 M(x - c)\Ztwo_M = G'\, \Vtwo_{M-2} + 2 G\, \Vtwo_{M-2}'.
+\]
+Since $\varepsilon > 0$, the quartic $G(x) = (x^2 - 1)((x - \gamma)^2 + \varepsilon^2)$ has four distinct roots $\{-1, +1, \gamma \pm i\varepsilon\}$, none of which equals $c \in (-1,1)$. At every root $x_0$ of $G$, $\Ztwo_M(x_0) = \pm 1 \neq 0$, so $G'(x_0)\Vtwo_{M-2}(x_0) = 2M(x_0 - c)\Ztwo_M(x_0) \neq 0$, whence $\Vtwo_{M-2}(x_0) \neq 0$. Therefore the four odd-multiplicity roots of $Z(t)^2 - 1$ are precisely the preimages of the roots of $G$ under $x = c - (1+c)t$: namely $t = 1$, the unique negative real root $t_- = -\frac{1-c}{1+c}$, and the complex conjugate pair $t_\pm = \frac{c - \gamma \mp i\varepsilon}{1+c}$. Thus $Z$ uniquely determines $c = \frac{1 + t_-}{1 - t_-}$, then $\gamma$, and $\varepsilon > 0$. Finally, using~\eqref{eq:zolo-params} together with $\sn^2 + \cn^2 = 1$, $\dn^2 + k^2\sn^2 = 1$, and $k^2 + k'^2 = 1$ (verified algebraically in \texttt{SmoothingCore/ZolotarevAlg.lean}), we have
+\[
+R_\pm := \sqrt{(1 \mp \gamma)^2 + \varepsilon^2} = \frac{1 \mp \cn(2a)}{\dn(2a)} > 0, \qquad
+k^2 = \frac{(R_+ + R_-)^2 - 4}{4 R_+ R_-},
+\]
+which uniquely determines $k \in (0, 1)$.
+\end{proof}
+
+\begin{proof}[Proof of \Cref{thm:order4}]
+Set $M = n + 2 \ge 3$ and $\mu = 1$. By \Cref{lem:c-range}(3,4), $\Phi_{M,1}$ is continuous on $(0, k_{M,1}^*)$ with limits $\pi$ at $0^+$ and $0$ at $(k_{M,1}^*)^-$, so the Intermediate Value Theorem provides $k_n \in (0, k_{M,1}^*)$ satisfying~\eqref{eq:order4-phase}.
+
+Now let $k \in (0,1)$ be \emph{any} modulus with $c = c(k) \in (-1,1)$ solving~\eqref{eq:order4-phase}. By~\eqref{eq:lebedev-phase}, $\Ztwo_M(c, k, 1) = \cos(\pi/2) = 0$. Since $\Ztwo_M'(c) = 0$ by~\eqref{eq:lebedev-id}, $c$ is at least a double root of $\Ztwo_M$: write $\Ztwo_M(x) = (x - c)^2 P_0(x)$. Comparing coefficients of $\Ztwo_M^2 - G\Vtwo_{M-2}^2 = 1$ and $\Ztwo_M' = M(x - c)\Vtwo_{M-2}$ at $x = c$ gives $(-G(c))\Vtwo_{M-2}(c)^2 = 1$ and $2 P_0(c) = M \Vtwo_{M-2}(c)$, whence $4(-G(c))P_0(c)^2 = M^2$ (verified in \texttt{SmoothingCore/ZolotarevAlg.lean}). On $[c, 1]$, the phase $M\int_x^1 \frac{s-c}{\sqrt{-G(s)}}\,ds$ decreases from $\pi/2$ to $0$, so $\Ztwo_M > 0$ on $(c, 1]$, forcing $z_2 := P_0(c) = \frac{M}{2\sqrt{-G(c)}} > 0$.
+
+Under $x = c - (1+c)t$, which maps $t \in [0,1]$ onto $x \in [-1, c]$, define the degree-$n$ polynomial
+\[
+P_*(t) := \frac{1}{z_2 (1+c)^2 t^2}\,\Ztwo_M\bigl(c - (1+c)t,\, k,\, 1\bigr).
+\]
+Then $P_*(0) = 1$, and by~\eqref{eq:lebedev-id}, $\max_{t \in [0,1]} t^2 |P_*(t)| \le \frac{1}{z_2(1+c)^2} = \frac{2\sqrt{-G(c)}}{M(1+c)^2}$. For $x \in [-1, c]$,~\eqref{eq:lebedev-phase} and~\eqref{eq:order4-phase} yield $\Ztwo_M(x) = \cos\bigl(\frac{\pi}{2} - \psi(x)\bigr) = \sin(\psi(x))$, where $\psi(x) := M\int_x^c \frac{c-s}{\sqrt{-G(s)}}\,ds$ increases strictly from $0$ at $x = c$ to $(M - 2)\pi + \frac{\pi}{2} = (n + \frac{1}{2})\pi$ at $x = -1$. Hence $\Ztwo_M$ attains $\pm 1$ with alternating signs at the $n + 1$ points where $\psi(x) = \frac{\pi}{2}, \frac{3\pi}{2}, \dots, (n + \frac{1}{2})\pi$ (ending at $x = -1$, i.e., $t = 1$). By \Cref{lem:lagrange} (as in \Cref{prop:opt-uniq}) and \Cref{lem:fourier-cheb}, $P_*$ is the unique optimal polynomial in Class~1, and multiplying by $2^4 = 16$ gives
+\[
+C_{4,n,1} = \frac{32\sqrt{-G(c)}}{M(1+c)^2} = \frac{32}{n+2}\sqrt{\frac{1-c}{(1+c)^3}\bigl((c-\gamma)^2 + \varepsilon^2\bigr)}.
+\]
+Substituting $t = (1-x)/2$ yields the stated $p_{4,n}(x)$. Finally, since $P_*$ and $C_{4,n,1}$ are unique, $Z(t) = \frac{16}{C_{4,n,1}} t^2 P_*(t)$ is uniquely determined, so \Cref{lem:mod-recovery} proves uniqueness of $k_n$.
+\end{proof}
+
+\begin{proof}[Proof of \Cref{cor:order4-asymp}]
+On $(0,1)$, differentiating under the integral sign gives
+\[
+E'(k) = -\int_0^{\pi/2}\frac{k\sin^2\theta}{\sqrt{1-k^2\sin^2\theta}}\,d\theta < 0,
+\qquad
+K'(k) = \int_0^{\pi/2}\frac{k\sin^2\theta}{(1-k^2\sin^2\theta)^{3/2}}\,d\theta > 0,
+\]
+so $\beta(k) = \frac{2E(k)}{K(k)} - 1$ decreases strictly from $1$ at $0^+$ to $-1$ at $1^-$, vanishing at a unique $k_{\mathrm{crit}} \in (0,1)$.
+
+\step{Step 1: Strict monotonicity of $\Phi_\infty$ and uniqueness of $k^*$.}
+For $k \in (0, k_{\mathrm{crit}})$, make the substitution $s = \tan^2(\phi/2)$ with $\phi \in [0, \phi_0(k)]$, where $\phi_0(k) := 2\arctan\sqrt{\beta(k)} \in (0, \pi/2)$. Then $ds/\sqrt{s} = \sec^2(\phi/2)\,d\phi$ and
+\[
+s^2 - 2(1 - 2k^2)s + 1 = (1 + s)^2 - 4(1 - k^2)s = \sec^4(\phi/2)\bigl(\cos^2\phi + k^2\sin^2\phi\bigr),
+\]
+which transforms $\Phi_\infty$ into
+\[
+\Phi_\infty(k) = \int_0^{\phi_0(k)} \frac{\bigl(2E(k) - K(k)\bigr) - K(k)\tan^2(\phi/2)}{\sqrt{\cos^2\phi + k^2\sin^2\phi}}\,d\phi.
+\]
+On $(0, \phi_0(k))$, the numerator is positive and strictly decreasing in $k$ (since $(2E - K)' = 2E' - K' < 0$ and $-K' < 0$), the denominator $\sqrt{\cos^2\phi + k^2\sin^2\phi}$ is strictly increasing in $k$, and $\phi_0(k)$ is strictly decreasing in $k$. Therefore $\Phi_\infty$ is strictly decreasing on $(0, k_{\mathrm{crit}})$. Clearly $\lim_{k \to k_{\mathrm{crit}}^-} \Phi_\infty(k) = 0$. As $k \to 0^+$, using $1 - \tan^2(\phi/2) = \frac{2\cos\phi}{1 + \cos\phi}$, the integrand satisfies
+\[
+0 \le \frac{\beta(k) - \tan^2(\phi/2)}{\sqrt{\cos^2\phi + k^2\sin^2\phi}}
+\le \frac{1 - \tan^2(\phi/2)}{\cos\phi}
+= \frac{2}{1 + \cos\phi} \le 2
+\]
+on $(0, \phi_0(k))$ and converges pointwise to $\sec^2(\phi/2)$ on $(0, \pi/2)$. By dominated convergence, $\lim_{k \to 0^+} \Phi_\infty(k) = \frac{\pi}{2}\int_0^{\pi/2}\sec^2(\phi/2)\,d\phi = \pi$. Hence there exists a unique $k^* \in (0, k_{\mathrm{crit}})$ with $\Phi_\infty(k^*) = \pi/2$.
+
+\step{Step 2: Uniform convergence of $\Phi_{M,1}$ on compact intervals.}
+Let $I \subset (0, k_{\mathrm{crit}})$ be any compact interval, and write $M = n + 2$ and $a = K(k)/M \to 0$ uniformly on $I$. Since $\sn(u,k)$, $\cn(u,k)$, $\dn(u,k)$, and $Z(u,k)$ are jointly smooth in $(u,k)$ near $u = 0$, $k \in I$, their Taylor expansions
+\[
+\sn(2a) = 2a + O(a^3), \quad \cn(2a) = 1 - 2a^2 + O(a^4), \quad \dn(2a) = 1 - 2k^2 a^2 + O(a^4),
+\]
+\[
+Z(a, k) = \Bigl(1 - \frac{E(k)}{K(k)}\Bigr)a + O(a^3)
+\]
+hold uniformly on $I$. Substituting into~\eqref{eq:zolo-params}--\eqref{eq:zolo-c} gives, uniformly on $I$,
+\begin{align*}
+\beta_M(k) &:= \frac{1 - c(k)}{2a^2} = \beta(k) + O(a^2), \\
+\tilde{\gamma}_M(k) &:= \frac{1 - \gamma(k)}{2a^2} = (1 - 2k^2) + O(a^2), \\
+\tilde{\varepsilon}_M(k) &:= \frac{\varepsilon(k)}{2a^2} = 2kk' + O(a^2).
+\end{align*}
+Since $\min_I \beta > 0$, for all sufficiently large $M$ we have $\beta_M(k) > 0$ (hence $c(k) \in (-1,1)$ by \Cref{lem:c-range}(1)) everywhere on $I$. Making the fixed-interval change of variable $1 - x = 2a^2 \beta_M(k) u$ ($u \in [0,1]$) in~\eqref{eq:Phi-def} and using $M a = K(k)$ gives
+\[
+\Phi_{M,1}(k) = K(k)\beta_M(k)^{3/2} \int_0^1 \frac{1 - u}{\sqrt{u\bigl(1 - a^2\beta_M(k)u\bigr)\bigl((\beta_M(k)u - \tilde{\gamma}_M(k))^2 + \tilde{\varepsilon}_M(k)^2\bigr)}}\,du.
+\]
+Because $\min_I (2kk') > 0$ and $u^{-1/2} \in L^1(0,1)$, $\Phi_{M,1}(k) \to \Phi_\infty(k)$ uniformly on $I$ (using $(s - (1 - 2k^2))^2 + 4k^2k'^2 = s^2 - 2(1-2k^2)s + 1$ with $s = \beta(k)u$).
+
+\step{Step 3: Convergence $k_n \to k^*$ and exact prefactor.}
+For any $\delta > 0$ with $I_\delta := [k^* - \delta, k^* + \delta] \subset (0, k_{\mathrm{crit}})$, Step~1 gives $\Phi_\infty(k^* - \delta) > \pi/2 > \Phi_\infty(k^* + \delta)$. By Step~2, for all sufficiently large $n$ we have $c(k) \in (-1,1)$ on $I_\delta$ and $\Phi_{M,1}(k^* - \delta) > \pi/2 > \Phi_{M,1}(k^* + \delta)$, so the Intermediate Value Theorem provides $\tilde{k}_n \in (k^* - \delta, k^* + \delta)$ solving~\eqref{eq:order4-phase}. By the uniqueness clause of \Cref{thm:order4}, $\tilde{k}_n = k_n$. Thus $k_n \to k^*$. Substituting $1 - c_n = 2\beta_M(k_n) a_n^2$, $1 + c_n = 2 + O(a_n^2)$, $(c_n - \gamma_n)^2 + \varepsilon_n^2 = 4a_n^4\bigl((\beta_M(k_n) - \tilde{\gamma}_M(k_n))^2 + \tilde{\varepsilon}_M(k_n)^2\bigr)$, and $a_n = K(k_n)/(n+2)$ into \Cref{thm:order4} yields
+\[
+(n + 2)^4 C_{4,n,1} = 32 K(k_n)^3 \sqrt{\frac{\beta_M(k_n)\bigl((\beta_M(k_n) - \tilde{\gamma}_M(k_n))^2 + \tilde{\varepsilon}_M(k_n)^2\bigr)}{(1 + O(a_n^2))^3}},
+\]
+whose limit as $n \to \infty$ is the stated constant.
+\end{proof}
+
+\begin{proof}[Proof of \Cref{thm:order8}]
+Set $M = n + 4 \ge 5$ and $\mu = 2$, so $1 \le \mu < M/2$ for every $n \ge 1$. By \Cref{lem:c-range}(3,4), $\Phi_{M,2}$ is continuous on $(0, k_{M,2}^*)$ with limits $2\pi$ at $0^+$ and $0$ at $(k_{M,2}^*)^-$, so the Intermediate Value Theorem provides $k_n \in (0, k_{M,2}^*)$ solving~\eqref{eq:order8-phase}.
+
+Let $k \in (0,1)$ be \emph{any} modulus with $c = c(k) \in (-1,1)$ solving~\eqref{eq:order8-phase}. By~\eqref{eq:lebedev-phase}, $\Ztwo_M(c, k, 2) = \cos(\pi) = -1$. For $x \in [-1, c]$,~\eqref{eq:lebedev-phase} and~\eqref{eq:order8-phase} give
+\[
+1 + \Ztwo_M(x, k, 2) = 1 + \cos\bigl(\pi - \psi(x)\bigr) = 1 - \cos(\psi(x)) \ge 0,
+\]
+where $\psi(x) := M\int_x^c \frac{c-s}{\sqrt{-G(s)}}\,ds$ increases strictly from $0$ at $x = c$ to $(M - 4)\pi + \pi = (n + 1)\pi$ at $x = -1$. Thus $1 + \Ztwo_M$ attains the alternating sequence of peaks ($= 2$, at $\psi = \pi, 3\pi, \dots$) and zeros ($= 0$, at $\psi = 2\pi, 4\pi, \dots$) at exactly $n + 1$ points in $[-1, c)$ (ending at $x = -1$, which is a peak if $n$ is even and a zero if $n$ is odd).
+
+Since $c \in (-1,1)$, $G(c) < 0$, and $\Ztwo_M(c)^2 - 1 = 0$, \eqref{eq:lebedev-id} forces $\Vtwo_{M-2}(c) = 0$. Hence $\Ztwo_M'(x) = M(x - c)\Vtwo_{M-2}(x)$ vanishes to order at least $2$ at $c$, so $1 + \Ztwo_M$ vanishes to order at least $3$ at $c$; since $1 + \Ztwo_M \ge 0$ on $[-1,1]$, the order of vanishing at $c$ must be even, hence at least $4$. 
+
+On the other hand, the $n$ interior extrema and zeros of $1 + \Ztwo_M$ in $(-1, c)$ (at $\psi = \pi, 2\pi, \dots, n\pi$) give $n$ distinct roots of $\Ztwo_M'$ strictly less than $c$. Because $\deg \Ztwo_M' = M - 1 = n + 3$, the multiplicity of $\Ztwo_M'$ at $c$ is at most $3$, so $1 + \Ztwo_M$ vanishes to \emph{exact} order $4$ at $c$.
+
+Writing $1 + \Ztwo_M(x) = (x - c)^4 P_0(x)$ with $z_4 := P_0(c) > 0$ and $\Vtwo_{M-2}(x) = (x - c)^2 U_0(x)$, comparing lowest terms at $x = c$ in $\Ztwo_M^2 - 1 = G\Vtwo_{M-2}^2$ and $\Ztwo_M' = M(x - c)\Vtwo_{M-2}$ gives $2 z_4 = (-G(c)) U_0(c)^2$ and $4 z_4 = M U_0(c)$, whence $8(-G(c)) z_4 = M^2$ (also verified in \texttt{SmoothingCore/ZolotarevAlg.lean}) and $z_4 = \frac{M^2}{8(-G(c))}$.
+
+Under $x = c - (1+c)t$, the degree-$n$ polynomial
+\[
+P_*(t) := \frac{1}{z_4 (1+c)^4 t^4}\left(1 + \Ztwo_M\bigl(c - (1+c)t,\, k,\, 2\bigr)\right)
+\]
+is non-negative on $[0,1]$, satisfies $P_*(0) = 1$, and attains its maximum $\max_{t \in [0,1]} t^4 P_*(t) = \frac{2}{z_4(1+c)^4} = \frac{16(-G(c))}{M^2(1+c)^4}$ alternating with zeros at the $n + 1$ points in $(0, 1]$. By \Cref{lem:lagrange} (as in \Cref{prop:opt-uniq}) and \Cref{lem:fourier-cheb}, $P_*$ is the unique extremal polynomial in $\F_{n,2}$, and multiplying by $2^8 = 256$ yields the stated $C_{8,n,2}$ and $p_{8,n}(x)$. Uniqueness of $k_n$ follows from \Cref{lem:mod-recovery} applied to $Z(t) = \frac{2^9}{C_{8,n,2}} t^4 P_*(t) - 1$. Finally, when $n = 2r$, $\frac{\mu}{M} = \frac{2}{2r+4} = \frac{1}{r+2}$, so $(c, \gamma, \varepsilon)$ coincide with \Cref{thm:order4} at width $r$ and $\Phi_{2r+4,2}(k) = 2\Phi_{r+2,1}(k)$, immediately giving $k_{2r}^{(8)} = k_r^{(4)}$ and $C_{8,2r,2} = C_{4,r,1}^2$.
+\end{proof}
+
+
+%=============================================================================
+\section{Genus classification, numerics, and verification}\label{sec:numerics}
+%=============================================================================
+
+\subsection{Genus classification of the Pell--Abel curves}\label{sec:genus}
+
+To understand why some pairs $(k, j)$ admit Chebyshev or elliptic-function formulas while others lead to higher-genus algebraic systems, we examine the smooth projective hyperelliptic curve naturally associated to the Pell--Abel identity $F_{Q_*} - L_* = D_{Q_*}^2 H_{Q_*}$ from \Cref{thm:main-alg}.
+
+\begin{proposition}[Genus classification]\label{prop:genus}
+Let $k \ge 1$, $n \ge 0$, $j \in \{1, 2\}$, and let $Q_*$ be the extremal polynomial of \Cref{thm:main-alg}.
+\begin{enumerate}
+  \item For $m = 0$ ($n = 0$ in both classes, where $P_* \equiv 1$, and $n = 1$ in Class~2, where $P_*(t) = 1 - t$), the extremal polynomial is explicit without solving any system.
+  \item For Class~1 ($j = 1$, $n \ge 1$), set $T := 2 F_{Q_*}/L_* - 1$ and $U := 2 t^{\lfloor k/2 \rfloor} Q_* D_{Q_*} / L_*$. Then $T^2 - 1 = G_1(t) U^2$ with $G_1(t) := t^{k \bmod 2} H_{Q_*}(t)$. The polynomial $G_1$ is square-free of even degree $2\lceil k/2 \rceil$, so the smooth projective curve $y^2 = G_1(t)$ is unramified at $\infty$, has $2\lceil k/2 \rceil$ finite branch points, and has genus $g = \lfloor (k - 1)/2 \rfloor$ for all $n \ge 1$.
+  \item For Class~2 with even order $k = 2\ell$ ($\ell \ge 1$, $n \ge 1$), set $A(t) := t^\ell (1-t)^e Q_*(t)^2$ (with $D := (\ell+1)t - \ell$ if $n = 1$, and $D := D_{Q_*}$ if $n \ge 2$). Then $D^2 \mid (A - \sqrt{L_*})$; defining $\widetilde{H} := (A - \sqrt{L_*})/D^2$ (of degree $\ell - e$), $T := 2A/\sqrt{L_*} - 1$, and $U := 2 t^{\lfloor \ell/2 \rfloor} Q_* D / \sqrt{L_*}$, we have $T^2 - 1 = G_2(t) U^2$ with $G_2(t) := t^{\ell \bmod 2}(1-t)^e \widetilde{H}(t)$. The polynomial $G_2$ is square-free of even degree $2\lceil \ell/2 \rceil = 2\lceil k/4 \rceil$, so the curve $y^2 = G_2(t)$ is unramified at $\infty$ and has genus $g = \lfloor (\ell - 1)/2 \rfloor$ for all $n \ge 1$.
+  \item For Class~2 with odd order $k \ge 1$ ($n \ge 0$, using $H := (F - L_*)/D^2$ with $D = (k+2)t - k$ at $n = 1$ and $H := t^k - 1$ at $n = 0$), setting $T := 2F/L_* - 1$ and $U := 2t^{(k-1)/2}(1-t)^eQ_*^2D/L_*$ (with $Q_* = 1$ for $n \le 1$, and $D = 1$, $e = 0$, $L_* = 1$ at $n = 0$) yields $T^2 - 1 = G_3(t) U^2$ with $G_3(t) := t H(t)$. The polynomial $G_3$ is square-free of even degree $k + 2\lfloor n/2 \rfloor + 1$, so the curve $y^2 = G_3(t)$ is unramified at $\infty$ and has genus $g = \lfloor n/2 \rfloor + \frac{k-1}{2}$.
+\end{enumerate}
+\end{proposition}
+
+\Cref{tab:genus} summarizes the resulting classification. In particular, the genus of the direct Pell--Abel curve $y^2 = t H(t)$ for odd $k$ in Class~2 equals $0$ at $(k, n) \in \{(1, 0), (1, 1)\}$ and grows linearly with $n$ thereafter; this explains why the direct Pell--Abel / Zolotarev integral method does not yield a fixed-genus parametrization across $n$ for odd $k$ in Class~2 (without asserting impossibility of any conceivable alternative parametrization). The table also contains two families of genus $1$ for which we did not find formulas in the literature: $k = 4$ in $\F_{n,1}$ and $k = 8$ in $\F_{n,2}$ (\Cref{sec:elliptic}).
+
+\begin{table}[ht]
+\centering
+\caption{Genus classification of the Pell--Abel curves in \Cref{prop:genus} (for $n \ge 1$; at $n = 0$, $P_* \equiv 1$ and $C_{k,0,j} = 2^k$).}\label{tab:genus}
+\small
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Class & Order $k$ & Square-free curve $y^2 = G(t)$ & $\deg G$ & Genus $g$ / Form \\
+\midrule
+$\F_{n,1}$ & $k = 1, 2$ & $y^2 = t^{k \bmod 2} H(t)$ & $2$ & $g = 0$; Chebyshev~\cite{KS21,Ric26} \\
+$\F_{n,1}$ & $k = 3$ & $y^2 = t H(t)$ & $4$ & $g = 1$; Zolotarev~\cite[Thm.~1.12]{GGM26} \\
+$\F_{n,1}$ & $k = 4$ & $y^2 = H(t)$ & $4$ & $g = 1$; Zolotarev (\Cref{thm:order4}) \\
+$\F_{n,1}$ & $k \ge 5$ & $y^2 = t^{k \bmod 2} H(t)$ & $2\lceil k/2 \rceil$ & $g = \lfloor (k-1)/2 \rfloor \ge 2$ (\Cref{cor:recurrence}) \\
+\midrule
+$\F_{n,2}$ & $k = 2, 4$ & $y^2 = t^{\ell \bmod 2}(1-t)^e \widetilde{H}(t)$ & $2$ & $g = 0$; Chebyshev~\cite{KS21,GGM26} \\
+$\F_{n,2}$ & $k = 6$ & $y^2 = t(1-t)^e \widetilde{H}(t)$ & $4$ & $g = 1$; Zolotarev~\cite[Thm.~1.7]{GGM26} \\
+$\F_{n,2}$ & $k = 8$ & $y^2 = (1-t)^e \widetilde{H}(t)$ & $4$ & $g = 1$; Zolotarev (\Cref{thm:order8}) \\
+$\F_{n,2}$ & even $k \ge 10$ & $y^2 = t^{\ell \bmod 2}(1-t)^e \widetilde{H}(t)$ & $2\lceil k/4 \rceil$ & $g = \lfloor (k/2-1)/2 \rfloor \ge 2$ (\Cref{thm:main-alg}) \\
+$\F_{n,2}$ & odd $k \ge 1$ & $y^2 = t H(t)$ & $k + 2m + 1$ & $g = \lfloor n/2 \rfloor + \frac{k-1}{2}$ (\Cref{thm:main-alg}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}[Proof of \Cref{prop:genus}]
+Part~(1) is immediate from \Cref{thm:main-alg}(1). For $m \ge 1$, Step~2 of the proof of \Cref{prop:bezout} proves that $H_{Q_*}$ is square-free with $H_{Q_*}(0) \neq 0$ and (for $e = 1$) $H_{Q_*}(1) \neq 0$.
+\begin{itemize}
+  \item In~(2) (Class~1, $n \ge 1$), $\deg H_{Q_*} = N - 2n = k$, and $T^2 - 1 = \frac{4 F_{Q_*}(F_{Q_*} - L_*)}{L_*^2} = t^{k \bmod 2} H_{Q_*}(t)\, U^2$. Since $H_{Q_*}(0) \neq 0$, $G_1 = t^{k \bmod 2} H_{Q_*}$ is square-free of even degree $k + (k \bmod 2) = 2\lceil k/2 \rceil$, so the smooth projective curve $y^2 = G_1(t)$ is unramified at $\infty$ and has genus $\frac{1}{2}\deg G_1 - 1 = \lfloor (k-1)/2 \rfloor$.
+  \item In~(3) (Class~2, $k = 2\ell$), for $n \ge 2$ we have $F_{Q_*} = A^2$ with $A(t) = t^\ell(1-t)^e Q_*(t)^2 \ge 0$ on $[0,1]$, so $F_{Q_*} - L_* = (A - \sqrt{L_*})(A + \sqrt{L_*})$. At every root $\rho \in (0,1)$ of $D_{Q_*}$, $A(\rho) = +\sqrt{L_*} > 0$, so $A(\rho) + \sqrt{L_*} = 2\sqrt{L_*} \neq 0$. Thus $\gcd(D_{Q_*}^2, A + \sqrt{L_*}) = 1$ and $D_{Q_*}^2 \mid (A - \sqrt{L_*})$.
+
+  Putting $\widetilde{H} := (A - \sqrt{L_*})/D_{Q_*}^2$, we have $H_{Q_*} = \widetilde{H}(A + \sqrt{L_*})$ and $\deg \widetilde{H} = (\ell + 2m + e) - 2(m + e) = \ell - e$. Because $H_{Q_*}$ is square-free with $H_{Q_*}(0) \neq 0$ and (if $e = 1$) $H_{Q_*}(1) \neq 0$, the same holds for $\widetilde{H}$, so $G_2 = t^{\ell \bmod 2}(1-t)^e \widetilde{H}$ is square-free of even degree $\ell + (\ell \bmod 2) = 2\lceil \ell/2 \rceil$, giving genus $\lfloor (\ell - 1)/2 \rfloor$.
+
+  For $n = 1$ ($e = 1$, $Q_* = 1$), $A(t) = t^\ell(1-t)$ has unique peak at $t = \ell/(\ell+1)$ where $D(t) = (\ell+1)t - \ell$ vanishes; $A - \sqrt{L_*} = D^2 \widetilde{H}$ has $\deg \widetilde{H} = \ell - 1$, and differentiating shows $\widetilde{H}$ has no multiple root and avoids $0$ and $1$, giving the same degree $2\lceil \ell/2 \rceil$ and genus.
+  \item In~(4) (Class~2, odd $k$), for $n \ge 2$ we have $\deg H_{Q_*} = (k + 4m + 2e) - 2(m+e) = k + 2m$, and $G_3 = t H_{Q_*}$ is square-free of even degree $k + 2m + 1$, giving genus $m + \frac{k-1}{2}$. For $n = 0$, $F = t^k$ gives $G_3(t) = t(t^k - 1)$ of degree $k + 1$ and genus $\frac{k-1}{2}$; for $n = 1$, $F = t^k(1-t)^2$ with $D = (k+2)t - k$ gives $\deg H = k$ and $G_3 = t H$ square-free of degree $k + 1$ and genus $\frac{k-1}{2}$. \qedhere
+\end{itemize}
+\end{proof}
+
+\subsection{Explicit examples and tables of the finite constants}\label{sec:examples}
+
+\subsubsection{Explicit closed forms at low width}
+
+\begin{itemize}
+  \item \emph{$k = 4$, Class~1, $n = 1$:} With $Q(t) = t - y$ and $D(t) = 6t - 4y$, Euclidean division gives the exact integer identity
+  \[
+  729 t^4 (t - y)^2 - 16 y^6 = (3t - 2y)^2 \bigl(81 t^4 - 54 t^3 y - 27 t^2 y^2 - 12 t y^3 - 4 y^4\bigr).
+  \]
+  The boundary condition $H(1) = 0$ factors as $-(y + 3)(4y^3 + 27y - 27) = 0$. The depressed cubic is strictly increasing with unique real root in $(0,1)$, given by Cardano's formula:
+  \[
+  y = \frac{3}{2}\Bigl((1 + \sqrt{2})^{1/3} - (\sqrt{2} - 1)^{1/3}\Bigr) \approx 0.894107456975,
+  \qquad
+  C_{4,1,1} = \frac{64}{27}\, y^2 \approx 1.894940787243.
+  \]
+  \item \emph{$k = 8$, Class~2, $n = 1$:} Here $m = 0$, $e = 1$, $P_*(t) = 1 - t$, and
+  \[
+  3125 t^4 (1 - t) - 256 = -(5t - 4)^2 (125 t^3 + 75 t^2 + 40 t + 16),
+  \]
+  with $125 t^3 + 75 t^2 + 40 t + 16 > 0$ on $[0,1]$. Thus $\max_{[0,1]} t^4(1-t) = \frac{256}{3125} = \frac{2^8}{5^5}$, attained at $t = 4/5$, giving
+  \[
+  C_{8,1,2} = 2^8 \cdot \frac{2^8}{5^5} = \frac{2^{16}}{5^5} = \frac{65536}{3125} = 20.97152.
+  \]
+  \item \emph{$k = 5$, Class~1, $n = 2$:} Writing $Q(t) = t^2 - t/z + q/z^2$, the system $(\Sys_{5,2,1})$ decouples into a cubic in $q$ followed by a quintic in $z$: $q \in (0.241, 0.2411)$ is the unique root of $A(q) := 3645 q^3 - 19926 q^2 + 14553 q - 2401 = 0$ ($q \approx 0.241005022113$), $z \in (3/5, 13/20)$ solves
+  \begin{align*}
+  J(q, z) :={}& 19683 z^5 - 8748 z^4 + (17496 q - 5832) z^3 + (14580 q - 3780) z^2 \\
+  &+ (-5832 q^2 + 11016 q - 2352) z - 7452 q^2 + 7476 q - 1372 = 0
+  \end{align*}
+  ($z \approx 0.620503113649$), and $C_{5,2,1} = 32\sqrt{\frac{100(1863 q^2 - 1869 q + 343)}{1594323\, z^5}} \approx 0.733730437749$.
+\end{itemize}
+
+\subsubsection{Numerical tables of sharp constants}
+
+\Cref{tab:class1,tab:class2} list the constants $C_{k,n,1}$ and $C_{k,n,2}$ for $0 \le n \le 5$. All non-integer entries were computed in high-precision floating-point arithmetic (\texttt{mpmath}, $50$--$55$ digits; see the accompanying script \texttt{numerics/constants.py}) by solving the equal-peak equations of \Cref{thm:main-alg} and rounding to $12$ decimal places. These are high-precision floating-point computations rather than certified interval-arithmetic enclosures; as an independent numerical consistency check, the elliptic integral formulas of \Cref{thm:order4,thm:order8} agree with the direct equal-peak solver for $1 \le n \le 5$ with relative differences below $2 \cdot 10^{-50}$ at a working precision of $50$ digits (script \texttt{numerics/elliptic.py}; its output is recorded in \texttt{reproduce/}).
+
+\begin{table}[ht]
+\centering
+\caption{Sharp smoothing constants $C_{k,n,1}$ (Class~1, unrestricted kernels). Rows marked with $\star$ lie outside Table~2 of~\cite{GGM26}.}\label{tab:class1}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}rcccccc@{}}
+\toprule
+$k$ & $n = 0$ & $n = 1$ & $n = 2$ & $n = 3$ & $n = 4$ & $n = 5$ \\
+\midrule
+$1$ & $2$ & $0.666666666667$ & $0.400000000000$ & $0.285714285714$ & $0.222222222222$ & $0.181818181818$ \\
+$2$ & $4$ & $0.828427124746$ & $0.357265589908$ & $0.198912367380$ & $0.126707552260$ & $0.087768331725$ \\
+$3$ & $8$ & $1.204974716662$ & $0.406180798857$ & $0.185418608608$ & $0.100050188552$ & $0.060101273188$ \\
+$4^\star$ & $16$ & $1.894940787243$ & $0.524569792289$ & $0.202985083864$ & $0.095020791940$ & $0.050396290163$ \\
+$5^\star$ & $32$ & $3.123504795201$ & $0.733730437749$ & $0.246432208116$ & $0.101878224285$ & $0.048373510619$ \\
+$6^\star$ & $64$ & $5.313594720488$ & $1.084191910470$ & $0.321699730921$ & $0.119088049679$ & $0.051186545315$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Sharp smoothing constants $C_{k,n,2}$ (Class~2, non-negative Fourier transform). Rows marked with $\star$ lie outside Table~2 of~\cite{GGM26}. At $(k,n)=(8,1)$, $C_{8,1,2} = 65536/3125 = 20.97152$ is exact.}\label{tab:class2}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}rcccccc@{}}
+\toprule
+$k$ & $n = 0$ & $n = 1$ & $n = 2$ & $n = 3$ & $n = 4$ & $n = 5$ \\
+\midrule
+$1^\star$ & $2$ & $0.769800358920$ & $0.469797744001$ & $0.337251824041$ & $0.262859574319$ & $0.215298544569$ \\
+$2$ & $4$ & $1.000000000000$ & $0.444444444444$ & $0.250000000000$ & $0.160000000000$ & $0.111111111111$ \\
+$3^\star$ & $8$ & $1.487225604944$ & $0.521149566491$ & $0.241340565233$ & $0.131132921580$ & $0.079081036717$ \\
+$4$ & $16$ & $2.370370370370$ & $0.686291501015$ & $0.270266391040$ & $0.127638701732$ & $0.068042558174$ \\
+$5^\star$ & $32$ & $3.942410517684$ & $0.972952534093$ & $0.333409555567$ & $0.139278414663$ & $0.066540335747$ \\
+$6$ & $64$ & $6.750000000000$ & $1.451964067793$ & $0.440473700631$ & $0.164982841360$ & $0.071416664049$ \\
+$8^\star$ & $256$ & $20.971520000000$ & $3.590800587158$ & $0.886313264853$ & $0.275173466982$ & $0.100297373817$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\subsection{The limits}
+
+\Cref{tab:limits} lists the limits. The values of $E_1(k)$ were computed from the equations of \Cref{thm:D}(3), by a backward recurrence and Newton's method at $30$ digits (\texttt{numerics/limit\_constants.py}), and, independently, by extrapolating the finite constants $(n + k/2)^kC_{k,n,1}$ for $n \le 80$ (\texttt{numerics/limit\_real\_exponent.py}). Neither computation is certified, and the extrapolation is not a proof.
+
+\begin{table}[ht]
+\centering
+\caption{The limits $E_1(k) = \lim n^kC_{k,n,1}$ and $E_2(k) = \lim n^kC_{k,n,2} = 2^kE_1(k/2)^2$. Values of $E_2(k)$ for odd $k$ come from the extrapolated finite problem with exponent $k/2$ (about $10$ digits); all other values from the equations of \Cref{thm:D}.}\label{tab:limits}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}rlll@{}}
+\toprule
+$k$ & $E_1(k)$ & check & $E_2(k)$ \\
+\midrule
+1 & $1$ & exact & $1.18675422561$ \\
+2 & $3.14159265358979323846$ & $\pi$ & $4$ \\
+3 & $16.1618155826386186442$ & $3K(k_0)^2$, $30$ digits & $21.4697007566$ \\
+4 & $115.407955245867380506$ & \Cref{cor:order4-asymp}, $27$ digits & $16\pi^2$ \\
+5 & $1054.39610964046738324$ & extrapolation $1054.3961093$ & $1475.32642001$ \\
+6 & $11737.4243488321123782$ & & $16717.0741073421$ \\
+7 & $154087.794130623367723$ & & $222684.85266$ \\
+8 & $2330470.28071701545551$ & & $3409663.01031222$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The limit function rebuilt from $W$ has numerically equal peaks of height $E_1(k)$ on $[0, 35]$ for $k = 2, \ldots, 6$ (relative deviation below $2\cdot10^{-6}$), and the finite system of \Cref{thm:D}(2) holds at the computed $W$ to $6\cdot10^{-13}$ for $k = 2, \ldots, 6$. For $k = 5$ the bounds of \Cref{thm:E} read $945 < 1054.40 < 1116.78$.
+
+\subsection{Formal Verification}\label{sec:verification}
+
+The Lean development has three parts. All of it uses Lean~4.36.0, and all except \texttt{SmoothingCore/} uses Mathlib~v4.36.0.
+
+\emph{The finite problem.} The all-order results (\Cref{thm:main-alg} and \Cref{cor:recurrence}) are proved in the folder \texttt{DiscreteSmoothing/}. Its file \texttt{DiscreteSmoothing/Main.lean} defines the problem directly on $\ell^2(\Z)$ (using Mathlib's \texttt{lp} space on $\Z$ with exponent~$2$), discrete convolution, iterated forward differences, both kernel classes $\F_{n,1}$ and $\F_{n,2}$, the smoothing ratio, the Chebyshev-integral kernel reconstruction, the squared-division system, and the Class~1 recurrence. It proves five main theorems (supported by \texttt{Chebyshev.lean}, \texttt{Fourier.lean}, \texttt{Interpolation.lean}, \texttt{Minimax.lean}, and \texttt{Recipe.lean}):
+\begin{itemize}
+  \item \texttt{DiscreteSmoothing.main\_smoothing\_theorem} (\Cref{thm:main-alg}, stated in the strengthened form $(\exists!\, Q,\, \mathrm{Rule}(Q)) \wedge (\forall Q,\, \mathrm{Rule}(Q) \to \mathrm{Opt}(Q))$);
+  \item \texttt{DiscreteSmoothing.class1\_recurrence\_theorem} (\Cref{cor:recurrence}, in the same strengthened form for the tuple $v$);
+  \item \texttt{DiscreteSmoothing.smoothingRatio\_sInf\_eq\_optimalConstant} (identifying the infimum~\eqref{eq:C-def} with $C_{k,n,j}$);
+  \item \texttt{DiscreteSmoothing.fwdDiffPow\_conv\_square\_summable} (confirming that $\nabla^k(u * f)$ is square-summable, so the infinite sum in the $\ell^2(\Z)$ norm never degenerates under Lean's default convention);
+  \item \texttt{DiscreteSmoothing.smoothingRatio\_set\_nonempty\_and\_bddAbove}: the ratio set in~\eqref{eq:C-def} is nonempty and bounded above, so the supremum never degenerates under Lean's default convention.
+\end{itemize}
+
+\emph{The limit problem.} The folder \texttt{PaperA/} contains the results of \Cref{sec:limit,sec:extremal} and some of the later sections; all names below are in the namespace \texttt{DiscreteSmoothing.Limit}.
+\begin{itemize}\emergencystretch=6em
+  \item \texttt{Defs.lean} defines $C_j(a,n)$ (\texttt{finiteConst}), the classes $\mathcal G_1$, $\mathcal G_2$ and $E_j(a)$ (\texttt{limitConst}). \texttt{finiteConst\_\allowbreak eq\_\allowbreak smoothing} proves that for integer orders $C_j(k,n)$ is the constant $C_{k,n,j}$ of~\eqref{eq:C-def}, and \texttt{limitConst\_\allowbreak eq\_\allowbreak iInf\_\allowbreak iSup} that $E_j(a)$ is the infimum of suprema in \Cref{def:limit-problem}.
+  \item \Cref{thm:A}: \texttt{limitConst\_\allowbreak pos}, \texttt{theoremA\_\allowbreak part1\_\allowbreak integer}, \texttt{theoremA\_\allowbreak part1}, \texttt{theoremA\_\allowbreak part2}, \texttt{theoremA\_\allowbreak part3}, \texttt{theoremA\_\allowbreak limit}. Mathlib has no Paley--Wiener theorem; the direction needed here is proved in \texttt{Periodize.lean} by shifting the line of integration, with a Phragm{\'e}n--Lindel{\"o}f bound from Mathlib. \Cref{lem:finite-real} is \texttt{exists\_\allowbreak polyMin} and \texttt{lemma\_\allowbreak finite\_\allowbreak real}, and \Cref{thm:B} is \texttt{theoremB\_\allowbreak finite} and \texttt{theoremB\_\allowbreak limit}.
+  \item \Cref{thm:C}: \texttt{extremal\_\allowbreak class1}, \texttt{extremal\_\allowbreak convergence}, \texttt{extremal\_\allowbreak structure}, \texttt{extremal\_\allowbreak type\_\allowbreak exact} and \texttt{extremal\_\allowbreak class2}; \Cref{lem:stability}: \texttt{stability\_\allowbreak class1}, \texttt{stability\_\allowbreak class2}.
+  \item \Cref{thm:D}: \texttt{integer\_\allowbreak order} (the polynomial $W$ and its properties, and \Cref{lem:Wnu-conv}), \texttt{sine\_\allowbreak formula} (equation~\eqref{eq:theta}), \texttt{selection\_\allowbreak rule} (part (1)) and \texttt{power\_\allowbreak series\_\allowbreak recurrence}, \texttt{series\_\allowbreak selection} (part (3)). The proof of part (1) in Lean follows the one given here, with \Cref{lem:peaks} (\texttt{selection\_\allowbreak core}); \Cref{lem:finite-shape} is \texttt{finite\_\allowbreak shape} and \Cref{lem:odd-shape} is \texttt{odd\_\allowbreak shape}.
+  \item \Cref{thm:E}: \texttt{bessel\_\allowbreak bounds}, \texttt{double\_\allowbreak factorial\_\allowbreak bound} and \texttt{large\_\allowbreak order}. $J_{a-1/2}$ is Mathlib's \texttt{Complex.besselJ}; what we need about it, in particular its first peak, is proved in \texttt{PaperA/} from the power series.
+  \item \Cref{thm:expansion}: \texttt{analytic\_expansion}, which also contains \Cref{cor:first-order}(1); \texttt{w\_nonneg} is \Cref{cor:first-order}(3). The steps are \texttt{linearized} (\Cref{lem:linearized}), \texttt{contraction} (\Cref{lem:contraction}), \texttt{branch} (\Cref{prop:branch}), \texttt{universal} (\Cref{prop:all-on-branch}), \texttt{flow\_recursion} (existence and uniqueness of the $P_r$ in \Cref{prop:flow}), \texttt{Flow.flow} (the formal solution), \texttt{Flow.shape} (the explicit first four orders) and \texttt{branch\_\allowbreak expansion\_\allowbreak gen} (the Taylor series at every order). \Cref{cor:first-order}(2) is \texttt{zero\_\allowbreak displacement}. In \texttt{linearized} the function $p$ is given by its power series. \Cref{thm:parity} is \texttt{parity}.
+  \item \Cref{prop:genus}: the identities $T^2 - 1 = GU^2$, the square-freeness of $G$ over $\C$ and its degree, for all solutions with $m \ge 1$ (\texttt{genus\_\allowbreak direct}, \texttt{genus\_\allowbreak even}) and for the widths with $m = 0$ (\texttt{genus\_\allowbreak width\_\allowbreak zero}, \texttt{genus\_\allowbreak width\_\allowbreak one\_\allowbreak odd}, \texttt{genus\_\allowbreak width\_\allowbreak one\_\allowbreak even}). The definition of the genus and its value $\frac12\deg G - 1$ are not in Lean.
+  \item Closed values: $C_{1,n,1}$, $C_{2,n,1}$ and $C_{2,n,2}$ for every $n$, $C_{4,n,2}$ for even $n$, $E_1(1) = 1$, $E_1(2) = \pi$, $E_2(2) = 4$, $E_2(4) = 16\pi^2$, and $C_{4,1,1}$, $C_{5,2,1}$ and $C_{8,1,2}$ of \Cref{sec:examples}.
+\end{itemize}
+
+\emph{Arithmetic.} The folder \texttt{PaperB/} belongs to a companion paper on the Galois orbits of the solutions. From it we use \texttt{PaperB.a2}: Steps~1 and~2 of the proof of \Cref{prop:bezout} for $m \ge 1$, over any algebraically closed field of characteristic $0$. \texttt{PaperB.jacobian\_\allowbreak injective} is Step~3, with the derivative taken over the dual numbers. The number of solutions is \texttt{DiscreteSmoothing.Count.solution\_\allowbreak count} in \texttt{PaperA/}, proved as in \Cref{rem:weighted-count}.
+
+No file contains \texttt{sorry}, a new axiom, or \texttt{native\_decide}. Every file prints the axioms of its main theorems; they are at most the three standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. A complete build from a clean checkout is recorded in \texttt{reproduce/}.
+
+The rest is not formalized for the following reasons. \Cref{thm:D}(2) needs the continuation of integrals along paths around branch points, which Mathlib does not offer in a usable form. The elliptic theorems need Jacobi's elliptic functions and Lebedev's identities. The genus in \Cref{prop:genus} needs the genus of a plane curve, which Mathlib does not define; Lean proves the facts about $G$ from which it is read off. \Cref{rem:pure-terms} is a short argument that we did not formalize. The tables are numerical.
+
+\emph{The algebraic core.} Independently of Mathlib, the directory \texttt{SmoothingCore/} formalizes the universal algebraic core over an arbitrary linearly ordered field without external dependencies, including the Lagrange interpolation uniqueness proofs, the Chebyshev basis, the squared-division identities, the Class~1 recurrence equivalence, and the algebraic Taylor and modulus-recovery identities used in \Cref{thm:order4,thm:order8} (\texttt{SmoothingCore/ZolotarevAlg.lean}). In addition, selected low-width closed forms and algebraic identities (such as the $k = 4, n = 1$, $k = 8, n = 1$, and $k = 5, n = 2$ cases in \Cref{sec:examples}) were also certified with Subtractable, a proof engine currently in development (accompanying folder \texttt{certificates/}).
+
+
+\subsection{Status of every result}
+
+\Cref{tab:status,tab:status2} state how each result is established. ``Lean~4 + Mathlib'' means that the statement of this paper is proved in Lean, in the file named, with the restrictions stated in the table; a second AI system compared the Lean statements with the text, which is not a review. ``By hand'' means a written proof in this paper, without formal or computer check; such proofs can contain errors that a formal proof would exclude. ``Numerical'' means floating-point computation, not interval arithmetic. The coefficients $1$ to $3$ were also confirmed numerically for $k = 3, 4$ with a second solver that shares no code with \texttt{numerics/} (\texttt{reviews/code/}). None of the proofs by hand has been checked by a human specialist. The elliptic results of \Cref{sec:elliptic} rest on Lebedev's identities as stated in~\cite[\S4.1]{GGM26}; we have not read Lebedev's original paper.
+
+\begin{table}[ht]
+\centering
+\caption{Verification status, \Cref{sec:main,sec:limit,sec:extremal}, and the results on the finite problem in later sections.}\label{tab:status}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.29\textwidth}@{}}
+\toprule
+Result & Status & Location / basis \\
+\midrule
+\Cref{thm:main-alg} (all $k$, $n$, both classes) & Lean~4 + Mathlib & \texttt{DiscreteSmoothing/\-Main.lean} \\
+\Cref{cor:recurrence} (Class~1 recurrence) & Lean~4 + Mathlib & \texttt{DiscreteSmoothing/\-Main.lean} \\
+\Cref{lem:fourier-cheb,lem:minimax-rolle,lem:lagrange}, \Cref{prop:opt-uniq} & Lean~4 + Mathlib & \texttt{DiscreteSmoothing/*.lean} \\
+Zolotarev Taylor and modulus-recovery algebra & Lean~4 core & \texttt{SmoothingCore/\-ZolotarevAlg.lean} \\
+\Cref{prop:bezout} ($m \ge 1$): $L \ne 0$, distinct roots of $Q$ and of $D_Q$, none at $0$ or $1$, square-free $H_Q$ & Lean~4 + Mathlib & \texttt{PaperB/\-A2Level.lean} \\
+\Cref{prop:bezout}: invertible Jacobian & Lean~4 + Mathlib & \texttt{PaperB/\-Tangent.lean} \\
+\Cref{prop:bezout}: the number of solutions (by the proof of \Cref{rem:weighted-count}) & Lean~4 + Mathlib & \texttt{PaperA/\-SolutionCount.lean}, \texttt{WeightedBezout3.lean} \\
+\Cref{prop:genus}: identities, square-freeness, degrees (all $m \ge 0$) & Lean~4 + Mathlib & \texttt{PaperA/\-Genus.lean}, \texttt{GenusZero.lean} \\
+\Cref{prop:genus}: genus from the degree of $G$ & by hand & \Cref{sec:genus} \\
+\Cref{thm:A} (limit theorem, all parts) & Lean~4 + Mathlib & \texttt{PaperA/\-Lower.lean}, \texttt{Upper.lean}, \texttt{LimitTheorem.lean} \\
+\Cref{lem:finite-real}, \Cref{thm:B} & Lean~4 + Mathlib & \texttt{PaperA/\-FiniteReal.lean}, \texttt{TwoClasses.lean} \\
+\Cref{thm:C}, \Cref{lem:stability} & Lean~4 + Mathlib & \texttt{PaperA/\-Stability.lean}, \texttt{Extremal1.lean} to \texttt{Extremal6.lean}, \texttt{ScaleN.lean} \\
+\Cref{thm:D}: $W$, its properties, \eqref{eq:A}, \eqref{eq:theta}; \Cref{lem:finite-shape,lem:Wnu-conv} & Lean~4 + Mathlib & \texttt{PaperA/\-Integer1.lean} to \texttt{Integer3.lean} \\
+\Cref{thm:D}(3) (power series form), without the example $k = 2$ & Lean~4 + Mathlib & \texttt{PaperA/\-PowerRecurrence.lean}, \texttt{SeriesSelection.lean} \\
+\Cref{thm:D}(1) (selection rule), \Cref{lem:peaks} & Lean~4 + Mathlib & \texttt{PaperA/\-SelectionMain.lean}, \texttt{SelectionRule.lean} \\
+\Cref{thm:D}(2) & by hand & \Cref{sec:extremal} \\
+\Cref{thm:E} (all real $a > 0$, all statements) & Lean~4 + Mathlib & \texttt{PaperA/\-JacobiPoly.lean} to \texttt{BesselMain.lean} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Verification status, \Cref{sec:expansion,sec:parity,sec:elliptic}, examples and numerical results.}\label{tab:status2}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.29\textwidth}@{}}
+\toprule
+Result & Status & Location / basis \\
+\midrule
+\Cref{thm:expansion} (analyticity, four coefficients), \Cref{cor:first-order}(1), (3) & Lean~4 + Mathlib & \texttt{PaperA/\-Expansion.lean}, \texttt{Higher3.lean} \\
+\Cref{lem:linearized,lem:contraction}, \Cref{prop:branch,prop:all-on-branch} & Lean~4 + Mathlib & \texttt{PaperA/\-Linearized.lean}, \texttt{ImplicitBranch.lean}, \texttt{Universal.lean} \\
+\Cref{prop:flow} (every order) & Lean~4 + Mathlib & \texttt{PaperA/\-FlowAll.lean}, \texttt{Universal.lean}, \texttt{Expansion.lean} \\
+\Cref{cor:first-order}(2) (zeros and peaks) & Lean~4 + Mathlib & \texttt{PaperA/\-Displacement.lean} \\
+\Cref{rem:pure-terms} & by hand & \Cref{sec:expansion} \\
+\Cref{lem:odd-shape} & Lean~4 + Mathlib & \texttt{PaperA/\-OddShape.lean} \\
+\Cref{thm:parity} (both parities) & Lean~4 + Mathlib & \texttt{PaperA/\-Parity.lean} \\
+\Cref{thm:order4,thm:order8}, \Cref{cor:order4-asymp} & by hand; Lebedev's identities as stated in~\cite[\S4.1]{GGM26}, the original not read & \Cref{sec:elliptic} \\
+$C_{4,1,1}$, $C_{5,2,1}$ (with its decimals) and $C_{8,1,2}$ in \Cref{sec:examples} & Lean~4 + Mathlib & \texttt{PaperA/\-OrderFour.lean}, \texttt{OrderFive.lean}, \texttt{LowOrders.lean} \\
+\Cref{tab:class1,tab:class2,tab:limits,tab:expansion} & numerical & \texttt{numerics/} ($30$--$55$ digits) \\
+Tests of the coefficients and of \Cref{thm:parity} & numerical & \Cref{sec:expansion,sec:parity} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The results of \Cref{sec:expansion,sec:parity} do not use \Cref{thm:D}(1), \Cref{lem:peaks} or \Cref{thm:E}; they use \Cref{thm:A,thm:B,thm:C}, the existence part of \Cref{thm:D}, and \Cref{cor:recurrence} and \Cref{prop:genus}.
+
+\FloatBarrier
+
+%=============================================================================
+\section{Open questions}\label{sec:open}
+%=============================================================================
+
+\begin{enumerate}
+  \item \emph{Closed forms.} For $k \ge 5$ in Class~1 and even $k \ge 10$ in Class~2, the limit is given by $k - 1$ (respectively $k/2 - 1$) transcendental equations on a curve of genus at least $2$ (\Cref{thm:D}). Whether $E_1(5)$ has a closed form is open.
+  \item \emph{Odd orders in Class~2.} The limit $\lim n^kC_{k,n,2} = 2^kE_1(k/2)^2$ exists for odd $k$ (\Cref{thm:A,thm:B}), but it is governed by the half-integer exponent $k/2$, for which \Cref{thm:D} gives no finite system. Whether $C_{k,n,2}$ has an analytic expansion in this case, and what its coefficients are, is open. Numerically the even and odd widths lie on one smooth curve, as in \Cref{thm:parity}.
+  \item \emph{Non-integer exponents.} For the problem with weight $|2\sin(\xi/2)|^a$ and real $a > 0$, numerically the zeros of the extremal polynomial move as in \Cref{cor:first-order}(2) with one number $w(a)$, and the first correction is $a\,w(a)/6$. We have no proof, and no definition of $w(a)$ for non-integer $a$.
+  \item \emph{Explicit ranges.} \Cref{thm:expansion,thm:parity} hold for $n \ge n_0$ without an explicit $n_0$. An explicit bound, or a proof that the expansion converges at all $n \ge 1$, is open. So is a closed formula for the coefficients given by the recursion of \Cref{prop:flow}.
+  \item \emph{Formalization.} Part (2) of \Cref{thm:D} and the elliptic theorems are not formalized. The latter await a Mathlib library for Jacobi elliptic functions and Lebedev's identities.
+\end{enumerate}
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

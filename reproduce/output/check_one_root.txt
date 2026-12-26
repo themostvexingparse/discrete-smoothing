@@ -1,0 +1,18 @@
+degree 3 prime and cycle degrees (11, [1, 2])
+degree 5 prime and cycle degrees (3, [2, 3])
+degree 7 prime and cycle degrees (13, [1, 1, 2, 3])
+degree 11 prime and cycle degrees (7, [1, 2, 3, 5])
+degree 13 prime and cycle degrees (37, [2, 11])
+degree 17 prime and cycle degrees (3, [2, 3, 5, 7])
+degree 19 prime and cycle degrees (13, [2, 3, 7, 7])
+degree 23 prime and cycle degrees (11, [2, 5, 7, 9])
+degree 29 prime and cycle degrees (73, [1, 2, 7, 19])
+degree 31 prime and cycle degrees (17, [1, 2, 3, 25])
+degree 37 prime and cycle degrees (79, [1, 2, 3, 31])
+degree 41 prime and cycle degrees (3, [2, 39])
+degree 43 prime and cycle degrees (257, [1, 2, 5, 35])
+degree 47 prime and cycle degrees (11, [2, 45])
+degree 53 prime and cycle degrees (151, [1, 1, 2, 3, 7, 39])
+degree 59 prime and cycle degrees (23, [1, 2, 3, 53])
+tested 2 through 60
+tested 4 through 60

@@ -1,0 +1,7 @@
+order 1 r_m = w1/6
+order 2 r_m = (19*w1**2 + 4*w2)/180
+order 3 r_m = (825*w1**3 + 620*w1*w2 + 48*w3)/7560
+[eps^1] log cal_E / k = w1/6
+[eps^2] log cal_E / k = 7*w1**2/180 + w2/90
+[eps^3] log cal_E / k = 31*w1**3/2835 + 67*w1*w2/5670 + w3/945
+W top coefficients (w1, w2, w3, w4)

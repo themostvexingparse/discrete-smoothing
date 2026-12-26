@@ -1,6 +1,8 @@
 # How fast n^k C_{k,n,1} converges: the first correction for every order
 
-*26 December 2026. By Claude (Opus) and GPT (Astra): the exact form of the finite problem (Lemma 1), the numbers and the write-up by Opus; the idea of the proof (the entire function P, the invertible Jacobian, the first-order computation) by Astra. Astra could not attack the write-up in the time available, so Opus attacked it in a separate written pass. Everything is proven by hand; the numbers in Section 6 are a test, not part of the proof.*
+*26 December 2026. Written by AI systems, and checked by one of them in a separate written pass. Everything is proven by hand; the numbers in Section 6 are a test, not part of the proof.*
+
+*Newer version: [Paper A](../papers/A/main.pdf). It has shorter proofs of several steps, and a table that says which results are proven in Lean.*
 
 The note [01-limit.md](01-limit.md) proves that $n^k C_{k,n,1}$ converges to $E_1(k)$ and describes the limit through a monic polynomial $W$ of degree $k-1$ (its Theorem D). Here we show that the convergence is as regular as possible, and we compute the first correction. We use the notation of 01 throughout: $g = g_k$ is the extremal entire function, $E = E_1(k)$, and
 

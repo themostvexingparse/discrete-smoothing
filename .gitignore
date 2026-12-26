@@ -11,3 +11,5 @@ paper/*.blg
 paper/*.toc
 paper/*.synctex.gz
 paper/*.png
+papers/*/*.log
+papers/*/*.blg

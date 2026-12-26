@@ -1,0 +1,909 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{placeins}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\usepackage{etoolbox}
+\usepackage{enumitem}
+\allowdisplaybreaks[1]
+
+% ---------------------------------------------------------------- layout only
+% Lines and paragraphs: room for formulas within the text, and always a gap between a tall formula and its neighbours.
+\linespread{1.19}
+\setlength{\emergencystretch}{3em}
+\AtBeginDocument{%
+  \setlength{\lineskiplimit}{1pt}\setlength{\lineskip}{2.5pt}\setlength{\jot}{7pt}%
+  \setlength{\parindent}{0pt}\setlength{\parskip}{6pt plus 2pt minus 1pt}%
+  \setlength{\abovedisplayskip}{9pt plus 3pt minus 3pt}\setlength{\belowdisplayskip}{9pt plus 3pt minus 3pt}%
+  \setlength{\abovedisplayshortskip}{5pt plus 2pt}\setlength{\belowdisplayshortskip}{7pt plus 2pt minus 2pt}}
+\setlist{itemsep=5pt, topsep=4pt, parsep=3pt, leftmargin=2.2em, listparindent=0pt}
+\setlist[enumerate]{label=\textbf{\textup{(\arabic*)}}}
+
+% Pages: no single lines at the top or bottom, no stretched pages.
+\widowpenalty=10000 \clubpenalty=10000 \displaywidowpenalty=5000 \raggedbottom
+
+% Headings: bold, on the left.
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{-22pt plus -6pt minus -3pt}{4pt}{\normalfont\large\bfseries\boldmath\raggedright}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{-15pt plus -4pt minus -2pt}{2pt}{\normalfont\normalsize\bfseries\boldmath\raggedright}}
+\renewcommand{\@secnumfont}{\bfseries}
+\renewcommand{\@captionheadfont}{\bfseries}
+% The same distance before and after a theorem.
+\def\thm@space@setup{\thm@preskip=10pt plus 3pt minus 1pt \thm@postskip=\thm@preskip}
+\makeatother
+
+% Steps within a proof, and the parts (1), (2), ... of a proof.
+\newcommand{\step}[1]{\par\addvspace{9pt}\noindent\textbf{\boldmath #1}\enspace\ignorespaces}
+\newcommand{\parthead}[1]{\textbf{(#1)}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+% Tables: more room between the rows.
+\renewcommand{\arraystretch}{1.15}
+
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Sys}{\mathcal{S}}
+
+% Names as their owners write them: amsart would print them in capitals.
+\makeatletter
+\patchcmd{\@setauthors}{\MakeUppercase{\authors}}{\authors}{}{\GenericError{}{author names: patch failed}{}{}}
+\makeatother
+
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\cH}{\mathcal H}
+
+\title[Galois Orbits in Discrete Smoothing]{Galois Orbits of the Sharp Constants for Discrete Smoothing: Trees, Critical Values, and Small Widths}
+
+% A named human author must take responsibility for this paper. AI systems are not authors; their use is described in the disclosure below.
+\author{TODO}
+\date{26 December 2026}
+
+\begin{document}
+
+\begin{abstract}
+The sharp constants $C_{k,n,j}$ for smoothing with symmetric kernels of radius $n$, measured by $k$-th differences, are algebraic numbers: their squares are values of the solutions of a polynomial system with $B = \binom{N-d-1}{m}$ simple complex solutions. We study how these solutions split into orbits of the absolute Galois group. Plane trees attached to the solutions give invariants that are constant on orbits: rotation symmetries and path quotients in Class~1, and the distribution of critical points over the critical values in both classes. We ask when these invariants describe single orbits.
+
+The answer is complete at order two in Class~1 and in the subset containing the extremal solution at order four in Class~2, where the orbits are those of real cyclotomic fields. At one free zero (width one in Class~1, width two in Class~2) the solutions form one orbit at all odd orders and split into two explicit orbits at the orders $2a$, $a$ odd, in Class~2; at orders divisible by the exponent we describe the orbits outside a set of orders of density zero, under the irreducibility of one explicit polynomial for one of the invariant sets; at prime orders the Galois group is symmetric. At width two in Class~1 the solutions form one orbit when $k + 4$ is prime and for all odd $k \le T$ outside a set of size $O(T^{11/12})$. At width three in Class~2 they form one orbit for every odd $k > 1$, with symmetric group at prime orders. In all these cases the squared sharp constant has the degree of the orbit of the extremal solution. The proofs use Newton polygons, ramification and elementary group theory. The order-two results, parts of the order-four and one-zero results, and the non-degeneracy of the solutions are also formalized in Lean.
+\end{abstract}
+
+\maketitle
+
+\begin{center}
+\setlength{\fboxsep}{7pt}%
+\fbox{\parbox{0.9\textwidth}{\footnotesize
+\textbf{Use of AI.} The results, proofs, computations and formal proofs in this paper were found and written with the help of AI systems (large language models). Subtractable, a proof engine in development, was used to check elementary polynomial identities and inequalities along the way; these checks are not included in the accompanying repository. \Cref{tab:status} states for every result how it was established, and which parts are formally verified in Lean. No proof by hand in this paper has been checked by a human specialist. \textbf{No human specialist has reviewed this manuscript yet.}}}
+\end{center}
+
+
+%=============================================================================
+\section{Introduction}\label{sec:intro}
+%=============================================================================
+
+For integers $k \ge 1$, $n \ge 0$ and $j \in \lbrace 1, 2\rbrace$, let $C_{k,n,j}$ be the sharp constant for smoothing by symmetric kernels of radius $n$, measured by $k$-th differences in $\ell^2(\Z)$; in Class~$2$ the kernel must have a non-negative Fourier transform. We use the setup and the notation of the companion paper~\cite{PaperA}, recalled in \Cref{sec:setup}. By~\cite[Theorem~2.1]{PaperA} the constant is determined by a polynomial system with a selection rule, and by~\cite[Proposition~2.7]{PaperA} this system has exactly
+\[
+B = \binom{N-d-1}{m}
+\]
+complex solutions, all simple, where $N = k + 2n$ and $(m, d)$ are the number of free zeros and the number of interior peaks. The squared constant $C_{k,n,j}^2$ is a rational function $Y$ of the extremal solution, so it is algebraic of degree at most $B$. This paper is about the finer arithmetic: how the $B$ solutions split into orbits of $\Gal(\overline\Q/\Q)$, and what the degree of $C_{k,n,j}^2$ is.
+
+Each solution is a polynomial whose critical values are few, and so it is described by a plane tree in the sense of Shabat and Grothendieck. Invariants of the tree that are preserved by the Galois action give rational factors of the eliminant. Two kinds appear here. In Class~$1$, the tree is a star of $k$ arms with odd lengths, and its rotation symmetries and the largest path it covers give invariants (\Cref{sec:trees}). In both classes, when $k$ and the power $h \in \lbrace 2, 4\rbrace$ of the free part have a common factor, the critical points are distributed over several critical values, and the numbers of critical points over each value give invariants (\Cref{sec:profiles}). The question that organizes the paper is:
+
+\begin{center}
+\emph{When do these invariants describe single Galois orbits?}
+\end{center}
+
+We answer it in the following cases.
+\begin{itemize}
+  \item \emph{Order two in Class~$1$, all widths} (\Cref{thm:order2}): the orbits correspond to the odd divisors $s$ of $n + 1$ and are the orbits of primitive roots of unity of order $4(n+1)/s$; the invariants describe them exactly.
+  \item \emph{Order four in Class~$2$, all widths} (\Cref{thm:order4}): in the subset of solutions containing the extremal one, the orbits correspond to the odd divisors of $n + 2$ below $n + 2$, again with real cyclotomic fields. At every even order $2a$ in Class~$2$ the degree of $C_{2a,n,2}^2$ is at most $\binom{a+m-1}{m}$, much less than $B$ (\Cref{thm:even-class2}).
+  \item \emph{One free zero} (width one in Class~$1$, width two in Class~$2$; \Cref{sec:one-zero}): at odd orders the solutions form one orbit; at the orders $2a$, $a$ odd, in Class~$2$ there are two orbits; at the orders divisible by $h$ the invariants give three or four factors, two of which (including the one of the extremal solution) are irreducible outside a set of orders of density zero, while the irreducibility of the remaining one is equivalent to that of an explicit polynomial, which we prove only when $k/h + 1$ is prime. At prime orders the Galois groups are symmetric.
+  \item \emph{Width two in Class~$1$} (\Cref{sec:width-two}): one orbit when $k + 4$ is prime, and for all odd $k \le T$ outside a set of size $O(T^{11/12})$. Here there is only one tuple of invariants, so a single orbit is what the invariants predict.
+  \item \emph{Width three in Class~$2$} (\Cref{sec:width-three}): one orbit for every odd $k > 1$; symmetric group for odd prime $k$.
+\end{itemize}
+In each of these cases except the degree bound the squared values $Y$ separate the solutions in the orbit of the extremal solution, so the degree of $C_{k,n,j}^2$ is the size of that orbit. We do not know whether the invariants describe single orbits in general.
+
+The tools are elementary but local: Newton polygons over $p$-adic fields, the ramification of roots in clusters around a residue, inertia and Frobenius elements, and classical criteria for a permutation group to be symmetric. The local facts used several times are proved once in \Cref{sec:setup}. Finite computations, with code separate from the proofs, were used as tests and, in a few places, to settle small cases; they are stated where used.
+
+\subsection{Related work}
+
+We read the following sources for this paper. Pakovich~\cite[Theorem~1.1 and Corollary~1.1]{Pak} gives a combinatorial criterion for a plane tree to cover a path (a chain), which we use in \Cref{sec:trees}. Zapponi~\cite{Zap} studies the Galois action on diameter-four trees and its decomposition groups, and Kochetkov~\cite{Koc} studies the fields of definition of plane trees through valuations at a prime dividing the number of edges, in a normalized model~\cite[Theorem~3.1]{Koc}; our arguments in \Cref{sec:width-two,sec:width-three} are local arguments of the same kind, for the trees of our system with their marked points. Of the following we could open only the bibliographic data, not the text, and we do not use them in any proof without saying so: the count of minimal factorizations of a full cycle by Goulden and Jackson~\cite{GJ}, used in \Cref{sec:profiles}; the irreducibility results of Borisov, Filaseta, Lam and Trifonov~\cite{BFLT} for derivatives of $1 + x + \cdots + x^a$, mentioned in \Cref{sec:one-zero}; and the book of Lando and Zvonkin~\cite{LZ04} on plane trees. We did not access Adrianov's work on plane trees. We did not find the results of \Cref{sec:trees,sec:profiles,sec:one-zero,sec:width-two,sec:width-three} in the sources we read.
+
+
+%=============================================================================
+\section{Setup, and the lemmas used throughout}\label{sec:setup}
+%=============================================================================
+
+\subsection{What we use from the companion paper}
+
+Fix $k \ge 1$, $n \ge 0$ and a class $j$. As in~\cite[Theorem~2.1]{PaperA} put
+\[
+(m, h, e) = \begin{cases} (n, 2, 0) & j = 1,\\ (\lfloor n/2\rfloor, 4, n \bmod 2) & j = 2,\end{cases}
+\qquad N = k + hm + 2e = k + 2n, \qquad d = m + e .
+\]
+For a monic polynomial $Q$ of degree $m$ let
+\[
+F_Q = t^k(t-1)^{2e}Q^h, \qquad
+D_Q = \begin{cases} kQ + htQ' & e = 0,\\ ((k+2)t - k)Q + ht(t-1)Q' & e = 1.\end{cases}
+\]
+By~\cite[Lemma~2.4(2)]{PaperA}, $F_Q' = t^{k-1}(t-1)^eQ^{h-1}D_Q$, and $D_Q$ has degree $d$ and leading coefficient $N$. Write $F_Q = D_Q^2H_Q + R_Q$ with $\deg R_Q < 2d$. A \emph{solution} is a monic $Q \in \C[t]$ of degree $m$ for which $R_Q$ is a constant $L_Q$ and, if $e = 0$, $H_Q(1) = 0$; this is the system $(\Sys_{k,n,j})$ of~\cite[Theorem~2.1]{PaperA}, since $S_Q = R_Q'/D_Q$ vanishes exactly when $R_Q$ is constant. For $m = 0$ the only solution is $Q = 1$. Thus a solution satisfies
+\begin{equation}\label{eq:system}
+F_Q - L_Q = D_Q^2 H_Q, \qquad H_Q(1) = 0 \text{ if } e = 0,
+\end{equation}
+and $F_Q = L_Q$ at every zero of $D_Q$. We use the following facts.
+
+\begin{enumerate}
+  \item[(A1)] \cite[Theorem~2.1]{PaperA}: exactly one solution $Q_\ast$ has its $m$ roots real, distinct and in $(0,1)$, and $C_{k,n,j} = 2^k\sqrt{L_{Q_\ast}}/|Q_\ast(0)|^{h/2}$.
+  \item[(A2)] \cite[Proposition~2.7]{PaperA}: the system has exactly $B = \binom{N-d-1}{m}$ complex solutions, all simple; for each of them $L_Q \ne 0$, the roots of $Q$ are distinct and outside $\lbrace 0, 1\rbrace$, $D_Q$ has $d$ simple roots, and $H_Q$ is square-free with $H_Q(0) \ne 0$ (and $H_Q(1) \ne 0$ if $e = 1$).
+\end{enumerate}
+We call $Q_\ast$ the \emph{extremal solution} and put
+\[
+Y(Q) = \frac{4^kL_Q}{Q(0)^h}, \qquad\text{so that}\qquad Y(Q_\ast) = C_{k,n,j}^2 .
+\]
+The system has rational coefficients, so $\Gal(\overline\Q/\Q)$ permutes the $B$ solutions, which are algebraic. We write $K_Q$ for the field generated by the coefficients of $Q$.
+
+\begin{lemma}[Orbits and eliminants]\label{lem:orbits}
+\begin{enumerate}
+  \item There is a linear form $\ell$ with rational coefficients that takes distinct values on the solutions. The polynomial $E(X) = \prod_Q (X - \ell(Q))$ has rational coefficients and no repeated roots, and its irreducible factors over $\Q$ correspond to the Galois orbits of solutions, with degree equal to the size of the orbit. Every Galois-invariant set $U$ of solutions gives a rational factor $\prod_{Q \in U}(X - \ell(Q))$.
+  \item $Y$ is a rational function with rational coefficients of the coefficients of $Q$, defined at every solution, and $Y(\sigma Q) = \sigma(Y(Q))$ for $\sigma \in \Gal(\overline\Q/\Q)$. Hence $[\Q(C_{k,n,j}^2) : \Q]$ divides the size of the orbit of $Q_\ast$, with equality if and only if $Y$ is injective on that orbit.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) The solutions are finitely many distinct points of $\C^m$; a rational vector avoids the finitely many hyperplanes on which two of them have equal $\ell$. The coefficients of $E$ are fixed by the Galois group, which permutes the factors; the roots in one orbit are the roots of one irreducible factor. (2) $L_Q$ is the constant remainder, a polynomial in the coefficients of $Q$ with rational coefficients, and $Q(0) \ne 0$ by (A2). Equivariance is clear. $\Q(Y(Q_\ast)) \subseteq K_{Q_\ast}$, and $[K_{Q_\ast}:\Q]$ is the orbit size; the degree of $Y(Q_\ast)$ is the number of distinct values of $Y$ on the orbit, and the fibres of $Y$ on the orbit have equal size by transitivity.
+\end{proof}
+
+\subsection{Local lemmas}
+
+Let $p$ be a prime. We work in an algebraic closure of $\Q_p$ with the valuation $v$ normalized by $v(p) = 1$, and in subfields $K$ of the following kind: $K$ is the maximal unramified extension of $\Q_p$, or $K = K_0(\pi)$ with $K_0$ that extension and $\pi^2 = N$ for an integer $N$ with $v(N) = s$. The value group of $K$ is $\frac1\varepsilon\Z$ with $\varepsilon = 1$, or $\varepsilon = 2$ if $s$ is odd (we write $\varepsilon$ to avoid a clash with the exponent $e$ of the system). The residue field of $K$ is an algebraic closure of $\mathbb F_p$, and conjugates over $K$ have the same valuation and the same residue. We use the theorem of the Newton polygon: if the lower convex hull of the points $(j, v(c_j))$ of $f = \sum_j c_jX^j$ has a segment of horizontal length $\ell$ and slope $\mu$, then $f$ has exactly $\ell$ roots of valuation $-\mu$, counted with multiplicity.
+
+\begin{lemma}[Denominators]\label{lem:denominator}
+Let $\alpha$ be algebraic over $K$ and let $q$ be the order of $v(\alpha)$ in $\Q/\frac1\varepsilon\Z$. Then $q$ divides $[K(\alpha):K]$. Consequently, if $f \in \Q[X]$ and $g \in \Q[X]$ divides $f$, then for every rational $\mu$ the number of roots of $g$ of valuation $\mu$ in a given residue class is a multiple of the order of $\mu$ in $\Q/\frac1\varepsilon\Z$, and the same holds for the roots of $g$ in any set of roots of $f$ that is a union of $K$-conjugacy classes.
+\end{lemma}
+
+\begin{proof}
+The value group of $K(\alpha)$ contains $v(\alpha)$ and $\frac1\varepsilon\Z$, so the ramification index of $K(\alpha)/K$ is a multiple of $q$, and it divides the degree. The roots of $g$ are a union of $K$-conjugacy classes, and each class consists of elements of equal valuation and equal residue whose number is a degree over $K$.
+\end{proof}
+
+\begin{lemma}[Hensel clusters]\label{lem:cluster}
+Let $f$ have coefficients in the valuation ring of $K$, with unit leading coefficient, and reduction $\bar f = c\prod_i(X - a_i)^{e_i}$ with distinct $a_i$. Then $f = \mathrm{lc}(f)\prod_i f_i$ over $K$ with monic $f_i$ reducing to $(X - a_i)^{e_i}$. If $\tilde a_i$ lifts $a_i$ and $v(f(\tilde a_i)) = 1/\varepsilon$ is the smallest positive value, then $f_i(X + \tilde a_i)$ is Eisenstein over $K$: $f_i$ is irreducible, its roots have $v(\alpha - \tilde a_i) = 1/(\varepsilon e_i)$, and if $p \nmid e_i$ the extension is tamely and totally ramified of degree $e_i$.
+\end{lemma}
+
+\begin{proof}
+The factorization is Hensel's lemma for coprime factors. Since $f_j(\tilde a_i)$ is a unit for $j \ne i$, $v(f_i(\tilde a_i)) = 1/\varepsilon$; all other coefficients of $f_i(X + \tilde a_i)$ below the top have positive valuation since its reduction is $X^{e_i}$. This is Eisenstein's criterion.
+\end{proof}
+
+\begin{lemma}[Binomial clusters]\label{lem:binomial}
+Let $n = p^su$ with $s \ge 1$, $p \nmid u$, and let $\beta$ be a root of unity of order prime to $p$ with $\beta^n = 1$. Let $\alpha$ be algebraic over $K$, with residue equal to that of $\beta$ and $v(\alpha^n - 1) = s$. If $p \nmid \varepsilon$ then $p$ divides $[K(\alpha):K]$. Consequently, in any polynomial with rational coefficients, the roots of a rational factor that satisfy these conditions for one $\beta$ are a multiple of $p$ in number.
+\end{lemma}
+
+\begin{proof}
+Put $w = \alpha/\beta - 1$; then $v(w) > 0$, $w \in K(\alpha)$, and $(1+w)^n = \alpha^n$, so $w$ is a root of $1 - \alpha^n + \sum_{j=1}^n\binom nj X^j$. For $1 \le j \le p^s$, $\binom nj = \frac nj\binom{n-1}{j-1}$, and $\binom{n-1}{j-1}$ is prime to $p$ because the last $s$ digits of $n - 1$ in base $p$ are all $p - 1$; so $v\binom nj = s - v_p(j)$. The lower Newton polygon therefore has the vertices $(0, s), (p, s-1), (p^2, s-2), \ldots, (p^s, 0)$, with all points between $p^{i-1}$ and $p^i$ on or above the segment, and is horizontal afterwards. The roots of positive valuation have valuations $1/p$ and $1/(p^{i-1}(p-1))$ for $2 \le i \le s$, whose orders in $\Q/\frac1\varepsilon\Z$ are multiples of $p$. \Cref{lem:denominator} applied to $w$ gives the first claim; the second follows as in \Cref{lem:denominator}.
+\end{proof}
+
+\begin{lemma}[Elementary facts]\label{lem:elementary}
+\begin{enumerate}
+  \item If $\alpha$ has degree $q$ over a field $K$, a polynomial over $K$ of degree less than $q$ that vanishes at $\alpha$ is zero.
+  \item If $f \in \Z[X]$ is primitive with leading coefficient $d_A$ and root set $A$, and no root is a fourth root of unity, then $|d_A|^4\prod_{\alpha \in A}|\alpha^4 - 1| \ge 1$.
+  \item Let $J(n) = n/\rho(n)$, where either $\rho(n)$ is the product of the distinct primes dividing $n$, or $\rho(n)$ is the product of the distinct odd primes dividing $n$ times the full power of $2$ dividing $n$. For $0 < \theta < 1$, $\sum_{n \le T}J(n)^\theta = O_\theta(T)$, and the number of $n \le T$ with $J(n) \ge X$ is $O_\theta(T/X^\theta)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) The minimal polynomial divides it. (2) $\pm d_A^4\prod_{\alpha \in A}(\alpha^4 - 1)$ is the resultant of $f$ and $X^4 - 1$, a nonzero integer. (3) $J$ is multiplicative, $J(p) = 1$, $J(p^j) \le p^{j-1}$, and $J(p^j)$ is non-decreasing in $j$. Write $J^\theta = \sum_{d\mid n}g(d)$ with $g$ multiplicative, $g(p) = 0$ and $0 \le g(p^j) = J(p^j)^\theta - J(p^{j-1})^\theta \le p^{(j-1)\theta}$. Then $\sum_{n\le T}J(n)^\theta \le T\sum_d g(d)/d \le T\prod_p\bigl(1 + \sum_{j\ge2}p^{(j-1)\theta - j}\bigr)$, and the product converges because the $p$-th factor is $1 + O(p^{\theta - 2})$ and $\theta - 2 < -1$. The last claim follows from $\#\lbrace n \le T : J(n) \ge X\rbrace \le X^{-\theta}\sum_{n\le T}J(n)^\theta$.
+\end{proof}
+
+\subsection{Group lemmas}
+
+We use the following standard facts about a polynomial $f \in \Q[X]$ without repeated roots, with Galois group $\Gamma$ acting on its roots. If $f$ has a factorization over $\Q_p$ into irreducible factors, the decomposition group at a prime above $p$ is a subgroup of $\Gamma$ whose orbits are the root sets of these factors. If the reduction of $f$ modulo $p$ has the same degree and no repeated roots, a Frobenius element at $p$ acts with cycle lengths equal to the degrees of the irreducible factors modulo $p$. If $K$ is the maximal unramified extension of $\Q_p$ and every root of $f$ generates over $K$ an extension of degree prime to $p$, then the inertia group, which is a subgroup of $\Gamma$, is cyclic, and a generator acts on the roots of each irreducible factor of $f$ over $K$ as a single cycle.
+
+\begin{lemma}[Generation]\label{lem:generation}
+Let $\Gamma$ act on a finite set $\Omega$.
+\begin{enumerate}
+  \item If $\Gamma$ is transitive and $|\Omega|$ is prime, $\Gamma$ is primitive.
+  \item If $\Gamma$ is primitive and contains a transposition, $\Gamma$ is the symmetric group.
+  \item If $\Gamma$ is primitive and contains a $3$-cycle, $\Gamma$ contains the alternating group.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Block sizes divide $|\Omega|$. (2) The relation ``$a = b$ or $(a\,b) \in \Gamma$'' is an equivalence relation, since $(a\,b)(b\,c)(a\,b) = (a\,c)$, and it is $\Gamma$-invariant; its classes are blocks, one of them has at least two elements, so there is one class and $\Gamma$ contains all transpositions. (3) Consider the hypergraph whose edges are the supports of the $3$-cycles in $\Gamma$. $\Gamma$ permutes its connected components, which therefore form a block system; each component has at least three points, so by primitivity there is one component. A connected collection of triples whose $3$-cycles lie in $\Gamma$ generates the alternating group on its union: if $\Gamma$ contains the alternating group on a set $S$ with $|S| \ge 3$ and a $3$-cycle $\gamma$ meeting $S$ in two points and one new point $x$, conjugating $\gamma$ by the alternating group on $S$ and taking inverses gives all $3$-cycles on $x$ and two points of $S$, which with the alternating group on $S$ generate the alternating group on $S \cup \lbrace x\rbrace$; if $\gamma$ meets $S$ in one point $a$, conjugate it by an element of the alternating group on $S$ that moves $a$ to another point $a'$ of $S$, and compose $\gamma$ with the inverse of the conjugate to get a $3$-cycle with two points in $S$ and one new point.
+\end{proof}
+
+\subsection{Covers and Chebyshev polynomials}
+
+A polynomial $P$ of degree $b$ is a branched cover of the sphere with one point over $\infty$. If its finite critical values lie in a set $\Sigma$, the Riemann existence theorem identifies such covers, up to affine changes of the source, with tuples of permutations $(\sigma_s)_{s \in \Sigma}$ of $b$ points, up to simultaneous conjugation, with product a full cycle and with the cycle types of the fibres. When $\Sigma = \lbrace 0, 1\rbrace$ the preimage of $[0,1]$ is a plane tree with vertices over $0$ and $1$ (the \emph{plane tree} of $P$), and the valency of a vertex is the local degree there. This is the classical correspondence of Shabat and Grothendieck, treated in the book~\cite{LZ04}, which we could not open; we use only the statements made here.
+
+\begin{lemma}[Paths are Chebyshev]\label{lem:chebyshev}
+Let $P \in \C[t]$ have degree $b \ge 1$, and suppose $P^2 - 1 = \gamma(t - \alpha)(t-\beta)S(t)^2$ with $\alpha \ne \beta$ and $\deg S = b - 1$. Let $x = \ell(t)$ be the affine map with $\ell(\alpha) = 1$, $\ell(\beta) = -1$. Then $P = \pm T_b(\ell(t))$, where $T_b(\cos\theta) = \cos b\theta$.
+\end{lemma}
+
+\begin{proof}
+A root of $S$ of multiplicity $\mu$ is a root of $P \mp 1$ of multiplicity $2\mu$, hence of $P'$ of multiplicity $2\mu - 1 \ge \mu$. Since $\deg P' = \deg S$, all $\mu = 1$ and $P'$ is a constant multiple of $S$. Hence in the variable $x$, $(x^2 - 1)P'(x)^2 = \kappa(P^2 - 1)$, and comparing leading coefficients gives $\kappa = b^2$. Differentiating and dividing by $2P'$ gives $(1 - x^2)P'' - xP' + b^2P = 0$. Its polynomial solutions form the line spanned by $T_b$ (a second solution is $\sqrt{1 - x^2}\,U_{b-1}(x)$, which is not a polynomial). So $P = \gamma'T_b$, and $P(1)^2 = 1$ gives $\gamma' = \pm1$.
+\end{proof}
+
+
+%=============================================================================
+\section{Plane trees and invariants in Class~1}\label{sec:trees}
+%=============================================================================
+
+In this section $j = 1$, so $m = n$, $h = 2$, $e = 0$, $N = k + 2n$, $d = n$ and $B = \binom{n+k-1}{n}$. For a solution $Q$ put $F = t^kQ^2$, $D = kQ + 2tQ'$, $L = L_Q$, $H = H_Q$ and
+\[
+\Phi = F/L .
+\]
+Since $F' = t^{k-1}QD$, the finite critical values of $\Phi$ lie in $\lbrace 0, 1\rbrace$: the critical points are $0$ (if $k \ge 2$), the roots of $Q$, where $\Phi = 0$, and the roots of $D$, where $\Phi = 1$.
+
+\subsection{The trees}
+
+By (A2) the plane tree $\Phi^{-1}([0,1])$ has the following vertices: over $0$, the \emph{center} $t = 0$ of valency $k$ and $n$ vertices of valency $2$ (the roots of $Q$); over $1$, $n$ vertices of valency $2$ (the roots of $D$) and $k$ leaves (the roots of $H$, of degree $N - 2n = k$), one of which is $t = 1$. It has $N$ edges. So it is a star with $k$ arms from the center, each ending at a leaf over $1$, and since the colours alternate along an arm, every arm has an odd number of edges. We mark the center and the leaf $t = 1$, and read the arm lengths counterclockwise, starting with the arm of the marked leaf:
+\[
+\ell_i = 2a_i + 1, \qquad a_i \ge 0, \qquad \sum_{i=1}^k a_i = n .
+\]
+
+\begin{theorem}[Trees]\label{thm:trees}
+The map from solutions to the sequences $(a_1, \ldots, a_k)$ of non-negative integers with sum $n$ is a bijection. The extremal solution corresponds to $(n, 0, \ldots, 0)$.
+\end{theorem}
+
+\begin{proof}
+A plane tree with a marked center and a marked leaf has no automorphism other than the identity. By the plane-tree correspondence it is the tree of a polynomial $\Phi$ with critical values in $\lbrace 0, 1\rbrace$, unique up to an affine change of $t$, and the change is fixed by putting the center at $0$ and the marked leaf at $1$. Then $\Phi = \gamma t^kQ^2$ with $Q$ monic, and $\Phi - 1 = \gamma'\prod_i(t - \omega_i)^2\prod_j(t - \lambda_j)$, where the $\omega_i$ are the $n$ bivalent vertices over $1$ and the $\lambda_j$ the $k$ leaves, one of them $1$. Put $L = 1/\gamma$ and $F = t^kQ^2 = L\Phi$. The $\omega_i$ are critical points of $F$ other than $0$ and the roots of $Q$, hence the $n$ roots of $D$; so $F - L = D^2H$ with $H(1) = 0$, and $Q$ is a solution. Conversely the tree of a solution has the shape described above by (A2), and the two constructions are inverse. The number of sequences is $\binom{n+k-1}{n} = B$, in accordance with (A2).
+
+For the extremal solution, $0 \le F \le L$ on $[0,1]$ by~\cite[Lemma~2.4(3)]{PaperA} (the maxima of $F$ on the subintervals of $[0,1]$ between its zeros all have height $L$), so $[0,1]$ lies in the tree. It is a path from the center to the marked leaf containing the $n$ roots of $Q$, so the marked arm has $2n + 1$ edges.
+\end{proof}
+
+\subsection{Invariants}
+
+Let $r$ be the number of cyclic shifts $i \mapsto i + c$ (indices mod $k$) with $\ell_{i+c} = \ell_i$ for all $i$. For odd $k$ put $g = \gcd_i \ell_i$. For even $k$ put
+\[
+u_i = \ell_i - (-1)^{i-1}\ell_1, \qquad G = \gcd_i u_i, \qquad \delta = \gcd(\ell_1, G), \qquad s = \#\lbrace i : 2G \mid u_i\rbrace .
+\]
+Here $G$ is even and $\delta$ is odd, since every $u_i$ is even and $\ell_1$ is odd.
+
+\begin{theorem}[Invariants]\label{thm:invariants}
+The tuple $(r, g)$ for odd $k$, and $(r, G, \delta, s)$ for even $k$, is constant on Galois orbits of solutions. Consequently every value of the tuple gives a rational factor of the eliminant of \Cref{lem:orbits} whose degree is the number of sequences with that value, and $[\Q(C_{k,n,1}^2):\Q]$ is at most the number of sequences with the value of $(n, 0, \ldots, 0)$. For even $k$, $K_Q$ contains $\cos(\pi\ell_1/G)$, and the size of the orbit of $Q$ is divisible by $\varphi(2G/\delta)/2$.
+\end{theorem}
+
+\begin{proof}
+\step{Rotations.} Automorphisms of the tree without the marked leaf that fix the center are rotations of the list of arms, so there are $r$ of them. Via the plane-tree correspondence they are the affine maps fixing $0$ with $\Phi(\lambda t) = \Phi(t)$, and the number of such $\lambda$ is the greatest common divisor of the exponents $i$ with $[t^i]\Phi \ne 0$. This set of exponents is the same for $Q$ and $\sigma Q$.
+
+\step{Paths.} By Pakovich~\cite[Theorem~1.1, Corollary~1.1]{Pak}, a tree covers a path with $c$ edges if and only if $c$ divides the sum of the numbers of edges of any two adjacent branches at any vertex, and the largest such $c$ is the greatest common divisor of these sums; covering a path means that $\Phi$ is, after normalization, a composition with a Chebyshev polynomial of degree $c$~\cite[\S1]{Pak}, a property preserved by the Galois action. At a bivalent vertex the two branches have $N$ edges together, and at the center the sums are $\sigma_i = \ell_i + \ell_{i+1}$ (indices mod $k$). For odd $k$, $\gcd_i\sigma_i = 2g$, since $2\ell_1 = \sigma_1 - \sigma_2 + \cdots + \sigma_k$ and similarly for every $\ell_i$, while every $\sigma_i$ is a sum of two odd multiples of $g$; and $N$ is an odd multiple of $g$; so the path invariant is $g$. For even $k$, $u_2 = \sigma_1$ and $u_{i+1} = \sigma_i - u_i$ up to sign, so $G = \gcd_i\sigma_i$, and $G \mid N = \sigma_1 + \sigma_3 + \cdots + \sigma_{k-1}$; so the path invariant is $G$.
+
+\step{The quotient map for even $k$.} Since the path has an even number $G$ of edges, both its ends lie over the same value, and it is the value of the simple points: $1$. So $\Phi = (1 + T_G(f))/2$ for a polynomial $f$ with $f(1) = \pm 1$, where $T_G - 1$ has simple roots at $\pm1$ and double roots at the interior points $\cos(2\pi i/G)$; replacing $f$ by $-f$ we may assume $f(1) = 1$. Such an $f$ is unique: $T_G'(1) = G^2 \ne 0$, so near $t = 1$, $f$ is the composition of $2\Phi - 1$ with the branch of $T_G^{-1}$ fixing $1$. Uniqueness gives $f^\sigma = f$ for every $\sigma$ fixing $K_Q$, so $f \in K_Q[t]$ and $f^\sigma$ is the polynomial for $\sigma Q$.
+
+Label the vertices of the path by $\cos(i\pi/G)$, $0 \le i \le G$, and record a position on it by an integer index $i$, read modulo the reflections at $0$ and $G$. Along an arm, the image under $f$ moves one step per edge: at a vertex of the arm where $f$ is unramified it passes through, and at a vertex where $f$ has local degree $2$ the image is an end of the path and turns back; in the index both moves continue in the same direction. The leaf ends at an end of the path. Following the marked arm from its leaf (index $0$, since $f(1) = 1$) to the center gives $f(0) = \cos(\pi\ell_1/G)$, an interior vertex because $\ell_1$ is odd and $G$ even. At the center $\Phi$ has local degree $k$ and $T_G$ local degree $2$, so $f$ has local degree $k/2$ there and consecutive arms leave in alternating directions. Hence arm $i$ ends at index $\ell_1 - \ell_i$ for odd $i$ and $\ell_1 + \ell_i$ for even $i$, that is, at $\pm u_i$, and its leaf satisfies $f = 1$ exactly when $2G \mid u_i$. So $s$ is the number of roots of $H$ at which $f = 1$, which is the same for $Q$ and $\sigma Q$.
+
+\step{The cyclotomic invariant.} $f(0) = \cos(\pi\ell_1/G) \in K_Q$, and $e^{\pi i\ell_1/G}$ has order $2G/\delta$, which is divisible by $4$. Its conjugates over $\Q$ are the primitive roots of unity of that order, so the conjugates of $f(0)$ are the numbers $\cos(\pi\ell'/G)$ with $\gcd(\ell', G) = \delta$; hence $\delta$ is invariant, and $[\Q(f(0)):\Q] = \varphi(2G/\delta)/2$ divides $[K_Q:\Q]$, the size of the orbit. The statements on factors and on the degree of $C_{k,n,1}^2 = Y(Q_\ast)$ follow from \Cref{lem:orbits}.
+\end{proof}
+
+\subsection{Order two}
+
+\begin{theorem}[Order two]\label{thm:order2}
+Let $k = 2$, $n \ge 0$ and $b = n + 1$. The $b$ solutions correspond to the odd $\ell_1 \in (0, 2b)$, with
+\[
+\Phi = T_b(c + (1-c)t)^2, \qquad c = \cos\frac{\pi\ell_1}{2b}, \qquad K_Q = \Q(c), \qquad Y(Q) = \frac{16(1+c)}{b^2(1-c)} .
+\]
+The Galois orbits correspond to the odd divisors $\delta$ of $b$: the orbit of $\delta$ consists of the $\ell_1$ with $\gcd(\ell_1, b) = \delta$, it has $\varphi(4b/\delta)/2$ elements, and its field is $\Q(\cos(2\pi\delta/4b))$, with Galois group $(\Z/(4b/\delta)\Z)^\times/\lbrace\pm1\rbrace$. The squared values $Y$ separate all solutions. The squared sharp constant lies in the orbit of $\delta = 1$:
+\[
+[\Q(C_{2,n,1}^2):\Q] = \frac{\varphi(4n+4)}{2},
+\]
+and $\Q(C_{2,n,1}^2) = \Q(\cos(\pi/(2n+2)))$ is the splitting field of the whole eliminant.
+\end{theorem}
+
+\begin{proof}
+Here $\ell_2 = 2b - \ell_1$, $G = \ell_1 + \ell_2 = 2b$, and $\deg f = N/G = 1$. With $f(1) = 1$ and $f(0) = c$, $f = c + (1-c)t$, and $\Phi = (1 + T_{2b}(f))/2 = T_b(f)^2$. Since $T_b(c) = \cos(\pi\ell_1/2) = 0$, $T_b(f)$ is divisible by $t$, and $Q$ is $T_b(f)/t$ divided by its leading coefficient; so $K_Q \subseteq \Q(c)$, and $c = f(0) \in K_Q$. Every odd $\ell_1 \in (0, 2b)$ occurs, by \Cref{thm:trees}. From $\Phi = t^2Q^2/L$, $[t^2]\Phi = Q(0)^2/L$, so $Y = 16/[t^2]\Phi$, and $[t^2]\Phi = (1-c)^2T_b'(c)^2 = b^2(1-c)/(1+c)$ by $(1 - x^2)T_b'(x)^2 = b^2(1 - T_b(x)^2)$ at $x = c$. This Möbius function of $c$ is injective, so $Y$ separates the solutions.
+
+The number $e^{\pi i\ell_1/2b}$ is a primitive root of unity of order $M = 4b/\delta$, $\delta = \gcd(\ell_1, b)$, and the values $\cos(\pi\ell/2b)$ with $\ell$ odd in $(0, 2b)$ and $\gcd(\ell, b) = \delta$ are exactly the values $\cos(2\pi i/M)$ with $\gcd(i, M) = 1$, each once. These are the conjugates of $c$, and $\Q(\cos(2\pi/M))$ has Galois group $(\Z/M\Z)^\times/\lbrace\pm1\rbrace$ and degree $\varphi(M)/2$. The extremal solution has $\ell_1 = 2n + 1 = 2b - 1$ by \Cref{thm:trees}. This can also be seen directly: the roots of $Q$ are the numbers $(c' - c)/(1 - c)$, where $c'$ runs over the roots of $T_b$ other than $c$, and these all lie in $(0, 1)$ if and only if $c$ is the smallest root of $T_b$, that is $\ell_1 = 2b - 1$. So $\delta = 1$, and the other fields $\Q(\cos(2\pi\delta/4b))$ are contained in $\Q(\cos(2\pi/4b))$.
+\end{proof}
+
+At order two the invariants of \Cref{thm:invariants} describe the orbits exactly: $G = 2b$ for all solutions, and $\delta$ determines the orbit.
+
+\subsection{Tests}
+
+Independently of the trees, the script \texttt{numerics/check\_marked\_trees.py} computes, for $17$ pairs $(k, n)$, a Gröbner basis of the system over $\Q$, the characteristic polynomial of a linear form on the quotient algebra, checks that it is square-free, and factors it. In all $17$ cases the factor degrees are the multiplicities of the tuples of \Cref{thm:invariants}, and in each of them the tuples describe single orbits. For example, the degrees are $1, 2, 2, 6, 24$ at $(k, n) = (4, 4)$ and $2, 4, 8, 16, 48$ at $(12, 2)$.
+
+
+%=============================================================================
+\section{Critical values: profiles and their counts}\label{sec:profiles}
+%=============================================================================
+
+Now let $j \in \lbrace 1, 2\rbrace$ be arbitrary. Let $r$ be a positive divisor of $\gcd(k, h, 2e)$ (for $e = 0$ of $\gcd(k, h)$; for $e = 1$, $r \in \lbrace 1, 2\rbrace$). For a solution $Q$ put
+\[
+b = N/r, \qquad A = t^{k/r}(t-1)^{2e/r}Q^{h/r}, \qquad P = A/\lambda,
+\]
+where $\lambda = A(1)$ if $e = 0$, and $\lambda$ is one of the $r$-th roots of $L_Q$ if $e = 1$. For $e = 0$, $A(1)^r = F(1) = L_Q$ because $H(1) = 0$. In both cases $P$ has degree $b$ and $P^r = F/L_Q$, so $P^r = 1$ at the $d$ roots of $D$. For an $r$-th root of unity $\zeta$ let $u_\zeta$ be the number of roots of $D$ at which $P = \zeta$; the \emph{profile} is the list $(u_\zeta)$, with $\sum_\zeta u_\zeta = d$.
+
+\begin{theorem}[Count by profile]\label{thm:profile-count}
+For a given profile, the number of solutions (counting the $r$ choices of $\lambda$ when $e = 1$) is $0$ if $2u_\zeta > b$ for some $\zeta$, or if $e = 0$ and $2u_1 = b$. Otherwise it is
+\[
+W(u) = b^{r-1}\,\frac{d!}{m!}\prod_{\zeta^r = 1}\frac{(b - u_\zeta - 1)!}{u_\zeta!\,(b - 2u_\zeta)!}\cdot\begin{cases} b - 2u_1 & e = 0,\\ 1 & e = 1.\end{cases}
+\]
+\end{theorem}
+
+The proof uses the count of minimal factorizations of a full cycle by Goulden and Jackson~\cite{GJ}, in the following form: if $\Sigma_1, \ldots, \Sigma_s$ are conjugacy classes of the symmetric group on $b$ points, where $\Sigma_i$ has $\ell_i$ cycles of which $m_{i,c}$ have length $c$, and $\sum_i(b - \ell_i) = b - 1$, then the number of tuples $(\sigma_1, \ldots, \sigma_s) \in \Sigma_1 \times \cdots \times \Sigma_s$ whose product is a fixed $b$-cycle is
+\begin{equation}\label{eq:gj}
+b^{s-1}\prod_{i=1}^s\frac{(\ell_i - 1)!}{\prod_c m_{i,c}!} .
+\end{equation}
+We could not open~\cite{GJ} and rely on its result without having read it; \Cref{thm:profile-count} and everything that uses it depend on~\eqref{eq:gj}. As a test, we computed the number of tuples by enumeration in the symmetric group in five cases with $b \in \lbrace 3, 4, 6\rbrace$ and $s \in \lbrace 2, 3\rbrace$; all agree with~\eqref{eq:gj}.
+
+\begin{proof}
+\step{Fibres.} Since $P^{r-1}P' = F'/(rL_Q) = t^{k-1}(t-1)^eQ^{h-1}D/(rL_Q)$, the critical points of $P$ outside its zero set are the $d$ simple roots of $D$, each of local degree $2$. The fibre of $P$ over $0$ consists of one point $t = 0$ of local degree $k/r$, the $m$ roots of $Q$ of local degree $h/r$, and for $e = 1$ the point $t = 1$ of local degree $2/r$: $d + 1$ points. Over $\zeta$ there are $u_\zeta$ points of local degree $2$ and $b - 2u_\zeta$ simple points; for $e = 0$ one of the simple points over $1$ is $t = 1$. This gives the conditions for the count to vanish.
+
+\step{Converse.} Let $P$ be a polynomial of degree $b$ with these fibres and no other finite critical points, with a marked point of local degree $k/r$ over $0$, for $e = 1$ a second marked point of local degree $2/r$ over $0$, and for $e = 0$ a marked simple point over $1$. Putting the first marked point at $0$ and the second at $1$ fixes the affine coordinate. Then $P = A/\lambda$ with $Q$ monic and $1/\lambda$ the leading coefficient of $P$; put $L = \lambda^r$, $F = A^r$. The double points over the $\zeta$ are $d$ critical points of $F$ outside its zero set, hence the $d$ roots of $D$, and $F - L = L(P^r - 1)$ vanishes doubly there, so $D^2 \mid F - L$; for $e = 0$, $t = 1$ is a simple root of $F - L$, so $H(1) = 0$. So $Q$ is a solution, and the two constructions are inverse to each other.
+
+\step{Counting.} By the Riemann existence theorem the polynomials with these fibres, up to affine changes of the source, correspond to tuples of permutations of $b$ points, one for each of the $r + 1$ finite branch values, with the given cycle types and with product a full cycle (the monodromy at $\infty$), modulo simultaneous conjugation. The finite defect is
+\[
+\sum(b - \ell_i) = (b - (d+1)) + \sum_\zeta u_\zeta = b - 1,
+\]
+so~\eqref{eq:gj} applies with $s = r + 1$. Fixing the full cycle leaves the conjugation by its centralizer, a cyclic group of order $b$. Marking the distinguished cycles over $0$ turns the factor $(d)!/\prod_c m_{0,c}!$ of the zero fibre into $d!/m!$: if the lengths $k/r$, $h/r$ (and $2/r$) are distinct this is immediate, and if two of them coincide, marking one of the $\mu$ equal cycles multiplies the count by $\mu$, which cancels the corresponding factor of the factorial. Marking a simple point over $1$ for $e = 0$ multiplies by $b - 2u_1$. After the marking the centralizer acts freely, because an automorphism of the cover that fixes the marked points and $\infty$ is an affine map fixing two points, hence the identity. Dividing by $b$ gives $W(u)$.
+\end{proof}
+
+For $r = 1$ the formula gives $\binom{N-d-1}{m} = B$, in accordance with (A2).
+
+\begin{proposition}[Invariant subsets]\label{prop:rules}
+\begin{enumerate}
+  \item If $e = 0$ and $r \in \lbrace 1, 2\rbrace$, every ordered profile is Galois-invariant.
+  \item If $e = 0$ and $r = 4$, the union of the solutions with profile $u$ and those with the profile obtained by interchanging $u_i$ and $u_{-i}$ is Galois-invariant. If $u_i \ne u_{-i}$, it has $2W(u)$ elements and $i \in K_Q$ for all its solutions.
+  \item If $e = 1$ and $r = 2$, the set of solutions whose profile is $\lbrace u_1, u_{-1}\rbrace$ as an unordered pair is Galois-invariant, with $W(u)$ elements if $u_1 \ne u_{-1}$ and $W(u)/2$ elements otherwise.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For $e = 0$, $P = A/A(1)$ has coefficients in $K_Q$ and $\sigma$ maps the roots of $D_Q$ to those of $D_{\sigma Q}$, with $\sigma(P(\rho)) = P^\sigma(\sigma\rho)$; the values $\pm1$ are rational, which gives (1), and $\sigma$ can only interchange $\pm i$, which gives the first part of (2). The sum of $P$ over the roots of $D$ lies in $K_Q$ and equals $(u_1 - u_{-1}) + i(u_i - u_{-i})$, so $i \in K_Q$ if $u_i \ne u_{-i}$. For (3), changing the sign of $\lambda$ interchanges $u_1$ and $u_{-1}$, so each solution is counted once in $W(u)$ if $u_1 \ne u_{-1}$ and twice otherwise.
+\end{proof}
+
+In Class~$1$ with $r = 2$ the profile is a function of the invariants of \Cref{thm:invariants}: when $G = 2$, $P = \pm f$ up to an affine normalization, and $u_{\pm1}$ count the bivalent white vertices by the end of the two-edge path they map to.
+
+\subsection{Even orders in Class~2}
+
+\begin{theorem}[Even orders in Class~2]\label{thm:even-class2}
+Let $k = 2a$ and $j = 2$, and let $U$ be the set of solutions whose $d$ critical points all lie over one value: with $r = 2$, the profile $(u_1, u_{-1}) = (m, 0)$ if $e = 0$, and the unordered profile $\lbrace m+1, 0\rbrace$ if $e = 1$. Then $U$ is Galois-invariant, contains $Q_\ast$, and
+\[
+|U| = \binom{a+m-1}{m}, \qquad [\Q(C_{2a,n,2}^2):\Q] \le \binom{a+m-1}{m} .
+\]
+If $e = 0$, $U$ is exactly the set of Class~$1$ solutions at order $a$ and width $m$, and $Y = Y_1^2$ on $U$, where $Y_1$ is the Class~$1$ squared value.
+\end{theorem}
+
+\begin{proof}
+$U$ is invariant by \Cref{prop:rules}. Its size follows from \Cref{thm:profile-count} with $b = a + 2m + e$: for $e = 0$, $d = m$ and
+\[
+W = b\cdot\frac{(a+m-1)!}{m!\,a!}\cdot\frac{(b-1)!}{b!}\cdot a = \binom{a+m-1}{m},
+\]
+and for $e = 1$, $d = m + 1$ and $W = b(m+1)\frac{(a+m-1)!}{(m+1)!(a-1)!}\cdot\frac1b = \binom{a+m-1}{m}$. For $Q_\ast$, the $d$ roots of $D$ are the interior peaks in $(0,1)$~\cite[Lemma~2.4(3)]{PaperA}, at which $F = L$; $A = t^a(t-1)^eQ_\ast^2$ does not change sign on $[0,1]$, so $A$ takes the same value at all of them, and for $e = 0$ this value is $A(1) > 0$. So $Q_\ast \in U$, and the bound follows from \Cref{lem:orbits}.
+
+Let $e = 0$, so $A = t^aQ^2$, $F = A^2$ and $D = 2(aQ + 2tQ') = 2D_1$, where $D_1$ is the Class~$1$ reduced derivative at order $a$. If $Q \in U$, then $A = \lambda = A(1)$ at the $m$ roots of $D_1$, which are critical points of $A$ since $A' = t^{a-1}QD_1$; so $A - \lambda = D_1^2H_1$ with $H_1(1) = 0$, and $Q$ is a Class~$1$ solution with level $\lambda$. Conversely, if $A - L_1 = D_1^2H_1$ with $H_1(1) = 0$, then $F - L_1^2 = (A - L_1)(A + L_1)$ is divisible by $D^2$, $Q$ is a Class~$2$ solution with $L = L_1^2$ and $\lambda = A(1) = L_1$, and $P = 1$ at the roots of $D$. Finally $Y = 4^{2a}L/Q(0)^4 = (4^aL_1/Q(0)^2)^2$.
+\end{proof}
+
+For even $n$ this is the algebraic form of the identity $C_{2a,2m,2} = C_{a,m,1}^2$~\cite[Theorem~3.3]{PaperA}. The bound is much smaller than $B = \binom{2a + 3m + e - 1}{m}$.
+
+\subsection{Order four in Class~2}
+
+\begin{theorem}[Order four]\label{thm:order4}
+Let $k = 4$, $j = 2$, $n \ge 0$, and $b = n + 2$. The solutions in $U$ correspond to the odd $\ell \in (0, b)$, with
+\[
+P(t) = \frac{1 + (-1)^eT_b(c + (1-c)t)}{2}, \qquad c = -\cos\frac{\ell\pi}{b}, \qquad K_Q = \Q(c), \qquad Y(Q) = \Bigl(\frac{64(1+c)}{b^2(1-c)}\Bigr)^2 .
+\]
+The Galois orbits in $U$ correspond to the odd divisors $\delta < b$ of $b$: the orbit of $\delta$ consists of the $\ell$ with $\gcd(\ell, b) = \delta$, it has $\varphi(2b/\delta)/2$ elements, and its field is $\Q(\cos(2\pi\delta/2b))$ with Galois group $(\Z/(2b/\delta)\Z)^\times/\lbrace\pm1\rbrace$. $Y$ separates the solutions in $U$. The extremal solution has $\ell = 1$, so
+\[
+C_{4,n,2} = \frac{64}{(n+2)^2}\tan^2\frac{\pi}{2n+4}, \qquad [\Q(C_{4,n,2}^2):\Q] = \frac{\varphi(2n+4)}{2} .
+\]
+\end{theorem}
+
+\begin{proof}
+Here $r = 2$, $a = 2$, $|U| = m + 1$, and we choose the sign of $\lambda$ for $e = 1$ so that the critical points lie over $1$. The fibre of $P$ over $0$ consists of double points ($t = 0$ and the roots of $Q$) and, for $e = 1$, the simple point $t = 1$; over $1$ there are $d$ double points and $b - 2d$ simple points, which is $2$ for $e = 0$ and $1$ for $e = 1$. So $(2P - 1)^2 - 1 = 4P(P - 1)$ has exactly two simple roots, one of them $t = 1$, and all other roots double. By \Cref{lem:chebyshev}, $2P - 1 = \pm T_b(x)$ with $x$ an affine function of $t$ which we may take to be $1$ at $t = 1$, using $T_b(-x) = (-1)^bT_b(x)$; then $x = c + (1-c)t$ with $c = x(0)$. At $t = 1$, $P = 1 - e$, so the sign is $(-1)^e$. The point $t = 0$ is a double zero of $P$, so $c$ is an interior extremum of $T_b$ with $(-1)^eT_b(c) = -1$: $c = \cos(i\pi/b)$ with $1 \le i \le b - 1$ and $(-1)^{i+e} = -1$. Writing $i = b - \ell$, $c = -\cos(\ell\pi/b)$, and since $b \equiv n \equiv e \pmod 2$, the condition is that $\ell$ is odd. There are $m + 1$ odd $\ell \in (0, b)$, and conversely each of them defines a polynomial with the fibres above, hence a solution in $U$ by the converse step of \Cref{thm:profile-count}. Since $P \in \Q(c)[t]$, the monic square root $Q$ of $\lambda P/(t^2(t-1)^e)$ has coefficients in $\Q(c)$; and $c = x(0) \in K_Q$.
+
+From $A = t^2(t-1)^eQ^2$, $[t^2]P = (-1)^eQ(0)^2/\lambda$ and $\lambda^2 = L$, so $Y = 4^4L/Q(0)^4 = (16/[t^2]P)^2$. The Chebyshev equation $(1 - x^2)T_b'' - xT_b' + b^2T_b = 0$ at $c$ gives $T_b''(c) = (-1)^eb^2/(1 - c^2)$, so $[t^2]P = (1-c)^2(-1)^eT_b''(c)/4 = b^2(1-c)/(4(1+c))$, which gives $Y$. All $c$ are real in $(-1,1)$, where $Y$ is strictly increasing in $c$; so $Y$ separates the solutions in $U$, and by \Cref{lem:orbits} the orbits of $Y$ and of $Q$ agree.
+
+The number $e^{\pi i\ell/b}$ is a primitive root of unity of order $M = 2b/\delta$, $\delta = \gcd(\ell, b) < b$, and $M \ge 4$. As in \Cref{thm:order2}, the conjugates of $\cos(\ell\pi/b)$ are the $\cos(\ell'\pi/b)$ with $\ell'$ odd in $(0, b)$ and $\gcd(\ell', b) = \delta$, which gives the orbits, their sizes and their groups. For $Q_\ast$ all roots of $Q$ lie in $(0,1)$, so every zero $x$ of $P$ other than $c$ and $1$ satisfies $c < x < 1$: $c$ is the smallest interior extremum with $(-1)^eT_b = -1$, that is $\ell = 1$. Then $(1+c)/(1-c) = \tan^2(\pi/2b)$.
+\end{proof}
+
+The value of $C_{4,n,2}$ agrees with the closed form quoted in~\cite[\S1]{PaperA}; here it is derived again from the division system, together with its Galois orbit. At order four the invariants describe the orbits in $U$ exactly, but $U$ is only one of the profile subsets: for $(k, n) = (4, 4)$ in Class~$2$ the profile subsets have sizes $9$, $24$, $3$, and the fourth powers ($r = 4$) split $24$ into $18 + 6$.
+
+\subsection{Tests}
+
+For odd widths, \texttt{numerics/check\_order\_four\_odd.py} computes $C_{4,n,2}$ for $n = 1, 3, 5, 7$ by linear programming on a grid, in agreement with \Cref{thm:order4} to the accuracy of the grid, and the set $U$ for $(k, n) = (6, 3)$ and $(8, 3)$ exactly, by elimination: it has $3$ and $4$ elements, as \Cref{thm:even-class2} states.
+
+The script \texttt{numerics/check\_profiles.py} computes the profile subsets from the division system directly, by Gröbner bases and traces of powers of $P$ over the roots of $D$, without using \Cref{thm:profile-count}. In all $20$ cases with $r = 2$ and four cases with $r = 4$ the sizes agree with \Cref{thm:profile-count,prop:rules}. With separate code, in $13$ cases of Class~$1$ with $r = 2$, the profile sizes are sums of the degrees of the irreducible factors of the eliminant, computed by Gröbner bases and factorization over $\Q$.
+
+
+%=============================================================================
+\section{One free zero}\label{sec:one-zero}
+%=============================================================================
+
+In this section $m = 1$ and $e = 0$: Class~$1$ at $n = 1$ ($h = 2$) or Class~$2$ at $n = 2$ ($h = 4$). Then $Q = t - c$, $N = k + h$, $B = k + h - 2$, and the solutions are indexed by the numbers $c$.
+
+\begin{theorem}[One free zero]\label{thm:one-zero}
+\begin{enumerate}
+  \item The squared values $Y$ separate the $k + h - 2$ solutions, so $[\Q(C_{k,n,j}^2):\Q]$ is the size of the orbit of $Q_\ast$.
+  \item If $k$ is odd, the solutions form one orbit.
+  \item If $h = 4$ and $k = 2a$ with $a$ odd, there are exactly two orbits, of sizes $a$ and $a + 2$; $Q_\ast$ lies in the orbit of size $a$.
+  \item If $k = ha$, the solutions split into Galois-invariant sets of sizes $a - 1$, $a + 1$ and, for $h = 4$, $2(a + 1)$, and $Q_\ast$ lies in the set of size $a + 1$. Let $M = a + 1$, let $\rho(n)$ be the product of the odd primes dividing $n$ times the full power of $2$ dividing $n$, and $V = M/\rho(M)$. If $4\rho(a) > V^2$, the sets of sizes $a + 1$ and $2(a+1)$ are single orbits. The set of size $a - 1$ is a single orbit if and only if $(x^{a+1} - (a+1)x + a)/(x - 1)^2$ is irreducible over $\Q$; this holds when $a + 1$ is an odd prime. The condition $4\rho(a) > V^2$ fails for $O(T^{5/6})$ of the $a \le T$.
+  \item If $k = p$ is an odd prime, the Galois group of the eliminant and of the minimal polynomial of $C_{p,n,j}^2$ is the symmetric group $S_p$ for $h = 2$ and $S_{p+2}$ for $h = 4$.
+\end{enumerate}
+\end{theorem}
+
+The cases (2)--(4) cover all $k$, since $k = 2a$ with $a$ odd is not divisible by $4$. For $h = 2$ and even $k = 2a$, the tree invariants of \Cref{thm:invariants} take two values, $s = a + 1$ and $s = a - 1$ with $G = 2$, $\delta = 1$, with multiplicities $a + 1$ and $a - 1$; for odd $k$ they take one value. So in Class~$1$ at width one, part~(4) shows that the invariants describe single orbits for $a + 1$ prime, and in general up to the condition $4\rho(a) > V^2$ and the irreducibility of one explicit polynomial. The reciprocal of $(x^{a+1} - (a+1)x + a)/(x-1)^2$ is the derivative of $1 + x + \cdots + x^a$. Borisov, Filaseta, Lam and Trifonov~\cite{BFLT} study the irreducibility of such derivatives; we could not access their paper and do not use it.
+
+\subsection{The equation}
+
+The free critical point of $F = t^k(t-c)^h$ is $x = kc/N$, and $D = N(t - x)$, so $R_Q = F(x)$ and the condition $H(1) = 0$ is $F(1) = F(x)$. Substituting $c = Nx/k$, $x - c = -hx/k$:
+\begin{equation}\label{eq:one-zero}
+h^hx^N = (Nx - k)^h, \qquad x \ne 1 .
+\end{equation}
+The root $x = 1$ is double, and by (A2) the other roots are simple; there are $N - 2 = B$ of them, and neither $0$ nor $k/N$ is a root. With $w = 1 - 1/c$, \eqref{eq:one-zero} becomes $w^h(1-w)^k = h^hk^k/N^N$, and
+\[
+Y = 4^kF(1)/Q(0)^h = 4^k\Bigl(\frac{1-c}{c}\Bigr)^h = 4^kw^h .
+\]
+
+\begin{proof}[Proof of \Cref{thm:one-zero}(1)]
+Suppose two solutions $w \ne w'$ have the same $Y$. Then $w' = \eta w$ with $\eta^h = 1$, and by the equation $1 - w' = \zeta(1 - w)$ with $\zeta^k = 1$; $\eta \ne 1$, $\zeta \ne 1$ and $\eta \ne \zeta$. Solving,
+\[
+w = \frac{1 - \zeta}{\eta - \zeta}, \qquad 1 - w = \frac{\eta - 1}{\eta - \zeta} .
+\]
+If an odd prime $p$ divides $N$, then $p \nmid h$, so $p \nmid k$, and the orders of $\eta$, $\zeta$ are prime to $p$; at a prime above $p$, distinct roots of unity of order prime to $p$ have distinct residues, so $w$ and $1 - w$ are units, while $w^h(1-w)^k = h^hk^k/N^N$ has negative valuation. If $N$ is a power of $2$, then $v_2(k) = v_2(h) < v_2(N)$ and the right side has $2$-adic valuation at most $-N$ (with $v(2) = 1$). For a root of unity $\omega \ne 1$, $1 - \omega$ is a unit at $2$ if the order of $\omega$ has an odd prime factor, and divides $2$ otherwise; so $v(\eta - \zeta) \le 1$, $v(w) \ge -1$, $v(1-w) > -1$, and $v(w^h(1-w)^k) > -h - k = -N$, a contradiction. The claim follows from \Cref{lem:orbits}.
+\end{proof}
+
+\subsection{Odd orders}
+
+Let $k$ be odd. Then $\gcd(N, h) = 1$, and the substitution $x = z^h$, with the unique $h$-th root $z$ such that $hz^N = Nx - k$, identifies the roots of~\eqref{eq:one-zero} with the roots of
+\[
+f(z) = \frac{hz^N - Nz^h + k}{(z-1)^2},
+\]
+a polynomial of degree $N - 2$ with integer coefficients; the root $z = 1$ corresponds to the excluded $x = 1$. This bijection commutes with the Galois action.
+
+\begin{proof}[Proof of \Cref{thm:one-zero}(2)]
+For $h = 2$: expanding the division, $f(z) = k + \sum_{i=1}^{k}2(k+1-i)z^i$, so $f \equiv 1 \pmod 2$ with leading coefficient $2$, and $z^kf(1/z)$ is Eisenstein at $2$.
+
+For $h = 4$ and $k = 1$: $f = 4z^3 + 3z^2 + 2z + 1$ and $f(z + 1) = 4z^3 + 15z^2 + 20z + 10$ is Eisenstein at $5$.
+
+For $h = 4$ and odd $k \ge 3$: dividing $4z^{k+4}$ by $(z - 1)^2$ from the top shows that the coefficients of $z^i$ for $3 \le i \le k + 2$ are divisible by $4$, the leading one being $4$, while the coefficients of $z^0$ and $z^2$ are odd. So the $2$-adic Newton polygon has a horizontal segment of length $2$ and a segment of length $k$ and slope $2/k$; since $k$ is odd, the $k$ roots of the second segment have valuation $-2/k$, of order $k$ in $\Q/\Z$, and by \Cref{lem:denominator} they lie in one irreducible factor over $\Q_2$. If $f$ were reducible over $\Q$, it would have a factor $g$ over $\Z$ of degree $1$ or $2$ whose roots are $2$-adic units; its constant term divides $f(0) = k$ and is odd, so its leading coefficient is odd and divides $4$: $g$ is monic. For a root with $|z| \ge 1$ the equation gives $|z|^k \le (N|z|^4 + k)/(4|z|^4) \le 1 + k/2 < (7/5)^k$ for $k \ge 3$, so $|z| < 7/5$, and a monic $g$ of degree at most $2$ with these roots has $|g(0)| < 2$, hence $|g(0)| = 1$. There are no roots with $|z| = 1$: there $|Nz^4 - k| \ge N - k = 4 = |4z^N|$ with equality only if $z^4 = 1$, then $z^N = 1$ and $z = 1$, which is excluded. A real linear factor would give a real root of modulus one; a quadratic with non-real roots and constant term $\pm1$ has roots of modulus one; and a quadratic with two real roots is impossible because $f$ has only one real root: the numerator $4z^N - Nz^4 + k$ has derivative $4Nz^3(z^k - 1)$, so it is increasing on $(-\infty, 0]$ and its only positive zero is its minimum at $z = 1$. Hence $f$ is irreducible.
+\end{proof}
+
+\begin{proof}[Proof of \Cref{thm:one-zero}(3)]
+Let $h = 4$, $k = 2a$, $a$ odd, $M = a + 2$. Then~\eqref{eq:one-zero} reads $16x^{2M} = (Mx - a)^4$, that is $4x^M = \pm(Mx - a)^2$. The $+$ side, without $x = 1$, is~\eqref{eq:one-zero} for $h = 2$ at the odd order $a$: one orbit of size $a$ by part~(2). It contains $Q_\ast$, because $0 < c < 1$ gives $x > 0$. On the $-$ side put $x = -z^2$ with the unique sign of $z$ for which
+\[
+2z^{a+2} - (a+2)z^2 - a = 0 ;
+\]
+this is a bijection commuting with the Galois action since $a + 2$ is odd. For $a = 1, 3, 5$ the number $p = a + 2$ is prime; modulo $p$ the polynomial is $2z^p - a \equiv 2(z^p + 1) \equiv 2(z + 1)^p$, and its value at $-1$ is $-2p$, so its translate by $z \mapsto z - 1$ is Eisenstein at $p$. For odd $a \ge 7$ the $2$-adic Newton polygon has segments of lengths $2$ and $a$ with slopes $0$ and $1/a$, and the argument of part~(2) applies: the bound is $|z|^a \le a + 1 < (7/5)^a$ for $|z| \ge 1$; modulus one would need $z^2 = -1$ and $z^{a+2} = -1$, incompatible for odd $a$; and there is only one real root, the polynomial being negative on $(-\infty, 0]$ and first decreasing, then increasing on $[0, \infty)$.
+\end{proof}
+
+\subsection{Orders divisible by h}
+
+Let $k = ha$ and $M = a + 1$. Then~\eqref{eq:one-zero} reads $(Mx - a)^h = x^{hM}$, so for each $h$-th root of unity $\xi$ we get the factor
+\[
+P_\xi(x) = \xi x^M - Mx + a .
+\]
+These have no common roots. $P_1/(x - 1)^2 =: S$ has degree $a - 1$; the monic associate of $P_{-1}$ is $R = x^M + Mx - a$, of degree $a + 1$; for $h = 4$, $P_iP_{-i}$ has rational coefficients and degree $2(a + 1)$. This gives the invariant sets of part~(4). $Q_\ast$ belongs to $R$: $Mx - a = a(c - 1) < 0$ while $x > 0$. The reciprocal of $S$ is the derivative of $1 + x + \cdots + x^a$. If $M$ is an odd prime, $S(x + 1)$ is Eisenstein at $M$: $x^2S(x+1) = P_1(x + 1) = (x+1)^M - M(x+1) + a \equiv x^M + 1 + a \equiv x^M \pmod M$, so $S(x+1) \equiv x^{M-2}$, and $S(1) = P_1''(1)/2 = M(M-1)/2$ has $M$-adic valuation one.
+
+\begin{proposition}[Divisibility]\label{prop:divisibility}
+Let $\xi \in \lbrace -1, i\rbrace$ and suppose $P_\xi$ has a nonconstant factor of degree $D_0 < M$ over $\Q(\xi)$. Then $\rho(M) \mid D_0$ and $\rho(a) \mid D_0(D_0 - 1)$.
+\end{proposition}
+
+\begin{proof}
+For $\xi = i$ we work over $\Q(i)$; complex conjugation interchanges the roots of $P_i$ and $P_{-i}$, so irreducibility of $P_i$ over $\Q(i)$ gives irreducibility of $P_iP_{-i}$ over $\Q$. Let $n \in \lbrace M, a\rbrace$ and $p \mid n$, and work over the maximal unramified extension $K$ of $\Q_p$, or of $\Q_2(i)$ for $p = 2$ and $\xi = i$. The nonzero roots of the reduction of $P_\xi$ are the residues $\bar\alpha$ of the roots of unity $\alpha$ with $\xi\alpha^n = 1$ (for $n = a$, using $M \equiv 1$); for $n = a$ there is also a simple root $0$.
+
+\step{Odd $p$.} Write $n = p^su$. Here $p$ is odd, so $\xi \in K$ and $\varepsilon = 1$. The nonzero residue roots are the residues of the $u$ roots of unity $\alpha$ of order prime to $p$ with $\xi\alpha^n = 1$, each a cluster of $p^s$ roots, and none is $1$ because $\xi \not\equiv 1$. Let $\alpha$ be such a center and expand $P_\xi(\alpha + Z)$, using $\xi\alpha^M = 1$ for $n = M$ and $\xi\alpha^M = \alpha$ for $n = a$. The constant term is $M(1 - \alpha)$, respectively $a(1 - \alpha)$, of valuation exactly $s$. The linear coefficient is $M(\alpha^{-1} - 1)$, respectively $0$. For $2 \le j \le p^s$ the coefficient of $Z^j$ is a unit times $\binom{M}{j}$, of valuation $s - v_p(j)$ by the argument of \Cref{lem:binomial}, respectively a unit times $\binom{a+1}{j} = \frac{a+1}{j}\cdot\frac{a}{j-1}\binom{a-1}{j-2}$, of valuation $s - v_p(j) - v_p(j-1)$ since the last $s$ digits of $a - 1$ in base $p$ are $p - 1$. In both cases the Newton polygon of the cluster has the vertices $(0, s), (p, s-1), \ldots, (p^s, 0)$ of \Cref{lem:binomial}, and by \Cref{lem:denominator} every factor takes a multiple of $p$ roots from every cluster. For $n = M$ all roots lie in such clusters, so $p \mid D_0$; for $n = a$ there is the one extra root near $0$, so $D_0 \equiv 0$ or $1 \pmod p$.
+
+\step{$p = 2$.} Write $n = 2^su$ with $u$ odd. The nonzero clusters have centers $\alpha$ with $\alpha^u = 1$ and size $2^s$, since $\xi$ reduces to $1$. At a center, $P_\xi(\alpha) = \xi - 1 + M(1 - \alpha)$ for $n = M$ and $(\xi - 1)\alpha + a(1 - \alpha)$ for $n = a$; in both cases the valuation is that of a uniformizer: for $\xi = i$ because $v(1 - i) = 1/2$ is the smallest positive value over $\Q_2(i)$ and the other term has valuation at least $1$; for $\xi = -1$ and $s > 1$ because $M(1-\alpha)$ or $a(1-\alpha)$ has valuation at least $2$; for $\xi = -1$ and $s = 1$, after division by $2$ the value reduces to $\bar\alpha$ or to $1$. The coefficients of $Z^j$ for $1 \le j < 2^s$ are divisible by the uniformizer and the coefficient of $Z^{2^s}$ is a unit, so each cluster factor is Eisenstein (\Cref{lem:cluster}) and every factor takes all or none of each cluster: $2^s \mid D_0$ for $n = M$ and $D_0 \equiv 0, 1 \pmod{2^s}$ for $n = a$.
+
+Combining over all primes, $\rho(M) \mid D_0$ and $\rho(a) \mid D_0(D_0 - 1)$ (the two congruences at each prime power of $a$ are $D_0 \equiv 0$ or $1$, so $D_0(D_0 - 1) \equiv 0$).
+\end{proof}
+
+\begin{proof}[Proof of \Cref{thm:one-zero}(4)]
+A proper factor of $P_\xi$ over $\Q(\xi)$ may be taken of degree $D_0 \le M/2 < M$ (replace it by its cofactor). By \Cref{prop:divisibility}, $D_0 = t\rho(M)$ with $0 < t < V$. Since $M \equiv 1 \pmod{\rho(a)}$, multiplying $D_0(D_0 - 1)$ by $V^2$ gives $t(t - V)$ modulo $\rho(a)$, so $\rho(a) \mid t(V - t)$; as $0 < t(V - t) \le V^2/4 < \rho(a)$, this is impossible. The density statement: with $J(n) = n/\rho(n)$, failure of $4\rho(a) > V^2$ means $J(a+1)^2J(a) \ge 4a$, so for $T/2 < a \le T$ one of $J(a)$, $J(a+1)$ is at least $T^{1/3}$; by \Cref{lem:elementary}(3) with $\theta = 1/2$ there are $O(T/T^{1/6})$ such $a$; sum over dyadic intervals.
+\end{proof}
+
+\subsection{Prime orders}
+
+\begin{proof}[Proof of \Cref{thm:one-zero}(5) for $h = 2$]
+Let $k = p$ be an odd prime. Modulo $p$, $f \equiv 2z^2(z - 1)^{p-2}$, and $f(0) = p$, $f(1) = p(p+2)$ have valuation $1$. By \Cref{lem:cluster} the factors of $f$ over the maximal unramified extension of $\Q_p$ at the clusters $0$ and $1$ are Eisenstein of degrees $2$ and $p - 2$, tamely and totally ramified. A generator of inertia acts as a $2$-cycle times a disjoint $(p-2)$-cycle, and its $(p-2)$-th power is a transposition. The group is transitive of prime degree $p$ by part~(2), hence primitive, hence symmetric by \Cref{lem:generation}. By part~(1) and \Cref{lem:orbits} the action on the values $Y$ is the same.
+\end{proof}
+
+\begin{proof}[Proof of \Cref{thm:one-zero}(5) for $h = 4$]
+Let $k = p$ be an odd prime and $\Gamma$ the Galois group, acting on $p + 2$ roots. By part~(2), $\Gamma$ is transitive, and the proof gives a factor of degree $p$ over $\Q_2$, so the decomposition group at $2$ has an orbit of size $p$ and $p$ divides $|\Gamma|$; an element of order $p$ in $S_{p+2}$ is a $p$-cycle. $\Gamma$ is primitive: a block system with blocks of size and number at most $(p+2)/2 < p$ is fixed blockwise by the $p$-cycle, whose support would lie in one block. $\Gamma$ is doubly transitive: the stabilizer of a fixed point $o$ of the $p$-cycle contains it, hence is transitive on its support; if it is not transitive on all points other than $o$, it fixes the second fixed point $o'$, so the stabilizers of $o$ and $o'$ coincide (they have the same order); the relation ``same stabilizer'' is a $\Gamma$-invariant equivalence relation, so by primitivity all stabilizers coincide, and the $p$-cycle, which lies in the stabilizer of $o$, would fix every point.
+
+Modulo $p$, $f \equiv 4z^4(z - 1)^{p-2}$, and $f(0) = p$, $f(1) = 2p(p+4)$ have valuation $1$; by \Cref{lem:cluster} inertia contains an element acting as a $4$-cycle times a $(p-2)$-cycle, whose $(p-2)$-th power is a $4$-cycle $\gamma$. If $p \ge 11$, fix a point $u$ of the support of $\gamma$ and let $g$ be uniform in the stabilizer of $u$; by double transitivity the other three support points are mapped to uniformly distributed points among the other $p + 1$, so the expected number mapped into the support is $9/(p+1) < 1$, and some conjugate of $\gamma$ meets $\gamma$ in exactly one point. The commutator of two $4$-cycles meeting in exactly one point is a $3$-cycle, so $\Gamma$ contains the alternating group by \Cref{lem:generation}, and the $4$-cycle is odd. For $p = 3, 5, 7$, the reductions of the eliminant modulo $17$, $17$, $29$ are square-free with factor degrees $(2, 3)$, $(2, 5)$, $(1, 2, 3, 3)$; a power of Frobenius is a transposition, and a doubly transitive group with a transposition is symmetric (\Cref{lem:generation}).
+\end{proof}
+
+\begin{remark}[Part~(1) for odd $k$ by integrality]\label{rem:integrality}
+For $h = 2$ and odd $k$ there is a second proof of part~(1), which is the one formalized in Lean. If two solutions $w \ne w'$ have the same $Y = 4^kw^2$, then $w' = -w$, so $w^2(1-w)^k = w^2(1+w)^k$, $w \ne 0$, and $\zeta = (1+w)/(1-w)$ satisfies $\zeta^k = 1$ and $\zeta \ne 1$. Since $k$ is odd, $u = \sum_{0 \le i < (k+1)/2}\zeta^{2i}$ satisfies $(1+\zeta)u = \sum_{i=0}^{k}\zeta^i = 1$. As $1 + \zeta = 2/(1-w)$, $u = (1-w)/2$ is an algebraic integer, and so is $w^2(1-w)^k = (1 - 2u)^2(2u)^k = 4k^k/N^N$. But $N = k + 2$ is odd, prime to $k$ and at least $3$, so this rational number is not an integer. With part~(2) and the fact that the conjugates of a solution are solutions, it follows that $[\Q(Y):\Q] = k$ for every solution.
+
+The argument extends to every $k$ for which $N = k + h$ has an odd prime factor $p$ (with $h \in \{2, 4\}$). If $w' \ne w$ have the same $Y$, then $w' = \eta w$ and $1 - w' = \zeta(1 - w)$ with $\eta^h = 1$ and $\zeta^k = 1$, so $w\eta(1 - \theta) = 1 - \zeta$ and $(1 - w)\eta(1 - \theta) = \eta - 1$ with $\theta = \zeta/\eta \ne 1$ and $\theta^M = 1$, $M = hk$. Since $(1 - \theta)\sum_{0 \le j < M} j\theta^j = -M$, the numbers $Mw$ and $M(1 - w)$ are algebraic integers, hence so is $M^N h^h k^k/N^N$, and $N^N$ divides $M^Nh^hk^k$. But $p$ divides neither $h$ nor $k$, so it does not divide $M^Nh^hk^k$.
+
+For $h = 4$ and odd $k$ the same argument works. Equal $Y = 4^kw^4$ gives $w' = \varepsilon w$ with $\varepsilon^4 = 1$. If $\varepsilon \ne 1$, then $\zeta = (1 - \varepsilon w)/(1 - w)$ satisfies $\zeta^k = 1$, $\zeta \ne 1$ and $w(\zeta - \varepsilon) = \zeta - 1$. The number $\zeta - \varepsilon$ has an integral inverse: for $\varepsilon = -1$ it is $u$ as above, and for $\varepsilon^2 = -1$ it is $(\zeta + \varepsilon)u'$, where $u'$ is $u$ with $\zeta^2$ in place of $\zeta$, since $(\zeta - \varepsilon)(\zeta + \varepsilon) = 1 + \zeta^2$ and $\zeta^2 \ne 1$ is again a $k$-th root of unity. So $w$ is an algebraic integer, and so is $w^4(1-w)^k = 4^4k^k/N^N$, where $N = k + 4$ is odd, prime to $k$ and at least $5$: a contradiction. With part~(2), $[\Q(Y):\Q] = k + 2$ for every solution.
+\end{remark}
+
+\subsection{Tests}
+
+The script \texttt{numerics/check\_one\_root.py} divides $F$ by $D^2$ term by term, evaluates the quotient at $1$, and transforms the resulting polynomial into the polynomial of the values $Y$. For $h = 2, 4$ and $1 \le k \le 60$ all factors are simple and the factor degrees agree with \Cref{thm:one-zero}, with no further splitting in this range. For each odd prime $k \le 59$ and $h = 2$ it finds a square-free reduction with one quadratic factor and all other degrees odd, so a power of Frobenius is a transposition, independently of the ramified prime.
+
+
+%=============================================================================
+\section{Width two in Class~1}\label{sec:width-two}
+%=============================================================================
+
+In this section $j = 1$, $n = 2$, and $k \ge 3$ is odd. Then $m = d = 2$, $N = k + 4$ and $B = k(k+1)/2$. Every arm of the tree of \Cref{sec:trees} has odd length and the two increments $a_i$ are distributed over an odd number of arms, so some arm has length one, no nontrivial rotation preserves the list, and $(r, g) = (1, 1)$ for all solutions: the invariants predict a single orbit.
+
+\begin{theorem}[Width two]\label{thm:width2}
+Let $k \ge 3$ be odd.
+\begin{enumerate}
+  \item The squared values $Y$ separate the solutions; so $[\Q(C_{k,2,1}^2):\Q]$ is the size of the orbit of $Q_\ast$.
+  \item If $k + 4$ is prime, the $k(k+1)/2$ solutions form one Galois orbit, and $[\Q(C_{k,2,1}^2):\Q] = k(k+1)/2$.
+  \item The same conclusion holds for all odd $k \le T$ outside a set of size $O(T^{11/12})$. It holds in particular if $k \ge 1024$, the product $S(k)$ of the primes dividing $k$ exactly once has a prime factor at least $17$, and
+  \[
+  R(k+4)^2R(k+2)^2S(k)^3 > k^4(k+1)^2,
+  \]
+  where $R(i)$ is the product of the distinct primes dividing $i$.
+\end{enumerate}
+\end{theorem}
+
+The Galois group preserves the system of $(k+1)/2$ blocks of size $k$ formed by the solutions with the same unordered pair of free zeros after forgetting the marked leaf; we do not determine it.
+
+\subsection{Normalization}
+
+Order the two roots of a solution $Q$ and divide the coordinate by the first one. In the new coordinate the free zeros are $1$ and $c$ and the old point $t = 1$ becomes a point $\lambda$; the conditions become: with
+\[
+F(t) = t^k(t-1)^2(t-c)^2, \qquad D(t) = Nt^2 - (k+2)(1+c)t + kc = N(t - x)(t - y),
+\]
+$F(x) = F(y) =: L$, and $\lambda$ is a simple root of $F - L$. Indeed $F' = t^{k-1}(t-1)(t-c)D$. If the original free zeros are $y_1, y_2$, then $c = y_2/y_1$, $\lambda = 1/y_1$, and since $F_{\mathrm{orig}}(y_1t) = y_1^NF(t)$ and $Q_{\mathrm{orig}}(0) = y_1y_2 = c/\lambda^2$,
+\begin{equation}\label{eq:Y-width2}
+Y = \frac{4^kL}{\lambda^kc^2} = 4^k\Bigl(\frac{(\lambda - 1)(\lambda - c)}{c}\Bigr)^2 ,
+\end{equation}
+the second form because $L = F(\lambda)$.
+
+For a polynomial $f$ let
+\[
+\cH_{x,y}(f) = \frac{f(x) - f(y) - \frac12(x - y)(f'(x) + f'(y))}{(x - y)^3} .
+\]
+The numerator is odd under $x \leftrightarrow y$ and vanishes to order three on the diagonal by Taylor's formula, so for $f = t^i$ the quotient is a symmetric polynomial with coefficients in $\Z[\frac12]$, homogeneous of degree $i - 3$, zero for $i < 3$, and equal to $-f'''(x)/12$ on the diagonal. Since $x + y$ and $xy$ are affine in $c$ and the coefficient of $t^i$ in $F$ has degree at most $N - i$ in $c$,
+\[
+G(c) = \cH_{x,y}(F) = \frac{F(x) - F(y)}{(x - y)^3}
+\]
+(using $F'(x) = F'(y) = 0$) is a polynomial of degree at most $N - 3 = k + 1$. It is not zero: at $c = 0$ the critical points are $0$ and $(k+2)/N$, with different values of $F$.
+
+\begin{lemma}[The polynomial $G$]\label{lem:G}
+$G$ has exactly $k + 1$ roots, all simple; they are the values of $c$ of the ordered solutions, and over each of them the $k$ simple roots of $F - L$ are exactly the marks $\lambda$. No root is $\pm1$, and the unordered solutions without mark correspond to the $(k+1)/2$ values of $u = (1+c)^2/c$.
+\end{lemma}
+
+\begin{proof}
+The $k(k+1)$ ordered solutions give pairs $(c, \lambda)$ with $G(c) = 0$, distinct because the original solution is recovered from $(c, \lambda)$ as the polynomial with roots $1/\lambda$, $c/\lambda$. Over a given $c$ there are at most $k$ values of $\lambda$, since $F - L$ has degree $k + 4$ and double roots at $x \ne y$. So at least $k + 1$ distinct $c$ occur, and since $\deg G \le k + 1$, they are all the roots, simple, each with exactly $k$ marks. $c = 1$ would give a double root of $Q$, excluded by (A2), and for $c = -1$, $F$ is odd, $y = -x$, and $F(x) = F(-x) = -F(x)$ would give $L = 0$. Interchanging the free zeros maps $(c, \lambda)$ to $(1/c, \lambda/c)$, and $u$ identifies exactly $c$ with $1/c$.
+\end{proof}
+
+\subsection{The marks at 2}
+
+\begin{proposition}[Marks]\label{prop:marks}
+$G/4$ has $2$-integral coefficients and reduces modulo $2$ to $(1 - c^{k+2})/(1 - c)$. Every root $c$ is a $2$-adic unit, unramified at $2$, with residue different from $1$; $v_2(L) = 2$ and $v_2(\lambda) = 2/k$ for every mark. Consequently $(F - L)/D^2$ is irreducible of degree $k$ over $\Q(c)$: the Galois group of $\overline\Q/\Q(c)$ acts transitively on the marks over $c$.
+\end{proposition}
+
+\begin{proof}
+Let $K$ be the maximal unramified extension of $\Q_2$ and $c \in K$ a unit with residue $\bar c \ne 1$. Then $D \equiv (t - 1)(t - c)$ modulo $2$, so the roots of $D$ reduce to $1$ and $\bar c$; from $D(1) = 2(1 - c)$ and $D(c) = 2c(c - 1)$, $(x - 1)/2 \equiv 1$ and $(y - c)/2 \equiv c$. Hence $F(x)/4 \equiv (1 - c)^2$ and $F(y)/4 \equiv c^{k+2}(1 - c)^2$, and $x - y \equiv 1 - c$; so $G(c)/4$ is integral with reduction $(1 - \bar c^{k+2})/(1 - \bar c)$. Choosing $k + 2$ such $c$ with distinct residues, the Vandermonde matrix is invertible over the valuation ring, which proves the claim about the coefficients. The reduction has full degree $k + 1$ and no repeated roots, since $k + 2$ is odd; so by Hensel's lemma all roots $c$ lie in $K$, are units, and have distinct residues different from $1$. At such $c$, $v_2(L) = 2$ by the computation above. Modulo $2$, $F - L \equiv t^k(t - 1)^2(t - c)^2$; the double roots $x, y$ reduce to $1, \bar c$, so the $k$ simple roots reduce to $0$, and the Newton polygon of $F - L$ has the segment from $(0, 2)$ to $(k, 0)$ (the coefficients of $t^1, \ldots, t^{k-1}$ vanish and that of $t^k$ is the unit $c^2$). So every mark has valuation $2/k$, of order $k$ in $\Q/\Z$ since $k$ is odd, and by \Cref{lem:denominator} the $k$ marks are conjugate over $K$. Since $\Q(c) \subseteq K$ and $L \in \Q(c)$, $(F - L)/D^2 \in \Q(c)[t]$ is irreducible over $\Q(c)$.
+\end{proof}
+
+\begin{proof}[Proof of \Cref{thm:width2}(1)]
+Work over $K$ as above, so $[K(\lambda):K] = k$ for every mark. Suppose $(c, \lambda)$ and $(c', \lambda')$ give the same $Y$ and put $\mu = \lambda'/\lambda$. The first expression in~\eqref{eq:Y-width2} gives $\mu^k = L'c^2/(L(c')^2)$, a unit of $K$; since $k$ is odd, $X^k - \mu^k$ has distinct roots modulo $2$, so all its roots lie in $K$ by Hensel's lemma, and $\mu \in K$. The second expression gives
+\[
+(1 - \mu\lambda)(1 - \mu\lambda/c') = \pm(1 - \lambda)(1 - \lambda/c),
+\]
+an equation of degree at most two in $\lambda$ with coefficients in $K$. Since $k \ge 3$, \Cref{lem:elementary}(1) shows that it holds identically in $\lambda$. The constant terms give the sign $+$, and comparing roots, $\lbrace 1/\mu, c'/\mu\rbrace = \lbrace 1, c\rbrace$. So either $\mu = 1$ and $(c', \lambda') = (c, \lambda)$, or $\mu = 1/c$ and $(c', \lambda') = (1/c, \lambda/c)$, the same unordered solution. \Cref{lem:orbits} gives the conclusion.
+\end{proof}
+
+\subsection{The unmarked classes when k + 4 is prime}
+
+\begin{proof}[Proof of \Cref{thm:width2}(2)]
+Let $p = N = k + 4$ be prime, $b = (p - 3)/2$, and work over the maximal unramified extension $K_0$ of $\Q_p$ with $\pi^2 = p$, $v(p) = 1$. Put
+\[
+c = -1 + \pi z, \quad X = \pi x, \quad Z = \pi y, \quad \mathcal M = \frac{X + Z}{2} = \frac{(p-2)z}{2}, \quad \Delta = \Bigl(\frac{X - Z}{2}\Bigr)^2 = \mathcal M^2 - kc .
+\]
+Let $U(T) = \pi^pF(T/\pi) = T^k(T - \pi)^2(T - \pi c)^2$ and $J(z) = \pi^{p-3}G(-1 + \pi z) = \cH_{X,Z}(U)$, by homogeneity of $\cH$. The symmetric functions of $X$, $Z$ are integral polynomials in $z$, so $J$ has integral coefficients. In $U$ the coefficient of $T^{p-1}$ is $-2\pi(1 + c) = -2pz$, and all lower coefficients are divisible by $p$. Modulo $p$, $\cH_{X,Z}(T^p) \equiv (X - Z)^{p-3}$, because $X^p - Z^p - \frac p2(X - Z)(X^{p-1} + Z^{p-1}) \equiv (X - Z)^p$. Hence
+\[
+J(z) = 2^{p-3}\Delta^b + pE(z)
+\]
+with $E$ integral. Modulo $\pi$, $\mathcal M \equiv -z$ and $kc \equiv 4$, so $\Delta \equiv z^2 - 4$, and the reduction of $J$ is a nonzero multiple of $(z^2 - 4)^b$, of full degree $2b = k + 1$; so all roots of $J$ are integral and reduce to $\pm2$.
+
+At a lift $z_0$ of $\pm 2$ with $\Delta(z_0) = 0$, $X = Z = \mathcal M$ is a unit, and since $U' = pT^{k-1}(T - \pi)(T - \pi c)(T - X)(T - Z)$, the diagonal value of $\cH$ gives $J(z_0) = -U'''(\mathcal M)/12 = -p\mathcal M^{k-1}(\mathcal M - \pi)(\mathcal M - \pi c)/6$, while $J(z_0) = pE(z_0)$, so $E(z_0) = -\mathcal M^{k-1}(\mathcal M - \pi)(\mathcal M - \pi c)/6$ is a unit, with reduction $-2^{p-3}/6$. By continuity $E$ is a unit at every root of $J$, so at every root
+\[
+2^{p-3}\Delta^b = -pE, \qquad v(\Delta) = \frac1b .
+\]
+But $\Delta/c = (p - 2)^2u/(4p) - k$ with $u = (1+c)^2/c$, so $v(\Delta/c) = 1/b$ and $\Delta/c \in \Q(u)$. By \Cref{lem:denominator}, $[\Q_p(u):\Q_p]$ is divisible by $b$, so $u$ has degree at least $b$ over $\Q$. There are $b = (k+1)/2$ values of $u$ (\Cref{lem:G}), so they form one orbit. Together with \Cref{prop:marks}, the solutions form one orbit, and part~(1) gives the degree of $C_{k,2,1}^2$.
+\end{proof}
+
+\subsection{Almost all odd orders}\label{sec:density-two}
+
+Let $N = k + 4$ and $m' = k + 2$, both odd and pairwise prime with $k$.
+
+\begin{lemma}[A reciprocal polynomial]\label{lem:W}
+The critical points satisfy $x + y = m'(1+c)/N$, $xy = kc/N$, and with $v = x/y$ the condition $F(x) = F(y)$ becomes $v^{m'}(N - kv)^2 = (Nv - k)^2$. There is a unique $z$ with $z^2 = v$ and $z^{m'}(N - kv) = Nv - k$, and it is a root of
+\[
+W(z) = k(z^N - 1) - N(z^{m'} - z^2) .
+\]
+The polynomial $W$ satisfies $W(1/z) = -z^{-N}W(z)$, has the root $1$ with multiplicity exactly $3$, and $P = W/(z - 1)^3$ has degree $k + 1$. The unmarked classes correspond to the $(k+1)/2$ pairs $\lbrace z, 1/z\rbrace$ of roots of $P$, compatibly with the Galois action.
+\end{lemma}
+
+\begin{proof}
+From the sum and product, $(x - 1)(x - c) = \frac{2x}{km'}(Ny - kx)$ and symmetrically, by direct substitution; dividing $F(x) = F(y)$ by $y^{k+4}$ gives the equation for $v$. Since $m'$ is odd and both sides are nonzero (as $v \ne k/N, N/k$, which would force $F(x) = 0$ or $F(y) = 0$), exactly one square root $z$ of $v$ satisfies the equation without the square, and expanding gives $W(z) = 0$. Interchanging $x, y$ inverts $z$, and interchanging the free zeros scales $x$, $y$ by the same factor, so $z^{\pm1}$ depends only on the unmarked class; conversely $(z + 1/z)^2 = (x + y)^2/(xy) = m'^2u/(kN)$ determines $u$. The pairs are distinct since $v \ne 1$, $W'(1) = W''(1) = 0 \ne W'''(1) = 2Nkm'$, and the degree count $k + 4 - 3 = k + 1$ shows that the $(k+1)/2$ pairs exhaust the roots of $P$.
+\end{proof}
+
+By \Cref{prop:marks} and part~(1), one orbit is equivalent to transitivity on the unmarked classes, so it suffices to exclude a partition of the roots of $P$ into two nonempty Galois-invariant sets $A$, $B$, each closed under $z \mapsto 1/z$. Assume such a partition and put
+\[
+C_A = \sum_{\alpha \in A}(1 - \alpha^4), \qquad C_B = \sum_{\alpha \in B}(1 - \alpha^4),
+\]
+rational numbers.
+
+\begin{lemma}[Local conditions]\label{lem:traces}
+$R(N)^2R(m')^2S(k)^3$ divides the integer $k^4C_AC_B$.
+\end{lemma}
+
+\begin{proof}
+At a prime $p \nmid k$ all roots of $W$ are integral, the leading coefficient being $k$. At $p^s \parallel k$ the Newton polygon of $W$ has vertices $(0, s), (2, 0), (m', 0), (N, s)$: two roots of valuation $s/2$, two of valuation $-s/2$, the rest units; so $v_p(C_A), v_p(C_B) \ge -2s$, and $k^4C_AC_B$ is integral.
+
+Let $p$ divide exactly one of $n \in \lbrace N, m', k\rbrace$, with $p^s \parallel n$. Write $W$ as a unit factor times $z^n - 1$ plus $n$ times a correction:
+\[
+\begin{array}{c|cc}
+n & \text{factor} & \text{correction}\\\hline
+N & k & -(z^{m'} - z^2)\\
+m' & -2(z^2 + 1) & z^{m'+2} - 1 - z^{m'} + z^2\\
+k & -Nz^2 & z^{k+4} - 1
+\end{array}
+\]
+(for $n = m'$, $W + 2(z^2 + 1)(z^{m'} - 1) = m'(z^{m'+2} - z^{m'} + z^2 - 1)$). So the reduction of $W$ is a nonzero multiple of $z^N - 1$, $(z^{m'} - 1)(z^2 + 1)$, or $z^2(z^k - 1)$. Let $\beta$ be a root of unity of order prime to $p$ with $\beta^n = 1$ and $\beta^4 \ne 1$, and $\alpha$ a root of $W$ with the residue of $\beta$. At $\beta$ the corrections are $\beta^2 - \beta^{-2}$, $2(\beta^2 - 1)$ and $\beta^4 - 1$ (using $\beta^n = 1$), all units; so $v(\alpha^n - 1) = s$, and by \Cref{lem:binomial} each of $A$, $B$ contains a multiple of $p$ roots with this residue. Their contribution to the trace is $p$ times a residue sum, hence $\equiv 0$; roots reducing to a fourth root of unity contribute $1 - \alpha^4 \equiv 0$. So for $p \mid Nm'$ both traces have positive valuation.
+
+For $p \parallel k$, the two roots of valuation $-1/2$ are conjugate over the maximal unramified extension, so they lie in the same set, together with their inverses, the two roots of valuation $1/2$. The other set consists of units, whose trace vanishes modulo $p$ as before (the only unit residue that is a fourth root of unity and a root of $z^k - 1$ is $1$). So the two valuations are at least $-2$ and $1$. Multiplying over primes gives the claim.
+\end{proof}
+
+\begin{lemma}[Archimedean bounds]\label{lem:real}
+$P$ has exactly two roots off the unit circle, $-\rho$ and $-1/\rho$ with $\rho > 1$, and no root is a fourth root of unity. For $k \ge 1024$, $\rho^4 - 1 < 40/k$.
+\end{lemma}
+
+\begin{proof}
+For $z = e^{2i\theta}$, $W(z) = 2ie^{iN\theta}(k\sin N\theta - N\sin k\theta)$. At the $k$ consecutive extrema of $\sin k\theta$ in $[0, \pi)$ the bracket alternates in sign since $N > k$, which gives at least $k - 1$ roots on the circle other than $1$. Since $W(-1) = 8$ and $W(z) \to -\infty$ as $z \to -\infty$ ($N$ odd, leading coefficient positive), there is a root $-\rho < -1$, and $-1/\rho$ is a root too; by degree these are all. $P(1) = kNm'/3$, $W(-1) = 8$, and the real part of $W(\pm i)$ is $-k - N$, so no fourth root of unity is a root. For $k \ge 1024$ put $r = 1 + 8/k$ and $a = N/k$; then $r^2 - a \ge 12/k$, $ar^2 - 1 < 21/k$, $r^{k+2} \ge 9$ by Bernoulli's inequality, and $W(-r)/k = -(r^2 - a)r^{k+2} + ar^2 - 1 < 0$, so $1 < \rho < r$ and $\rho^4 - 1 < r^4 - 1 < 40/k$.
+\end{proof}
+
+\begin{proof}[Proof of \Cref{thm:width2}(3)]
+First the explicit criterion. On the unit circle the roots come in conjugate pairs $\alpha, \bar\alpha = 1/\alpha$ with $(1 - \alpha^4) + (1 - \bar\alpha^4) = |1 - \alpha^4|^2 > 0$. So a set without the two real roots has positive trace, and the set containing them has trace $C = \sum_{\text{pairs}}|1 - \alpha^4|^2 - (\rho^2 - \rho^{-2})^2$.
+
+Suppose $C_A = 0$ for the set $A$ containing $-\rho^{\pm1}$. Let $p \ge 17$ divide $k$ exactly. For the two roots of valuation $-1/2$, dividing $W$ by $N\alpha^{m'}$ shows that $k\alpha^2/N$ reduces to $1$, so their fourth powers have the same leading term and the trace of their set has valuation exactly $-2$. So $A$ consists of $p$-adic units. In the reduction $z^2(z^k - 1)$, the cluster at $1$ contains $p - 3$ roots of $P$ (after removing the triple root), and $v_p(P(1)) = v_p(kNm'/3) = 1$. The leading coefficient $k$ of $P$ is not a unit, so we pass to the monic factor $P_0$ of $P$ over the maximal unramified extension whose roots are the $p$-adic units; it has integral coefficients, and $v(P_0(1)) = v(P(1)) - v(k) + 1 = 1$, since $\prod(1 - \alpha)$ over the four roots of valuation $\pm1/2$ has valuation $-1$. So the factor of $P_0$ at the cluster is Eisenstein (\Cref{lem:cluster}) and $A$ contains all or none of it; every other cluster contributes multiples of $p$ (proof of \Cref{lem:traces}). Hence $|A| \ge p - 3 \ge 14$. Since $C_A = 0$, every root of $A$ satisfies $|1 - \alpha^4| \le \rho^2 - \rho^{-2} < 40/k$. Let $f_A$ be the primitive integral polynomial with root set $A$; its leading coefficient divides $k$ by Gauss's lemma. By \Cref{lem:elementary}(2), $1 \le k^4(40/k)^{14} < 1$ for $k \ge 1024$, a contradiction. So $C_AC_B \ne 0$, while $|C_AC_B| \le 4|A||B| \le (k+1)^2$ since $|1 - \alpha^4| \le 2$ at every root of $P$ (on the unit circle trivially, and $|1 - \rho^{\pm4}| < 40/k$). With \Cref{lem:traces}, $R(N)^2R(m')^2S(k)^3 \le k^4(k+1)^2$, contrary to the criterion.
+
+For the density, let $J(i) = i/R(i)$. Since $S(k) \ge k/J(k)^2$, failure of the criterion forces $J(k)^3J(k+2)J(k+4) \ge (k+4)(k+2)/(\sqrt k(k+1)) > \sqrt k$, so for $T/2 < k \le T$ one of the three values is at least $(T/2)^{1/10}$; by \Cref{lem:elementary}(3) with $\theta = 5/6$ this happens for $O(T/T^{1/12})$ values of $k$. If $S(k)$ has no prime factor $\ge 17$ it is bounded, so $J(k) \gg \sqrt k$, which happens for $O(T^{7/12})$ values. Summing over dyadic intervals gives $O(T^{11/12})$ exceptions.
+\end{proof}
+
+\subsection{Tests}
+
+The script \texttt{numerics/check\_two\_roots.py} works with both free coefficients in the original division system, forms the multiplication by $Q(1)/Q(0)$ in the quotient algebra, and factors the characteristic polynomial of its square: at $k = 3, 5, 7, 9$ it is irreducible and square-free of degree $6, 15, 28, 45$, including the composite total degree $k + 4 = 9$. The polynomial $P$ of \Cref{lem:W} is irreducible over $\Q$ for every odd $k$ from $3$ to $301$; this was also recomputed with separate code for odd $k \le 151$. By \Cref{lem:W} and complex conjugation, which interchanges the two members of a pair on the unit circle, irreducibility of $P$ is equivalent to one orbit of unmarked classes. The script \texttt{numerics/check\_density\_two.py} rules out all proper factor degrees by reductions at small primes for orders such as $1031$, $1033$ and $1111$; the explicit criterion holds for $8053$ of the $9488$ odd orders from $1025$ to $20000$.
+
+
+%=============================================================================
+\section{Width three in Class~2}\label{sec:width-three}
+%=============================================================================
+
+In this section $j = 2$, $n = 3$ and $k$ is odd. Then $m = 1$, $e = 1$, $d = 2$, $Q = t - c$, $N = k + 6$ and $B = k + 3$.
+
+\begin{theorem}[Width three]\label{thm:width3}
+\begin{enumerate}
+  \item For every odd $k > 1$ the $k + 3$ solutions form one Galois orbit, the values $Y$ separate them, and $[\Q(C_{k,3,2}^2):\Q] = k + 3$. The action is primitive, and doubly transitive if $k \not\equiv 1 \pmod 3$.
+  \item For every odd prime $k$ the Galois group is the symmetric group $S_{k+3}$.
+  \item For $k = 1$ the solutions are the roots of $4c^2 - 3c + 1$ and $16c^2 - 68c + 25$, with splitting fields $\Q(\sqrt{-7})$ and $\Q(\sqrt{21})$; the extremal solution is a root of the second.
+\end{enumerate}
+\end{theorem}
+
+\subsection{An eliminant}
+
+Put
+\[
+F(t) = t^k(t-1)^2(t-c)^4, \qquad D(t) = Nt^2 - ((k+2)c + k + 4)t + kc = N(t - x)(t - y),
+\]
+so that $F' = t^{k-1}(t-1)(t-c)^3D$, and the solutions are the $c$ with $F(x) = F(y) = L \ne 0$, $x \ne y$, by (A2). With the operator $\cH$ of \Cref{sec:width-two}, let
+\[
+G(c) = \cH_{x,y}(F) = \frac{F(x) - F(y)}{(x - y)^3} .
+\]
+As there, $G$ is a polynomial of degree at most $N - 3 = B$, and $N^BG \in \Z[\frac12][c]$. At $c = 0$ the critical points are $0$ and $(k+4)/N$; for the top coefficient substitute $t = cu$: $c^{-N}F(cu) \to u^{k+2}(u - 1)^4$ as $c \to \infty$, and the scaled critical points tend to $0$ and $(k+2)/N$. Hence
+\begin{equation}\label{eq:ends}
+N^BG(0) = 4(k+4)^{k+1}, \qquad N^B[c^B]G = 4^4(k+2)^{k-1} .
+\end{equation}
+So $\deg G = B$, and since every solution is a root, the roots of $G$ are exactly the $B$ solutions, all simple.
+
+\subsection{Two local restrictions}
+
+\begin{lemma}\label{lem:even-orbits}
+Every Galois orbit of solutions has even size.
+\end{lemma}
+
+\begin{proof}
+Multiplying the two level equations and using $D$ at $0$, $1$, $c$,
+\[
+L^2 = F(x)F(y) = \Bigl(\frac{kc}{N}\Bigr)^k\Bigl(\frac{2(1-c)}{N}\Bigr)^2\Bigl(\frac{4c(c-1)}{N}\Bigr)^4,
+\]
+since $x^ky^k = (kc/N)^k$, $(x-1)(y-1) = D(1)/N$ and $(x - c)(y - c) = D(c)/N$. As $L \in \Q(c)$ and $k$ is odd, $kNc$ is a square in $\Q(c)$. The integer $kN$ is odd and $\equiv 3$ or $7 \pmod 8$, so not a square; let $\ell$ be a prime dividing it to an odd power. By~\eqref{eq:ends} the end coefficients of $N^BG$ are prime to $\ell$, so every root $c$ is an $\ell$-adic unit, and the norm from $\Q(c)$ of $kNc$ has $\ell$-adic valuation $[\Q(c):\Q]\,v_\ell(kN)$, which must be even.
+\end{proof}
+
+\begin{lemma}\label{lem:2adic}
+Exactly one root $c$ is a $2$-adic unit; the other $k + 2$ have $v_2(c) = -6/(k+2)$. The value $v_2(Y)$ at the unit root is larger than at all other roots.
+\end{lemma}
+
+\begin{proof}
+Let $v = v_2$, $w = v(c)$. If $w \ne 0$, the valuations of $x$, $y$ are $w$ and $0$ (from their sum and product); label so that $v(x) = w$. Then $v(x - 1) = v(y - c) = \min(0, w)$, and from $D(1) = 2(1-c)$ and $D(c) = 4c(c-1)$, $v(y - 1) = 1$ and $v(x - c) = 2 + w$. Comparing $v(F(x)) = v(F(y))$:
+\[
+(k+4)w + 2\min(0, w) + 8 = 2 + 4\min(0, w),
+\]
+which is impossible for $w > 0$ and gives $w = -6/(k+2)$ for $w < 0$. The sum of the valuations of the roots is $-6$ by~\eqref{eq:ends}, so exactly one root is a unit. From the formula for $L^2$, $Y^2 = 4^{2k+5}k^kN^{-N}c^{k-4}(1-c)^6$, whose valuation is $4k + 10 + 6v(1-c) \ge 4k + 10$ at the unit root and $4k + 10 + (k - 4)w + 6w = 4k + 4$ at the others.
+\end{proof}
+
+\begin{proof}[Separation, transitivity of the decomposition group, and primitivity]
+If $G$ is irreducible, the unit root is the only one in its fibre of $c \mapsto Y$ by \Cref{lem:2adic}, so by transitivity all fibres are single points and $Y$ separates the solutions. The roots of valuation $-6/(k+2)$ come in multiples of $q_2 = (k+2)/\gcd(k+2, 3)$ in every rational factor (\Cref{lem:denominator}). If $k \not\equiv 1 \pmod 3$, $q_2 = k + 2$, so a proper factorization would leave a factor of degree $1$, contrary to \Cref{lem:even-orbits}: $G$ is irreducible; moreover the decomposition group at $2$ fixes the unit root and is transitive on the others, so the action is doubly transitive. If $k \equiv 1 \pmod 3$, put $q = (k+2)/3$, which is odd; the only factorization compatible with the multiples of $q$ and \Cref{lem:even-orbits} is into degrees $q + 1$ and $2q$. Whenever $G$ is irreducible and $k > 1$, the action is primitive: a block containing the unit root is preserved by the decomposition group, so its size is $1$ plus a multiple of $q_2$ and divides $B$; for $k \not\equiv 1$ this forces size $1$ or $B$, and for $B = 3q + 1$ with $q \ge 3$, neither $q + 1$ nor $2q + 1$ divides $3q + 1$.
+\end{proof}
+
+\subsection{Excluding the split \texorpdfstring{$q + 1$, $2q$}{q+1, 2q}}
+
+Let $k \equiv 1 \pmod 3$, $k > 1$, and suppose $G$ has a rational factor of degree $D_0 = q + 1 = (N - 1)/3$. Here $N$ is prime to $6$. We show that for every prime $p \mid N$,
+\begin{equation}\label{eq:D0}
+D_0 \equiv 0, \ -\tfrac32 \ \text{or}\ -3 \pmod p .
+\end{equation}
+Since $D_0 \equiv -1/3 \pmod p$, this forces $p = 7$; the case $N = 7^s$ is then excluded separately, and $N = 7$ is $k = 1$.
+
+Write $N = p^s\mu$ with $p \nmid \mu$, $p \ge 5$, and let $K = K_0(\pi)$ with $K_0$ the maximal unramified extension of $\Q_p$ and $\pi^2 = N$; $v(p) = 1$, $v(\pi) = s/2$, and the value group is $\frac1\varepsilon\Z$ with $\varepsilon \in \lbrace 1, 2\rbrace$ as in \Cref{sec:setup}. Put $c = -\frac12 + \pi z$, $X = \pi x$, $Z = \pi y$; then
+\[
+X + Z = (N - 4)z + \tfrac{\pi}{2}, \qquad XZ = kc,
+\]
+integral polynomials in $z$. Let $U(T) = \pi^NF(T/\pi) = T^k(T - \pi)^2(T - \pi c)^4$ and $J(z) = \pi^BG(-\frac12 + \pi z) = \cH_{X,Z}(U)$. Then $J$ has integral coefficients, and its leading coefficient is $N^B[c^B]G$, a unit by~\eqref{eq:ends}; so all roots $z$ are integral. Using $1 + 2c = 2\pi z$,
+\[
+U(T) = T^N + N\bigl(-4zT^{N-1} + (1 + 8c + 6c^2)T^{N-2} + \pi R(T, z)\bigr)
+\]
+with $R$ integral. Modulo the maximal ideal, $X + Z \equiv -4z$, $XZ \equiv 3$, and $\Delta = (X - Z)^2 \equiv 16z^2 - 12$.
+
+\step{Roots off the discriminant.} At a root with $\Delta$ a unit, $X$ and $Z$ are units with distinct residues and lie in $K(z)$ by Hensel's lemma, and $U(X) = U(Z)$. So $r = X/Z$ reduces to a $\mu$-th root of unity, $\ne 1$, and $\ne -1$ because $\mu$ is odd; in particular $z$ is a unit. For units $T$ write $U(T)/T^N = 1 + NR_1(T)$; the reduction of $R_1(X) - R_1(Z)$ is
+\[
+(X^{-1} - Z^{-1})\Bigl(-4z - \frac32\,\frac{X + Z}{XZ}\Bigr) = -2z(X^{-1} - Z^{-1}) \ne 0,
+\]
+so $v(r^N - 1) = s$. By \Cref{lem:binomial} (with $\beta$ the root of unity lifting the residue of $r$, and $p \nmid \varepsilon$), the degree of $r$, and hence of $z$, over $K$ is divisible by $p$; these roots contribute multiples of $p$ to every factor.
+
+\step{The two discriminant centres.} The two simple nonzero residue roots of $\Delta$ lift to roots $z_0 \in K$. In the variable $V = z - z_0$, put $\mathcal M = (X + Z)/2$; then $\mathcal M$ and $\Delta/V$ have unit constant terms. At $V = 0$, $X = Z$ is a unit and $J(z_0) = -U'''(X)/12$ has valuation exactly $s$, because $U' = NT^{k-1}(T - \pi)(T - \pi c)^3(T - X)(T - Z)$. For the other coefficients use $J \equiv \cH_{X,Z}(T^N)$ modulo $N$ and the identity, obtained by expanding at $\mathcal M \pm \frac12(X - Z)$,
+\[
+\cH_{X,Z}(T^N) = -\sum_{i=1}^{(N-1)/2}\frac{2i}{2^{2i}}\binom{N}{2i+1}\mathcal M^{N-2i-1}\Delta^{i-1} .
+\]
+For $h_\iota = (p^\iota - 3)/2$, $1 \le \iota \le s$, the coefficient of $V^{h_\iota}$ has valuation $s - \iota$: the term with $2i + 1 = p^\iota$ contributes a unit times $\binom{N}{p^\iota}$, of valuation $s - \iota$, all earlier terms have larger valuation, and later terms have higher order in $V$. Between these indices the valuations are at least the preceding height. So at each centre the negative part of the Newton polygon has the vertices $(0, s), (h_1, s-1), \ldots, (h_s, 0)$, with segment lengths $t_1 = (p - 3)/2$ and $p^{\iota-1}(p-1)/2$ for $\iota \ge 2$, each of drop one. A root on a segment of length $l$ has $v(V) = 1/l$, so every factor over $K$ takes a multiple of $l/\gcd(l, \varepsilon)$ roots from it (\Cref{lem:denominator}); the later segments contribute multiples of $p$.
+
+For even $s$, $\varepsilon = 1$, and each first segment is taken in full or not at all. For odd $s$, the automorphism $\sigma$ of $K/K_0$ with $\sigma(\pi) = -\pi$ maps the coordinate $z = (c + \frac12)/\pi$ of a root to $-\sigma(z)$, which exchanges the two centres (they are negatives of each other) and preserves the distance to the centre; so a rational factor takes the same number of roots from the first segment at both centres. In either case the total contribution of the first segments to $D_0$ is $0$, $t_1$ or $2t_1$, which is~\eqref{eq:D0}.
+
+\step{The power of seven.} Let $N = 7^s$ with $s \ge 2$; then $\mu = 1$ and all roots lie at the centres. Here $t_1 = 2$, the second segments have length $21$ (odd, so taken in full or not at all), and all later lengths are odd multiples of $49$. The first segments contribute $0$, $2$ or $4$ roots in total; since $D_0 = (7^s - 1)/3 \equiv 2 \pmod 7$ and all other contributions are multiples of $7$, they contribute exactly $2$. So $D_0 \equiv 2 + 21\epsilon \pmod{49}$ with $\epsilon \in \lbrace 0, 1, 2\rbrace$, that is $D_0 \equiv 2, 23, 44 \pmod{49}$. But $(7^s - 1)/3 \equiv 16 \pmod{49}$. This contradiction completes the proof of part~(1).
+
+\subsection{Prime orders}
+
+Let $k = p \ge 5$ be prime, $t_0 = (p - 3)/2$. Modulo $p$ the two critical points become $0$ and $(c + 2)/3$, and substitution shows that the reduction of $G$ is a nonzero constant times $(c - 1)^6(c + 2)^{p-3}$ (an identity over the rational function field).
+
+\step{The cluster at $1$.} Here $x \equiv 0$, $y \equiv 1$, $v_p(x) = 1$ from $xy = pc/N$, and $v_p(y - 1) = v_p(y - c) = v_p(1 - c)$ from $D(1)$ and $D(c)$. Comparing the levels gives $6v_p(1 - c) = p$; so these six roots generate tamely ramified extensions of degree $6$ of the maximal unramified extension and form one inertia orbit.
+
+\step{The cluster at $-2$.} Let $K = K_0(\pi)$ with $\pi^2 = p$ and $c = -2 + \pi z$. Then $x = \pi X$, $y = \pi Z$, where $X, Z$ are the roots of a quadratic with integral coefficients and unit leading coefficient, and $\Delta(z) = (X - Z)^2$ satisfies
+\[
+N^2\Delta(z) = (2z - \pi + \pi^2z)^2 - 4(\pi^2 + 6)(-2 + \pi z),
+\]
+which modulo $\pi$ has two distinct nonzero roots since $p \ge 5$. We claim
+\[
+\pi^{-(p-3)}G(-2 + \pi z) = c^4\Delta(z)^{t_0} + \pi^2E(z), \qquad E \text{ integral}.
+\]
+The term $c^4t^p$ of $F$ contributes $c^4\cH(t^p)$, which after the scaling is $c^4\Delta^{t_0}$ modulo $p$ by the computation in \Cref{sec:width-two}; the coefficient of $t^{p+1}$ is $-2c^3(c + 2)$, divisible by $\pi$, and homogeneity gives one more factor $\pi$; the higher terms carry at least $\pi^2$. At a lift $z_0$ of a root of $\Delta$, the double point $x = y$ has $\pi$-valuation one, and $G(c) = -F'''(x)/12 = -Nx^{p-1}(x - 1)(x - c)^3/6$ shows that the left side has $\pi$-valuation exactly $2$; so $E(z_0)$ is a unit. Put $z = z_0 + u$, $u = \pi^{2/t_0}w$, and divide by $\pi^2$: the reduction is a nonzero constant times $w^{t_0}$ plus a nonzero constant, with $t_0$ distinct nonzero roots, which lift by Hensel's lemma. This accounts for $t_0$ roots near each centre, all $p - 3$ roots of the cluster. Each has degree $t_0/\gcd(t_0, 2)$ over $K$ (at least by the valuation of $u$, at most by the field used for lifting). Since $(c + 2)^2/p$ is a unit with a square root in $K_0(c)$, $\pi \in K_0(c)$, so the inertia orbits have sizes $2t_0/\gcd(t_0, 2)$. All extensions are tame, so an inertia generator acts as a $6$-cycle together with either one $2t_0$-cycle ($t_0$ odd) or two $t_0$-cycles ($t_0$ even).
+
+\begin{proof}[Proof of \Cref{thm:width3}(2)]
+The cycles on the $p - 3$ points have lengths prime to $3$, so raising the inertia generator to the power $p - 3$ leaves exactly two $3$-cycles, $\gamma$. Every orbit of a point stabilizer off its fixed point has at least $q_2$ points: at the unit root by the decomposition group at $2$, and everywhere by transitivity. Let $S$ be the support of $\gamma$, fix $u \in S$, and let $g$ be uniform in the stabilizer of $u$; the expected number of the other five points of $S$ mapped into $S$ is at most $25/q_2$. If $q_2 > 25$, some conjugate $g\gamma g^{-1}$ meets $S$ only in $u$, and the commutator of $\gamma$ and $g\gamma g^{-1}$ is a single $3$-cycle. The primes $p \ge 5$ with $q_2 \le 25$ are those in the following table, which gives for each a square-free reduction of $G$ modulo the listed prime, with its factor degrees, in which a power of Frobenius is a single transposition or a single $3$-cycle (take the least common multiple of the other degrees).
+
+\begin{center}
+\small
+\begin{tabular}{@{}rrl@{}}
+\toprule
+$p$ & prime & degrees\\
+\midrule
+5 & 41 & 1, 3, 4\\
+7 & 17 & 1, 1, 3, 5\\
+11 & 23 & 1, 2, 11\\
+13 & 37 & 1, 2, 13\\
+17 & 5 & 3, 17\\
+19 & 37 & 1, 3, 4, 14\\
+23 & 67 & 2, 3, 21\\
+\bottomrule
+\end{tabular}
+\qquad
+\begin{tabular}{@{}rrl@{}}
+\toprule
+$p$ & prime & degrees\\
+\midrule
+31 & 41 & 2, 5, 27\\
+37 & 47 & 1, 3, 10, 26\\
+43 & 17 & 1, 2, 3, 5, 7, 28\\
+61 & 11 & 3, 5, 22, 34\\
+67 & 137 & 2, 3, 4, 61\\
+73 & 41 & 1, 2, 11, 21, 41\\
+\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+By \Cref{lem:generation} and primitivity, the group contains the alternating group. It contains an odd permutation: for $p \equiv 3 \pmod 4$, $t_0$ is even and the inertia generator has three cycles of even length; for $p \equiv 1 \pmod 4$ we use complex conjugation, which has $(p + 1)/2$ transpositions because exactly two solutions are real. Indeed, for real $c$ the points $x < y$ lie in the gaps between $0$, $1$, $c$ by Rolle's theorem; for $c < 0$ the two levels have opposite signs; on each of $0 < c < 1$ and $c > 1$ both levels are positive and
+\[
+\frac{d}{dc}\log\frac{F(x)}{F(y)} = -\frac{4}{x - c} + \frac{4}{y - c} = \frac{4(x - y)}{(x - c)(y - c)}
+\]
+has constant sign, so each interval contains at most one root; the extremal solution is one, and the number of real roots is even. For $p = 3$, the reduction modulo $13$ is square-free with degrees $1, 2, 3$, a power of Frobenius is a transposition, and double transitivity gives the symmetric group.
+\end{proof}
+
+\begin{proof}[Proof of \Cref{thm:width3}(3)]
+For $k = 1$, division gives $G$ proportional to $(4c^2 - 3c + 1)(16c^2 - 68c + 25)$, with discriminants $-7$ and $3024 = 12^2\cdot 21$. In these quadratic fields $Y = (576c + 64)/2401$ and $Y = (27648c + 22896)/300125$ respectively, and only the second factor has a root in $(0, 1)$.
+\end{proof}
+
+\subsection{Tests}
+
+The script \texttt{numerics/check\_width\_three.py} computes the eliminant by the original division of $F$ by $D^2$, without the operator $\cH$. It confirms the case $k = 1$, the reductions in the table, and irreducibility at every odd $k$ from $3$ to $101$. The cases $k = 1, \ldots, 11$, with the fields $\Q(\sqrt{-7})$ and $\Q(\sqrt{21})$ at $k = 1$, were also recomputed with separate code from the division system, and the Newton polygons used in this section were recomputed with separate code from the defining polynomials. The script \texttt{numerics/check\_width\_three\_reductions.py} computes $G$ with the operator $\cH$ instead and confirms~\eqref{eq:ends} and every row of the table of reductions.
+
+
+%=============================================================================
+\section{Status of the results}\label{sec:status}
+%=============================================================================
+
+\Cref{tab:status} states how each result is established. ``By hand'' means a written proof in this paper, without formal or computer check; no proof by hand in this paper has been checked by a human specialist. ``Computer algebra'' and ``numerical'' refer to the tests described at the end of each section; they confirm finite cases and do not replace the proofs, except where a proof says that a small case is settled by a listed computation. Some computations were recomputed with separate code, as indicated. Standard facts quoted without proof are listed in \Cref{sec:setup}.
+
+``Lean'' means that the statement, as formulated in the named file of the folder \texttt{PaperB/} of the accompanying repository, is proved in Lean~4.36.0 with Mathlib, without \texttt{sorry} and with no axioms other than \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}; every file ends with \texttt{\#print axioms}, and its header states which parts of the result are formalized and what is missing. The file \texttt{PaperB/Setup.lean} defines the division system of \Cref{sec:setup} over an arbitrary field: a solution is a monic $Q$ of degree $m$ with $F_Q = D_Q^2H + L$ for a polynomial $H$ and a constant $L$, and $H(1) = 0$ if $e = 0$. The files \texttt{PaperB/Headline.lean}, \texttt{PaperB/Order4Degree.lean} and the files that build on them (\texttt{OneZeroFour.lean}, \texttt{Class2Double.lean}) import the formalization of~\cite[Theorem~2.1]{PaperA} (folder \texttt{DiscreteSmoothing/}), in which $C_{k,n,j}$ is defined as the infimum of the smoothing ratio over the kernels of Class~$j$; their theorems on degrees are statements about these constants. Where only part of a result is in Lean, the table names the part; the rest is by hand.
+
+Subtractable, a proof engine in development, was used to check some elementary steps inside the proofs by hand: the scaling identity at order two and the cross multiplications for injectivity and monotonicity in \Cref{sec:trees}; the equality case of the modulus bound and the estimates with $7/5$ in \Cref{sec:one-zero}; the polynomial expansions bounding the real root in \Cref{sec:width-two}; the two substitutions into $D$, the scaled discriminant expansion and the real algebra of the two valuation cases in \Cref{sec:width-three}. These checks are not included in the repository, and the table does not count them. The valuation, ramification and group arguments are by hand.
+
+{\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.34\textwidth}>{\raggedright\arraybackslash}p{0.62\textwidth}@{}}
+\caption{Status of every result in this paper.}\label{tab:status}\\
+\toprule
+Result & Status \\
+\midrule
+\endfirsthead
+\toprule
+Result & Status \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+(A2) of \Cref{sec:setup} \cite[Proposition~2.7]{PaperA} & Lean, over any algebraically closed field of characteristic $0$, for all $h \ge 1$ (\texttt{A2.lean}, \texttt{A2Level.lean}); simplicity of the solutions in the form that the linearized system has only the zero solution (\texttt{Simple.lean}), and from it the injectivity of the Jacobian, with the derivative of the polynomial map taken over the dual numbers (\texttt{Tangent.lean}); the count $B$ in \texttt{PaperA/SolutionCount.lean} of the same repository, over $\C$ for $h = 2$, $e = 0$ and for $h = 4$, $e \le 1$, and over every algebraically closed field of characteristic~$0$ for every $h \ge 2$ if a solution exists \\
+\Cref{lem:orbits} (orbits and eliminants) & Lean, over an algebraic closure of $\Q$: for any finite Galois-stable set of points and any equivariant map in general (\texttt{Orbits.lean}), and for the set of all solutions of the system, with the rational linear form in the coefficients of $Q$ and with $Y$ (\texttt{OrbitsSolutions.lean}); the finiteness of the set of solutions is a hypothesis there; it is the count $B$ of (A2) in \texttt{PaperA/SolutionCount.lean}, and the two are not joined in one Lean statement \\
+\Cref{lem:denominator,lem:cluster,lem:binomial} & by hand, using the standard facts stated in \Cref{sec:setup} \\
+\Cref{lem:elementary}(1), (2) & Lean (\texttt{Elementary.lean}); in (2) the roots are counted with multiplicity, which for the square-free polynomials to which it is applied is the root set, and primitivity is not needed: $d_A^4\prod_A(\alpha^4 - 1) = f(1)f(-1)f(i)f(-i)$ is a product of nonzero Gaussian integers \\
+\Cref{lem:elementary}(3) & Lean (\texttt{Density.lean}), for both choices of $\rho$, with the explicit constant $\exp\bigl((1 - 2^{\theta-1})^{-1}\sum_{n\ge1}n^{\theta-2}\bigr)$; the proof passes through the powerful part of $n$ and the Euler product over smooth numbers instead of the convolution $g$ \\
+\Cref{lem:generation} (generation) & Lean, for groups of permutations of a finite set (\texttt{Generation.lean}, from Mathlib) \\
+\Cref{lem:chebyshev} (paths are Chebyshev) & Lean, over any field of characteristic $0$ (\texttt{Chebyshev.lean}) \\
+\Cref{thm:trees,thm:invariants} (trees, invariants) & by hand; uses~\cite[Theorem~1.1, Corollary~1.1]{Pak}; computer algebra in $17$ cases \\
+\Cref{thm:order2} (order two) & Lean: the list of the $b$ solutions, $\Phi = T_b(c + (1-c)t)^2$, the formula for $Y$ and its injectivity (\texttt{Order2.lean}); $[\Q(c):\Q] = [\Q(Y):\Q] = \varphi(4b/\delta)/2$, and the solutions with the same $\delta$ are conjugate (\texttt{Order2Galois.lean}), and those with different $\delta$ are not (\texttt{Order2Orbits.lean}); the roots of the solution with $\ell_1$ are all real and in $(0,1)$ if and only if $\ell_1 = 2n + 1$, so with (A1) it is the extremal solution (\texttt{Order2Extremal.lean}); joined to the formal version of (A1) in the accompanying formalization of~\cite{PaperA}, $[\Q(C_{2,n,1}^2):\Q] = \varphi(4n+4)/2$ for $n \ge 1$, as a statement about the sharp constant itself (\texttt{Headline.lean}). $K_Q = \Q(c)$ (\texttt{Order2Field.lean}). The number of the $\ell_1$ with a given $\delta$ is $\varphi(4b/\delta)/2$, proved through the Galois action, and $\Q(C_{2,n,1}^2)$ contains every $c$ and every $Y$, hence the splitting field of the eliminant (\texttt{Order2Count.lean}). For every $N \ge 1$, $\Q(\cos(2\pi/N))$ is Galois over $\Q$ with group $(\Z/N\Z)^\times/\lbrace\pm1\rbrace$ (\texttt{CosGalois.lean}, from the Galois group of cyclotomic fields in Mathlib). For $N = 4b/\delta$, $\Q(c) = \Q(\cos(2\pi/N)) = \Q(\cos(2\pi\delta/4b))$, so $K_Q$ is Galois with group $(\Z/N\Z)^\times/\lbrace\pm1\rbrace$ (\texttt{OrbitField.lean}). Computer algebra in the cases of \Cref{thm:invariants} with $k = 2$ \\
+\Cref{thm:profile-count} (count by profile) & by hand, relying on the formula~\eqref{eq:gj} of~\cite{GJ}, which we could not open; \eqref{eq:gj} computer algebra in five cases; profile sizes computer algebra in $24$ cases \\
+\Cref{prop:rules}, \Cref{thm:even-class2,thm:order4} & by hand; \Cref{thm:even-class2,thm:order4} rely on \Cref{thm:profile-count} only for the size of $U$, which \Cref{thm:order4} also obtains directly. Lean for $e = 0$ (\texttt{Order4Even.lean}, \texttt{EvenClass2.lean}): $U$ is exactly the set of Class~$1$ solutions at order $a$, with $L = L_1^2$ and $Y = Y_1^2$, over any algebraically closed field of characteristic~$0$ (using (A2)); at order four, $U$ consists exactly of the $m + 1$ solutions of \Cref{thm:order4}, which are the solutions of \Cref{thm:order2} at width $m$ with $\ell = 2(m - j) + 1$, so that their orbits and fields are given by \texttt{Order2Orbits.lean} and \texttt{Order2Field.lean} (the translation $\gcd(2j+1, m+1) = \gcd(\ell, b)$ by hand); the formula for $Y$, its injectivity, and that $\ell = 1$ is the only one with all roots in $(0,1)$. Joined to the formal version of (A1): $C_{2a,2m,2} = C_{a,m,1}^2$ for all $a, m \ge 1$ (\texttt{Class2Double.lean}), every conjugate of $Y$ is a positive real number, and $[\Q(C_{4,n,2}^2):\Q] = \varphi(2n+4)/2$ for even $n \ge 2$, as a statement about the sharp constant itself (\texttt{Order4Degree.lean}). For $e = 1$ (\texttt{EvenClass2Odd.lean}): $U$ is exactly the set of $Q$ with $t^a(t-1)Q^2 - \mu = D_1^2H_1$, where $D = 2D_1$, and then $L = \mu^2$, $Y = (4^a\mu/Q(0)^2)^2$, and $U$ is Galois-invariant. For $e = 0$ the fields and Galois groups of the orbits in \Cref{thm:order4} are those of \texttt{OrbitField.lean}. Not in Lean: the size of $U$, that $Q_\ast \in U$ for $e = 1$, \Cref{prop:rules} for the other profiles, and for \Cref{thm:order4} with $e = 1$ the extremal solution and the orbits. In Lean for $e = 1$ and $m \ge 1$ (\texttt{Order4Odd.lean}, \texttt{Order4OddForward.lean}): the solutions in $U$ are exactly the $m + 1$ polynomials of the theorem, one for each odd $\ell \in (0, b)$, with $P = (1 - T_b(c + (1-c)t))/2$ and the stated $Y$, and $Y$ separates them; so $|U| = m + 1$ without \Cref{thm:profile-count} \\
+Equation~\eqref{eq:one-zero} and $Y = 4^kw^h$ & Lean, for every even $h \ge 2$ (\texttt{OneZero.lean}) \\
+\Cref{thm:one-zero}(1)--(3), (5) (one free zero) & Lean for $h = 2$: part~(2), and part~(1) for odd $k$, with $[\Q(Y):\Q] = k$ for every solution, and hence $[\Q(C_{k,1,1}^2):\Q] = k$ for the sharp constant itself (\texttt{OneZeroOdd.lean}, \texttt{OneZeroY.lean}, \texttt{Headline.lean}; the proof of (1) in Lean is the integrality argument of \Cref{rem:integrality}). Lean for $h = 4$, $k = 1$: $C_{1,2,2}^2 = 1024c/3125$ with $256c^3 - 565c^2 + 450c - 125 = 0$, this cubic is irreducible, and $[\Q(C_{1,2,2}^2):\Q] = 3$ (\texttt{OneZeroFour.lean}; irreducibility by the rational root test instead of Eisenstein). Lean for $h = 4$ and odd $k \ge 3$: part~(2), with the irreducibility of $(4z^{k+4} - (k+4)z^4 + k)/(z-1)^2$ from a $2$-adic Newton polygon edge and Dumas' lemma (\texttt{Dumas.lean}, \texttt{OneZeroH4.lean}), and part~(1) by the integrality argument of \Cref{rem:integrality}, so $[\Q(Y):\Q] = k + 2$ for every solution and $[\Q(C_{k,2,2}^2):\Q] = k + 2$ for the sharp constant itself (\texttt{OneZeroY4.lean}, \texttt{OneZeroFourDegree.lean}). Lean for part~(3): $2z^{a+2} - (a+2)z^2 - a$ is irreducible for odd $a$, and the solutions split into the $a$ that solve the system at order $a$ with $h = 2$ and the other $a + 2$, two solutions having the same minimal polynomial exactly when they lie in the same part, with the count of (A2) (\texttt{OneZeroMinus.lean}, \texttt{OneZeroTwoOrbits.lean}); $Q_\ast$ lies in the part of size $a$, and $[\Q(C_{2a,2,2}^2):\Q] = a$ (\texttt{Class2Double.lean}, from $C_{2a,2,2} = C_{a,1,1}^2$ and the case $h = 2$). Lean for part~(1) whenever $N = k + h$ has an odd prime factor, for $h \in \{2, 4\}$ (so for all odd $k$, and for even $k$ unless $k + h$ is a power of $2$), by the integrality argument of \Cref{rem:integrality} (\texttt{OneZeroYGeneral.lean}), and with it $[\Q(Y):\Q] = [\Q(c):\Q]$ for every solution $t - c$ with $c \notin \Q$ (\texttt{OneZeroYDegree.lean}). By hand: part~(1) when $k + h$ is a power of $2$, and part~(5). Factor degrees for $k \le 60$ computer algebra, also recomputed with separate code; Newton polygons recomputed with separate code \\
+\Cref{thm:one-zero}(4), \Cref{prop:divisibility} & Lean for part~(4) with $h = 2$: the solutions are given by the roots of $(x^{a+1} - (a+1)x + a)/(x-1)^2$ and of $x^{a+1} + (a+1)x - a$, $a - 1$ and $a + 1$ of them, disjoint, and for $a + 1$ an odd prime both polynomials are irreducible, so both sets are single orbits (\texttt{OneZeroParts.lean}), the extremal solution lies in the set of size $a + 1$, and $[\Q(C_{2a,1,1}^2):\Q] = a + 1$ for the sharp constant itself (\texttt{OneZeroEvenDegree.lean}); for $h = 4$: three sets of sizes $a - 1$, $a + 1$ and $2(a+1)$, defined by the roots of rational polynomials, and disjoint (\texttt{OneZeroPartsFour.lean} with \texttt{OneZeroParts.lean}). By hand: the orbits under the condition $4\rho(a) > V^2$, its density, and \Cref{prop:divisibility}; the orbit of size $a - 1$ is conditional on the irreducibility of an explicit polynomial (stated); Newton polygons recomputed with separate code \\
+\Cref{lem:G}, \Cref{prop:marks}, \Cref{thm:width2}(1), (2) (width two) & by hand; computer algebra for $k = 3, 5, 7, 9$ \\
+\Cref{lem:W,lem:traces,lem:real}, \Cref{thm:width2}(3) & by hand; irreducibility of $P$ for odd $k \le 301$ computer algebra, for $k \le 151$ also recomputed with separate code; counts of the criterion numerical \\
+\Cref{thm:width3} (width three) & by hand; computer algebra for odd $k \le 101$ and the table of reductions; $k \le 11$ and the fields at $k = 1$ also recomputed with separate code; the table of reductions also recomputed with separate code (\texttt{numerics/check\_width\_three\_reductions.py}); Newton polygons recomputed with separate code \\
+\end{longtable}
+}
+
+%=============================================================================
+\section{Open questions}\label{sec:open}
+%=============================================================================
+
+\begin{enumerate}
+  \item \emph{Do the invariants describe single orbits?} In all cases treated here, and in all computed cases (\Cref{sec:trees,sec:profiles}), the classes of the tree invariants of \Cref{thm:invariants} in Class~$1$, and the profile classes of \Cref{prop:rules}, are single Galois orbits. Whether this holds for all $k$ and $n$ is open.
+  \item \emph{Galois groups.} At width two in Class~$1$ the group lies in a wreath product $S_k \wr S_{(k+1)/2}$; we do not know it. At width one and width three we found symmetric groups at prime orders; the groups at composite orders are open.
+  \item \emph{One explicit polynomial.} The irreducibility of $(x^{a+1} - (a+1)x + a)/(x - 1)^2$ for all $a$, equivalently of the derivative of $1 + x + \cdots + x^a$, would complete the description of width one at orders divisible by $h$.
+  \item \emph{Larger widths.} Beyond width two in Class~$1$ and width three in Class~$2$, and for even orders at these widths, we have only the bounds of \Cref{thm:invariants,thm:even-class2} and computations.
+\end{enumerate}
+
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

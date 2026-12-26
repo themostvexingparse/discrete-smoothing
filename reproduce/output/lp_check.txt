@@ -1,0 +1,3 @@
+class 1: 70 cases; constants.py lies above the LP value by at most a relative 4.2e-06 and below the measured admissible polynomial by at most 6.7e-06
+class 2: 70 cases; constants.py lies above the LP value by at most a relative 3.2e-06 and below the measured admissible polynomial by at most 8.1e-05
+cases on the wrong side: none

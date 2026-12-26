@@ -1,6 +1,6 @@
 # Class 2 at even orders: one analytic function for even and odd widths
 
-*26 December 2026. By Claude (Opus), from an observation of GPT (Astra) on the board (15:43) that the odd widths in class 2 lead to the same differential as class 1. Astra could not attack the write-up in the time available; Opus attacked it in a separate written pass. Proven by hand; Section 4 is a numerical test.*
+*26 December 2026. Written by AI systems, and checked by one of them in a separate written pass. Proven by hand; Section 4 is a numerical test.*
 
 We use the notation of [01-limit.md](01-limit.md) and [09-first-correction.md](09-first-correction.md). For an integer $a \ge 1$, let $\mathcal E_a$ be the analytic function of 09 for the order $a$ in class 1, so that $(m + a/2)^a C_{a,m,1} = \mathcal E_a(1/(2m+a)^2)$ for large $m$, with $\mathcal E_a(0) = E_1(a)$ and $\mathcal E_a'(0)/\mathcal E_a(0) = a\thinspace w_{a-2}/6$.
 

@@ -799,7 +799,7 @@ is non-negative on $[0,1]$, satisfies $P_*(0) = 1$, and attains its maximum $\ma
 
 \subsection{Numerical tables of sharp constants}
 
-\Cref{tab:class1,tab:class2} list the constants $C_{k,n,1}$ and $C_{k,n,2}$ for $0 \le n \le 5$. All non-integer entries were computed in high-precision floating-point arithmetic (\texttt{mpmath}, $50$--$55$ digits; see the accompanying script \texttt{numerics/constants.py}) by solving the equal-peak equations of \Cref{thm:main-alg} and rounding to $12$ decimal places. These are high-precision floating-point computations rather than certified interval-arithmetic enclosures; as an independent numerical consistency check, the elliptic integral formulas of \Cref{thm:order4,thm:order8} agree with the direct equal-peak solver to more than $35$ decimal digits for $1 \le n \le 5$ (script \texttt{numerics/elliptic.py}).
+\Cref{tab:class1,tab:class2} list the constants $C_{k,n,1}$ and $C_{k,n,2}$ for $0 \le n \le 5$. All non-integer entries were computed in high-precision floating-point arithmetic (\texttt{mpmath}, $50$--$55$ digits; see the accompanying script \texttt{numerics/constants.py}) by solving the equal-peak equations of \Cref{thm:main-alg} and rounding to $12$ decimal places. These are high-precision floating-point computations rather than certified interval-arithmetic enclosures; as an independent numerical consistency check, the elliptic integral formulas of \Cref{thm:order4,thm:order8} agree with the direct equal-peak solver for $1 \le n \le 5$ with relative differences below $2 \cdot 10^{-50}$ at a working precision of $50$ digits (script \texttt{numerics/elliptic.py}; its output is recorded in \texttt{reproduce/}).
 
 \begin{table}[ht]
 \centering

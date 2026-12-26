@@ -68,11 +68,9 @@ def check():
                 gcd, inv, _ = (fmpq_poly(X)**4).xgcd(q)
                 assert gcd == 1
                 print('Y modulo', q, '=', (4*level*inv) % q)
-        elif k % 3 != 1:
-            assert ds == [k+3]
         else:
-            u = (k+2)//3
-            assert ds in ([k+3], [u+1, 2*u])
+            # Note 06 claims irreducibility for every odd k > 1, k = 1 mod 3 included.
+            assert ds == [k+3], (k, ds)
         if k in (7, 13, 19):
             p = {7: 19, 13: 41, 19: 151}[k]
             assert reduction(f, p) == [k+3]

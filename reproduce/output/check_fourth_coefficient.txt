@@ -1,0 +1,9 @@
+seed 1: top coefficients ['3', '5', '2', '2']  eps^4 coefficient 216161/340200  formula 216161/340200  agrees
+seed 2: top coefficients ['1', '2/3', '1', '5/2']  eps^4 coefficient 33569/3061800  formula 33569/3061800  agrees
+seed 3: top coefficients ['2', '3/2', '2', '8/3']  eps^4 coefficient 24397/226800  formula 24397/226800  agrees
+seed 4: top coefficients ['4/3', '1/2', '4', '2']  eps^4 coefficient 8267/291600  formula 8267/291600  agrees
+seed 5: top coefficients ['5/3', '9', '4', '1/2']  eps^4 coefficient 987331/3061800  formula 987331/3061800  agrees
+seed 6: top coefficients ['1/2', '5', '1/2', '8/3']  eps^4 coefficient 231943/5443200  formula 231943/5443200  agrees
+seed 7: top coefficients ['3', '7', '2', '6']  eps^4 coefficient 270281/340200  formula 270281/340200  agrees
+seed 8: top coefficients ['4/3', '7/2', '4', '1']  eps^4 coefficient 166693/2041200  formula 166693/2041200  agrees
+all 8 seeds agree exactly

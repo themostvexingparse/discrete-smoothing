@@ -1,0 +1,149 @@
+⚠ [5768/5803] Built DiscreteSmoothing.Interpolation (6.8s)
+warning: DiscreteSmoothing/Interpolation.lean: imports `Mathlib.Algebra.Polynomial.Roots` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: DiscreteSmoothing/Interpolation.lean: imports `Mathlib.Algebra.Polynomial.Degree.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: DiscreteSmoothing/Interpolation.lean: imports `Mathlib.Algebra.Polynomial.BigOperators` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: DiscreteSmoothing/Interpolation.lean: imports `Mathlib.Algebra.Order.Archimedean.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [5769/5803] Ran DiscreteSmoothing.Interpolation:irArts
+warning: DiscreteSmoothing/Interpolation.lean: imports `Mathlib.Algebra.Polynomial.Roots` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: DiscreteSmoothing/Interpolation.lean: imports `Mathlib.Algebra.Polynomial.Degree.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: DiscreteSmoothing/Interpolation.lean: imports `Mathlib.Algebra.Polynomial.BigOperators` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: DiscreteSmoothing/Interpolation.lean: imports `Mathlib.Algebra.Order.Archimedean.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [5770/5803] Built SmoothingCore.OrderedField (7.6s)
+✔ [5772/5803] Built SmoothingCore.ZolotarevAlg (1.5s)
+✔ [5774/5803] Built SmoothingCore.Lagrange (1.6s)
+✔ [5776/5803] Built SmoothingCore.PolyAlg (1.3s)
+✔ [5778/5803] Built SmoothingCore.Recurrence (5.1s)
+ℹ [5780/5803] Built SmoothingCore.VerifyAll (546ms)
+info: SmoothingCore/VerifyAll.lean:16:0: 'SmoothingCore.fofNat_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SmoothingCore/VerifyAll.lean:17:0: 'SmoothingCore.sumRange_eq_zero_of_nonpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SmoothingCore/VerifyAll.lean:18:0: 'SmoothingCore.Poly.deriv_mul' depends on axioms: [propext, Quot.sound]
+info: SmoothingCore/VerifyAll.lean:19:0: 'SmoothingCore.Poly.deriv_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SmoothingCore/VerifyAll.lean:20:0: 'SmoothingCore.Poly.deriv_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SmoothingCore/VerifyAll.lean:21:0: 'SmoothingCore.Poly.divMod_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SmoothingCore/VerifyAll.lean:22:0: 'SmoothingCore.Poly.divMod_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SmoothingCore/VerifyAll.lean:23:0: 'SmoothingCore.Poly.factor_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SmoothingCore/VerifyAll.lean:24:0: 'SmoothingCore.Poly.eq_zero_of_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SmoothingCore/VerifyAll.lean:25:0: 'SmoothingCore.Poly.double_root_divides' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SmoothingCore/VerifyAll.lean:28:0: 'SmoothingCore.lagrange_interp_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SmoothingCore/VerifyAll.lean:29:0: 'SmoothingCore.lagrangeWeight_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SmoothingCore/VerifyAll.lean:30:0: 'SmoothingCore.equioscillation_uniqueness' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SmoothingCore/VerifyAll.lean:31:0: 'SmoothingCore.class1_sharp_bound_and_uniqueness' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SmoothingCore/VerifyAll.lean:32:0: 'SmoothingCore.class2_sharp_bound_and_uniqueness' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SmoothingCore/VerifyAll.lean:35:0: 'SmoothingCore.chebT_hasDeg' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SmoothingCore/VerifyAll.lean:36:0: 'SmoothingCore.chebT_repr_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SmoothingCore/VerifyAll.lean:37:0: 'SmoothingCore.chebT_repr_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SmoothingCore/VerifyAll.lean:38:0: 'SmoothingCore.chebT_eval_zero_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SmoothingCore/VerifyAll.lean:39:0: 'SmoothingCore.deriv_F_e0' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SmoothingCore/VerifyAll.lean:40:0: 'SmoothingCore.deriv_F_e1' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SmoothingCore/VerifyAll.lean:41:0: 'SmoothingCore.D_e0_hasDeg' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SmoothingCore/VerifyAll.lean:42:0: 'SmoothingCore.D_e1_hasDeg' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SmoothingCore/VerifyAll.lean:43:0: 'SmoothingCore.deriv_remainder_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SmoothingCore/VerifyAll.lean:44:0: 'SmoothingCore.S_eq_zero_iff_R_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SmoothingCore/VerifyAll.lean:45:0: 'SmoothingCore.degLe_S' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SmoothingCore/VerifyAll.lean:46:0: 'SmoothingCore.double_roots_prod_divides' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SmoothingCore/VerifyAll.lean:47:0: 'SmoothingCore.root_recovery_class1' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SmoothingCore/VerifyAll.lean:48:0: 'SmoothingCore.root_recovery_class2' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SmoothingCore/VerifyAll.lean:51:0: 'SmoothingCore.ode_iff_const_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SmoothingCore/VerifyAll.lean:52:0: 'SmoothingCore.deriv_prod_coeff' depends on axioms: [propext, Quot.sound]
+info: SmoothingCore/VerifyAll.lean:53:0: 'SmoothingCore.ode_lhs_coeff_desc' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SmoothingCore/VerifyAll.lean:54:0: 'SmoothingCore.ode_iff_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SmoothingCore/VerifyAll.lean:55:0: 'SmoothingCore.level_from_vk' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SmoothingCore/VerifyAll.lean:56:0: 'SmoothingCore.vk_neg_of_level_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SmoothingCore/VerifyAll.lean:57:0: 'SmoothingCore.V_eval_one_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SmoothingCore/VerifyAll.lean:60:0: 'SmoothingCore.zolotarev_double_zero_taylor' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SmoothingCore/VerifyAll.lean:61:0: 'SmoothingCore.zolotarev_quadruple_zero_taylor' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SmoothingCore/VerifyAll.lean:62:0: 'SmoothingCore.zolotarev_distance_identities' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SmoothingCore/VerifyAll.lean:63:0: 'SmoothingCore.zolotarev_modulus_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [5782/5803] Built SmoothingCore (488ms)
+⚠ [5785/5803] Built DiscreteSmoothing.Chebyshev (18s)
+warning: DiscreteSmoothing/Chebyshev.lean: imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Orthogonality` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: DiscreteSmoothing/Chebyshev.lean: imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: DiscreteSmoothing/Chebyshev.lean: imports `Mathlib.RingTheory.Polynomial.Chebyshev` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: DiscreteSmoothing/Chebyshev.lean:316:2: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+⚠ [5786/5803] Ran DiscreteSmoothing.Chebyshev:irArts
+warning: DiscreteSmoothing/Chebyshev.lean: imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Orthogonality` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: DiscreteSmoothing/Chebyshev.lean: imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: DiscreteSmoothing/Chebyshev.lean: imports `Mathlib.RingTheory.Polynomial.Chebyshev` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [5787/5803] Built DiscreteSmoothing.Fourier (17s)
+warning: DiscreteSmoothing/Fourier.lean: imports `Mathlib.Analysis.Normed.Lp.lpSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: DiscreteSmoothing/Fourier.lean: imports `Mathlib.Analysis.SpecialFunctions.Integrals.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: DiscreteSmoothing/Fourier.lean: imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [5788/5803] Ran DiscreteSmoothing.Fourier:irArts
+warning: DiscreteSmoothing/Fourier.lean: imports `Mathlib.Analysis.Normed.Lp.lpSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: DiscreteSmoothing/Fourier.lean: imports `Mathlib.Analysis.SpecialFunctions.Integrals.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: DiscreteSmoothing/Fourier.lean: imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [5789/5803] Built DiscreteSmoothing.Minimax (33s)
+warning: DiscreteSmoothing/Minimax.lean: imports `Mathlib.Analysis.Calculus.LocalExtr.Rolle` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: DiscreteSmoothing/Minimax.lean: imports `Mathlib.Analysis.Calculus.Deriv.Polynomial` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: DiscreteSmoothing/Minimax.lean: imports `Mathlib.Topology.Order.IntermediateValue` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: DiscreteSmoothing/Minimax.lean: imports `Mathlib.Topology.MetricSpace.ProperSpace.Real` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [5790/5803] Ran DiscreteSmoothing.Minimax:irArts
+warning: DiscreteSmoothing/Minimax.lean: imports `Mathlib.Analysis.Calculus.LocalExtr.Rolle` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: DiscreteSmoothing/Minimax.lean: imports `Mathlib.Analysis.Calculus.Deriv.Polynomial` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: DiscreteSmoothing/Minimax.lean: imports `Mathlib.Topology.Order.IntermediateValue` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: DiscreteSmoothing/Minimax.lean: imports `Mathlib.Topology.MetricSpace.ProperSpace.Real` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [5791/5803] Built DiscreteSmoothing.Recipe (15s)
+warning: DiscreteSmoothing/Recipe.lean: imports `Mathlib.Algebra.Polynomial.Div` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: DiscreteSmoothing/Recipe.lean: imports `Mathlib.Algebra.Polynomial.FieldDivision` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: DiscreteSmoothing/Recipe.lean:81:61: Variable name `hm` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hm
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: DiscreteSmoothing/Recipe.lean:465:8: Variable name `m` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _m
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [5792/5803] Ran DiscreteSmoothing.Recipe:irArts
+warning: DiscreteSmoothing/Recipe.lean: imports `Mathlib.Algebra.Polynomial.Div` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: DiscreteSmoothing/Recipe.lean: imports `Mathlib.Algebra.Polynomial.FieldDivision` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [5793/5803] Built DiscreteSmoothing.Main (8.1s)
+warning: DiscreteSmoothing/Main.lean: imports `Mathlib.Analysis.Normed.Lp.lpSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: DiscreteSmoothing/Main.lean: imports `Mathlib.Algebra.Polynomial.Derivative` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: DiscreteSmoothing/Main.lean: imports `Mathlib.Algebra.Polynomial.Div` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: DiscreteSmoothing/Main.lean: imports `Mathlib.Algebra.Polynomial.FieldDivision` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: DiscreteSmoothing/Main.lean: imports `Mathlib.RingTheory.Polynomial.Chebyshev` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: DiscreteSmoothing/Main.lean: imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: DiscreteSmoothing/Main.lean: imports `Mathlib.Analysis.SpecialFunctions.Sqrt` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: DiscreteSmoothing/Main.lean: imports `Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [5794/5803] Ran DiscreteSmoothing.Main:irArts
+warning: DiscreteSmoothing/Main.lean: imports `Mathlib.Analysis.Normed.Lp.lpSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: DiscreteSmoothing/Main.lean: imports `Mathlib.Algebra.Polynomial.Derivative` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: DiscreteSmoothing/Main.lean: imports `Mathlib.Algebra.Polynomial.Div` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: DiscreteSmoothing/Main.lean: imports `Mathlib.Algebra.Polynomial.FieldDivision` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: DiscreteSmoothing/Main.lean: imports `Mathlib.RingTheory.Polynomial.Chebyshev` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: DiscreteSmoothing/Main.lean: imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: DiscreteSmoothing/Main.lean: imports `Mathlib.Analysis.SpecialFunctions.Sqrt` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: DiscreteSmoothing/Main.lean: imports `Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [5795/5803] Built DiscreteSmoothing.Verify (3.0s)
+info: DiscreteSmoothing/Verify.lean:11:0: 'DiscreteSmoothing.fwdDiffPow_conv_square_summable' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DiscreteSmoothing/Verify.lean:12:0: 'DiscreteSmoothing.smoothingRatio_set_nonempty_and_bddAbove' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DiscreteSmoothing/Verify.lean:13:0: 'DiscreteSmoothing.main_smoothing_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DiscreteSmoothing/Verify.lean:14:0: 'DiscreteSmoothing.smoothingRatio_sInf_eq_optimalConstant' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DiscreteSmoothing/Verify.lean:15:0: 'DiscreteSmoothing.class1_recurrence_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5797/5803] Built DiscreteSmoothing.Faithful (4.4s)
+info: DiscreteSmoothing/Faithful.lean:405:0: 'DiscreteSmoothing.answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DiscreteSmoothing/Faithful.lean:406:0: 'DiscreteSmoothing.complex_iff_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DiscreteSmoothing/Faithful.lean:407:0: 'DiscreteSmoothing.class2_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DiscreteSmoothing/Faithful.lean:408:0: 'DiscreteSmoothing.conv_eq_tsum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DiscreteSmoothing/Faithful.lean:409:0: 'DiscreteSmoothing.smoothingRatio_eq_sSup_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DiscreteSmoothing/Faithful.lean:410:0: 'DiscreteSmoothing.division' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DiscreteSmoothing/Faithful.lean:411:0: 'DiscreteSmoothing.remainder_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DiscreteSmoothing/Faithful.lean:412:0: 'DiscreteSmoothing.recurrence_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5799/5803] Built DiscreteSmoothing.Ruleset (5.1s)
+info: DiscreteSmoothing/Ruleset.lean:191:0: 'DiscreteSmoothing.equations_written_out' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DiscreteSmoothing/Ruleset.lean:192:0: 'DiscreteSmoothing.ruleset' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DiscreteSmoothing/Ruleset.lean:193:0: 'DiscreteSmoothing.ruleset_class1' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DiscreteSmoothing/Ruleset.lean:194:0: 'DiscreteSmoothing.ruleset_class2_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DiscreteSmoothing/Ruleset.lean:195:0: 'DiscreteSmoothing.ruleset_class2_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DiscreteSmoothing/Ruleset.lean:196:0: 'DiscreteSmoothing.without_unknown' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [5801/5803] Built DiscreteSmoothing (2.9s)
+Build completed successfully (5803 jobs).

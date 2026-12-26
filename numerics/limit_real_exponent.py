@@ -3,8 +3,9 @@
 For width n, P of degree n with P(0) = 1 and all n + 1 peaks of t^(a/2) |P(t)| on [0, 1] equal
 (Newton on the zeros of P, double precision). Then (n + a/2)^a 2^a max t^(a/2)|P| decreases to
 E_1(a) (Theorem A), and Richardson extrapolation in (n + a/2)^(-2) over n = 10, 20, 40, 80
-accelerates it. That the error has an expansion in powers of (n + a/2)^(-2) is NOT proven; the
-extrapolated values are guesses that agree with the limit equations for a = 2, 3, 4, 5.
+accelerates it. For integer a (class 1) the expansion in powers of (n + a/2)^(-2) is proven in
+open-questions/09-first-correction.md; for other exponents a it is NOT proven, and the extrapolated
+values for those a are guesses. For a = 2, 3, 4, 5 they agree with the limit equations.
 For half-integer a this gives the class 2 limits for odd k: lim n^k C(k, n, 2) = 2^k E_1(k/2)^2.
 
     python numerics/limit_real_exponent.py      (about 2 seconds)

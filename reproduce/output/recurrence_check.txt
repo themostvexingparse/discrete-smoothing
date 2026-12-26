@@ -1,0 +1,22 @@
+k=5 n= 1: C = 3.1235047952006239054  root rule True  residual 4.28e-50  relative difference to constants.py 8.56e-51
+k=5 n= 2: C = 0.73373043774921328045  root rule True  residual 1.54e-50  relative difference to constants.py 1.38e-49
+k=5 n= 3: C = 0.24643220811610519223  root rule True  residual 5.6e-50  relative difference to constants.py 1.22e-48
+k=5 n= 4: C = 0.10187822428518909801  root rule True  residual 8.75e-50  relative difference to constants.py 3.44e-48
+k=5 n= 5: C = 0.048373510618641940261  root rule True  residual 6.41e-50  relative difference to constants.py 4.23e-48
+k=5 n= 6: C = 0.025377782934014062763  root rule True  residual 1.39e-49  relative difference to constants.py 1.4e-47
+k=5 n= 7: C = 0.014359239146093288009  root rule True  residual 4.15e-49  relative difference to constants.py 7.89e-47
+k=5 n= 8: C = 0.0086221285709210775464  root rule True  residual 9.79e-50  relative difference to constants.py 3.95e-47
+k=5 n= 9: C = 0.0054318297857700972811  root rule True  residual 2.95e-49  relative difference to constants.py 2.78e-46
+k=5 n=10: C = 0.0035603280240002738135  root rule True  residual 4.0e-49  relative difference to constants.py 9.4e-46
+k=6 n= 1: C = 5.3135947204879638532  root rule True  residual 2.14e-50  relative difference to constants.py 1.81e-50
+k=6 n= 2: C = 1.0841919104696247266  root rule True  residual 4.28e-50  relative difference to constants.py 3.11e-49
+k=6 n= 3: C = 0.32169973092061283344  root rule True  residual 2.14e-50  relative difference to constants.py 1.7e-49
+k=6 n= 4: C = 0.11908804967901331873  root rule True  residual 1.04e-49  relative difference to constants.py 1.31e-47
+k=6 n= 5: C = 0.051186545314520807071  root rule True  residual 1.2e-49  relative difference to constants.py 3.39e-47
+k=6 n= 6: C = 0.024527525344569940486  root rule True  residual 3.12e-49  relative difference to constants.py 1.61e-46
+k=6 n= 7: C = 0.012771356136877126008  root rule True  residual 2.38e-49  relative difference to constants.py 1.79e-46
+k=6 n= 8: C = 0.0071020768684689719347  root rule True  residual 1.6e-49  relative difference to constants.py 2.1e-46
+k=6 n= 9: C = 0.0041663124204399754262  root rule True  residual 1.4e-48  relative difference to constants.py 3.63e-45
+k=6 n=10: C = 0.0025549749103466729559  root rule True  residual 1.76e-48  relative difference to constants.py 9.95e-45
+largest relative difference: 9.95e-45
+k=5 n=10 from a start rounded by 10^-3: residual 8.3e-50, root rule False, C = 0.0432762298983 against 0.003560328024

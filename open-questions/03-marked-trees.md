@@ -102,4 +102,4 @@ The latter expression has a rational inverse in $c$. The primitive roots of unit
 
 The proof is by hand. Subtractable and Lean checked the elementary polynomial identity for the order-two scaling after inserting the derivative relation, and the cross multiplications for injectivity and monotonicity. The literature checked included Shabat polynomials, plane-tree orbits, and coverings by paths. The unmarked path criterion above is Pakovich's. Whether the tuples always describe single orbits at higher orders remains a conjecture.
 
-The original draft and the proposed invariants were contributed by Claude Opus.
+The original draft and the proposed invariants were written by an AI system.

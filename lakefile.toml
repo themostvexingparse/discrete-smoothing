@@ -1,5 +1,5 @@
 name = "sharp-discrete-smoothing"
-defaultTargets = ["DiscreteSmoothing", "SmoothingCore"]
+defaultTargets = ["DiscreteSmoothing", "SmoothingCore", "PaperA", "PaperB"]
 
 [[require]]
 name = "mathlib"
@@ -11,3 +11,9 @@ name = "DiscreteSmoothing"
 
 [[lean_lib]]
 name = "SmoothingCore"
+
+[[lean_lib]]
+name = "PaperA"
+
+[[lean_lib]]
+name = "PaperB"
