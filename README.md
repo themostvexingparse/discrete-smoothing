@@ -2,9 +2,11 @@
 
 Take a sequence of numbers, replace every entry by a weighted average of its neighbours, and ask how rough the result can still be. Which weights smooth best?
 
-For a kernel $u$ supported on $\{-n,\dots,n\}$, symmetric and with sum 1, roughness of order $k$ is measured by
+For a kernel $u$ supported on the integers from $-n$ to $n$, symmetric and with sum 1, roughness of order $k$ is measured by
 
-$$\sup_{0\ne f\in\ell^2(\mathbb Z)}\frac{\lVert\nabla^k(u*f)\rVert_2}{\lVert f\rVert_2},\qquad (\nabla g)(j)=g(j+1)-g(j).$$
+```math
+\sup_{0\ne f\in\ell^2(\mathbb Z)}\frac{\lVert\nabla^k(u*f)\rVert_2}{\lVert f\rVert_2},\qquad (\nabla g)(j)=g(j+1)-g(j).
+```
 
 The smallest possible value, over all such kernels, is the sharp constant $C_{k,n,1}$. If the Fourier transform of $u$ also has to be non-negative, it is $C_{k,n,2}$. Kravitz and Steinerberger, Richardson, and Gaitán, Garzón and Madrid ([arXiv:2604.25074](https://arxiv.org/abs/2604.25074)) found these constants for some orders, and the last paper asks for the others.
 
@@ -14,7 +16,17 @@ This repository contains an exact algebraic description of the constant and of t
 
 Put $(m,h,e)=(n,2,0)$ for the first class and $(\lfloor n/2\rfloor,4,n\bmod2)$ for the second. For a monic polynomial $Q$ of degree $m\ge1$ let
 
-$$F=t^k(t-1)^{2e}Q^h,\qquad D=\begin{cases}kQ+htQ' & e=0\\ ((k+2)t-k)Q+ht(t-1)Q' & e=1\end{cases}$$
+```math
+F=t^k(t-1)^{2e}Q^h
+```
+
+```math
+D=kQ+htQ'\quad\text{if } e=0
+```
+
+```math
+D=\bigl((k+2)t-k\bigr)Q+ht(t-1)Q'\quad\text{if } e=1
+```
 
 and divide with remainder: $F=D^2H+R$. Then $D$ divides $R'$.
 
@@ -23,9 +35,11 @@ and divide with remainder: $F=D^2H+R$. Then $D$ divides $R'$.
 
 **Theorem.** Exactly one $Q$ satisfies the equations and the rule. For it, $R$ is a positive constant $L$, and
 
-$$C_{k,n,j}=\frac{2^k\sqrt L}{|Q(0)|^{h/2}}.$$
+```math
+C_{k,n,j}=\frac{2^k\sqrt L}{\lvert Q(0)\rvert^{h/2}}.
+```
 
-Exactly one kernel attains the constant. It belongs to the polynomial $(1-t)^e\,(Q(t)/Q(0))^{h/2}$ with $t=(1-\cos\xi)/2$.
+Exactly one kernel attains the constant. It belongs to the polynomial $(1-t)^e(Q(t)/Q(0))^{h/2}$ with $t=(1-\cos\xi)/2$.
 
 For the first class the equations reduce to $k-1$ equations in $k-1$ unknowns, however large $n$ is. The case $m=0$ is elementary and included in the Lean theorem.
 
