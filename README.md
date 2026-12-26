@@ -100,6 +100,15 @@ Some values, rounded to 12 places (`numerics/constants.py` computes them):
 
 The statements are in [`DiscreteSmoothing/Main.lean`](DiscreteSmoothing/Main.lean), with the definitions written out from the paper that asks the question. [`DiscreteSmoothing/Faithful.lean`](DiscreteSmoothing/Faithful.lean) proves that they agree with Mathlib's norm of $\ell^2(\mathbb Z)$, the full convolution over the integers and the recursion for the differences, and states the answer once more in the words of the problem (`answer`). There is no `sorry`, and `DiscreteSmoothing/Verify.lean` prints the axioms used: `propext`, `Classical.choice` and `Quot.sound`, the standard ones.
 
+## Notes on the open questions
+
+The paper ends with open questions. The folder `open-questions/` has what has been found since. These notes are proven by hand and not in Lean.
+
+| Note | What it proves | What stays open |
+|---|---|---|
+| [The limit for wide kernels](open-questions/01-limit.md) | $n^kC_{k,n,j}$ converges for every order and both classes. The limit is the sharp constant of an extremal problem for entire functions, with one unique solution. | a closed formula from order 5 on, and how fast it converges |
+| [Marked trees and rational factors](open-questions/03-marked-trees.md) | How the equations of the first class split into rational factors, with all factors and Galois groups for order 2. | whether these factors split further for higher orders |
+
 ## State of this work
 
 The results, the proofs and the text were produced with the help of AI systems. The solution was worked out with **Subtractable**, a proof engine in development, which proved key algebraic identities and special cases along the way (see `certificates/`). **Lean has checked the main theorem, but no specialist has reviewed the work yet.** The methods build on known theory (weighted Chebyshev polynomials, Pell–Abel equations, Zolotarev polynomials). The paper says which parts we did not find in the literature, which is no proof that they are new.
@@ -113,6 +122,7 @@ The results, the proofs and the text were produced with the help of AI systems. 
 | `certificates/` | special cases, also proven with Subtractable, a proof engine in development |
 | `numerics/` | the constants in high precision, and the comparison with the elliptic formulas |
 | `paper/` | the paper as [PDF](paper/main.pdf) and in LaTeX |
+| `open-questions/` | notes on the open questions of the paper |
 
 ## Checking it
 
