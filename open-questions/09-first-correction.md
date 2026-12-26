@@ -240,3 +240,5 @@ The same scheme gives every further coefficient. For the fourth we ran it with r
 ```
 
 For $k = 2$ this is $127x^8/18900$ with $x^2 = \pi^2\varepsilon/4$, the next term of $\log(\tan x/x)$; a fit of the finite constants agrees to a relative $2\cdot10^{-4}$, $6\cdot10^{-5}$, $4\cdot10^{-5}$ for $k = 5, 6, 7$. This term rests on computer algebra and rational reconstruction, not on a computation by hand.
+
+An observation we cannot explain: in all four coefficients, the terms containing only $w = w_{k-2}$ are exactly those of $\frac k2\log(\tan x/x)$ with $x^2 = w\thinspace\varepsilon$ (for $k = 2$ this is the whole expansion).
