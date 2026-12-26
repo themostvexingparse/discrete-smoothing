@@ -23,7 +23,7 @@ It too factors over the invariant subsets below, counting any repetitions. For t
 
 ## Reading the tree
 
-Since $F'=t^{k-1}QD$, all finite critical values of $\Phi$ lie in $\{0,1\}$. The [plane-tree correspondence of Shabat, as in Lando and Zvonkin, §2.2](https://www-users.cse.umn.edu/~reiner/Classes/Math8680Fall2014Papers/LandoZvonkin.pdf), identifies the cover with the plane tree $\Phi^{-1}([0,1])$. Black vertices lie over 0 and white ones over 1. A vertex has valency equal to its local degree. The black center at $t=0$ has valency $k$. There are $n$ other black vertices and $n$ white vertices of valency two, and $k$ white leaves. The point $t=1$ is one of those leaves. The center remains marked for $k=1,2$, when the tree is a path.
+Since $F'=t^{k-1}QD$, all finite critical values of $\Phi$ lie in $\lbrace 0,1\rbrace$. The [plane-tree correspondence of Shabat, as in Lando and Zvonkin, §2.2](https://doi.org/10.1007/978-3-540-38361-1), identifies the cover with the plane tree $\Phi^{-1}([0,1])$. Black vertices lie over 0 and white ones over 1. A vertex has valency equal to its local degree. The black center at $t=0$ has valency $k$. There are $n$ other black vertices and $n$ white vertices of valency two, and $k$ white leaves. The point $t=1$ is one of those leaves. The center remains marked for $k=1,2$, when the tree is a path.
 
 Starting with the arm ending at the marked leaf, read the arms in counterclockwise order. Their lengths are
 

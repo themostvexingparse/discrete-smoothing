@@ -13,7 +13,7 @@ hold. The start comes from the finite problem at width n = 8. Then E_1(k) = k sq
 
 This is a numerical method without certified error bounds. The answers were compared with
 independent values: the finite problem extrapolated from n = 80, the elliptic formula of
-Corollary 2.7 of the paper (k = 4), and Remark 1.8 of Gaitan-Garzon-Madrid (k = 3).
+Corollary 2.5 of the paper (k = 4), and Remark 1.8 of Gaitan-Garzon-Madrid (k = 3).
 
     python numerics/limit_constants.py            k = 1..10, 25 digits
     python numerics/limit_constants.py k digits   one value
