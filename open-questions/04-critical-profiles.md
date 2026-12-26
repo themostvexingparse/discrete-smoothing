@@ -79,7 +79,7 @@ For $a=1$ the degree is one. When $e=0$, $U$ is exactly the class 1 solution set
 
 ## Order four in class 2
 
-For $k=4$ put $b=n+2$. The orbits in $U$ correspond to the odd divisors $s$ of $b$ with $s<b$. The orbit for $s$ has size $\varphi(2b/s)/2$ and splitting group $(\mathbb Z/(2b/s))^\times/\lbrace \pm1\rbrace $. On this subset $Y$ separates the solutions. In particular the squared sharp constant has the degree and group for $s=1$.
+For $k=4$ put $b=n+2$. The orbits in $U$ correspond to the odd divisors $s$ of $b$ with $s<b$. The orbit for $s$ has size $\varphi(2b/s)/2$ and splitting group $(\mathbb Z/(2b/s))^\times/\lbrace \pm1\rbrace$. On this subset $Y$ separates the solutions. In particular the squared sharp constant has the degree and group for $s=1$.
 
 To see this, choose the sign of $P$ so that all the critical points counted by $D$ map to 1. For $e=0$ the normalization already has this sign. The polynomial $P$ has all finite ramification simple over 0 and 1, hence its tree is a path. Equivalently it is an affine change of the Chebyshev polynomial with the target scaled to $[0,1]$ by the plane-tree correspondence. The point $t=1$ is an endpoint over $1-e$ and $t=0$ is a bivalent vertex over 0. By reflecting the source path to put the chosen endpoint at 1 we get
 
