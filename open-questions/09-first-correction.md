@@ -204,3 +204,33 @@ c_2 = \frac{\mathcal E''(0)}{2\mathcal E(0)} = \frac{k^2w^2}{36} - \frac{k\thins
 ```
 
 *Test.* The proposition gives $c_2 = 0.8117424253 = \pi^4/120$, then $12.9022315$, $76.5326790$, $291.949471$, $859.632546$, $2130.591239$ for $k = 2, \dots, 7$. A least-squares fit of the finite constants for $30 \le n \le 160$ (independent of the proof) gives 0.8117486, 12.902227, 76.53268, 291.94948, 859.632578, 2130.591401. An earlier numerical route through the poles of $\ddot\theta\sqrt{W}$ (`numerics/second_order_correction.py`, reliable only for small orders, here up to 5) gives the same values to 10 digits; fitting it over random polynomials $W$ is how the formula was found.
+
+## 9. The third coefficient, through the inverse function
+
+The proofs of Sections 5 and 8 become a single mechanism if one inverts the phase. Let $Z(\vartheta, \varepsilon)$ be the inverse of $z \mapsto \Theta_{\varepsilon, w(\varepsilon)}(z)$ near the positive axis, so that $Z(\Theta(z, \varepsilon), \varepsilon) = z$.
+
+**Lemma 4.** For each $m \ge 1$ the function $R_m(z) = \partial_\varepsilon^m Z(\theta(z), 0)$ is an odd polynomial in $z$.
+
+*Proof.* Near a root $\alpha(\varepsilon)$, $\Theta = \Theta(\alpha(\varepsilon)) + G_\varepsilon(\rho)$ with $\rho = \sqrt{z - \alpha(\varepsilon)}$, $G_\varepsilon$ odd, $G_\varepsilon'(0) \ne 0$, and $\Theta(\alpha(\varepsilon))$ independent of $\varepsilon$ (it is fixed by the equations). Inverting, $\rho$ is an odd analytic function of $\vartheta - \Theta(\alpha)$ and $\varepsilon$, so $Z = \alpha(\varepsilon) + \rho^2$ is analytic in $(\vartheta, \varepsilon)$ and even in $\vartheta - \Theta(\alpha)$. Hence $\partial_\varepsilon^mZ$ is an even analytic function of $\vartheta - \Theta(\alpha)$, and composed with $\theta(z)$, which is $\Theta(\alpha)$ plus an odd function of $\sqrt{z - \alpha}$, it is analytic in $z$ near $\alpha$. It is single-valued for the same reason, analytic at 0 because $Z = (\mathcal E(\varepsilon)\vartheta)^{1/k}(1 + \cdots)$ there and $\vartheta = \theta(z)$ is $z^k/E_1(k)$ times an even unit, grows like a power at infinity, and is odd because $\theta(-z) = (-1)^k\theta(z)$. $\square$
+
+By the Lagrange-Bürmann formula, with $\theta_m = \partial_\varepsilon^m\Theta$ at $\varepsilon = 0$ and $D = \frac{1}{\theta'}\frac{d}{dz}$,
+
+```math
+R_1 = -\frac{\theta_1}{\theta'}, \qquad R_2 = -\frac{1}{\theta'}\Big(\theta_2 - \Big(\frac{\theta_1^2}{\theta'}\Big)'\Big), \qquad R_3 = -\frac{1}{\theta'}\Big(\theta_3 - 3\Big(\frac{\theta_1\theta_2}{\theta'}\Big)' + \Big(\frac{1}{\theta'}\Big(\frac{\theta_1^3}{\theta'}\Big)'\Big)'\Big).
+```
+
+(Sections 5 and 8 are the statements that $R_1 = (w_{k-2}z - z^3)/6$ and that $R_2$ is a polynomial.) Near $z = 0$, $\log Z = \frac1k\log\mathcal E(\varepsilon) + \frac1k\log\vartheta + O(\vartheta^{2/k})$, so with $r_m = [z^1]R_m$ and $L_m = (\log\mathcal E)^{(m)}(0)$,
+
+```math
+L_1 = k\thinspace r_1, \qquad L_2 = k\thinspace(r_2 - r_1^2), \qquad L_3 = k\thinspace(r_3 - 3r_1r_2 + 2r_1^3).
+```
+
+The coefficients $r_m$ can be read off at infinity, where $\theta_m'$ is the $m$-th $\varepsilon$-derivative of $z^{k-1}W_\varepsilon(z^2)^{-1/2}(1 - \varepsilon z^2)^{-1/2}$ and only the top coefficients of $W$ and of the $W_j = w^{(j)}(0)$ enter. The leading coefficients of $W_1$ are $\frac23(w^2 - w')$ and $ww' - w''$ (from Section 7), and that of $W_2$ comes out of the second-order matching. Carrying out this expansion by computer algebra (`numerics/log_coefficients.py`; the algebra is mechanical, but we did not do it by hand) gives, with $w = w_{k-2}$, $w' = w_{k-3}$, $w'' = w_{k-4}$ (zero when the index is negative),
+
+```math
+\log\Big(\big(n+\tfrac k2\big)^kC_{k,n,1}\Big) = \log E_1(k) + \frac{k\thinspace w}{6}\varepsilon + \frac{k\thinspace(7w^2 + 2w')}{180}\varepsilon^2 + \frac{k\thinspace(62w^3 + 67ww' + 6w'')}{5670}\varepsilon^3 + O(\varepsilon^4), \qquad \varepsilon = (2n+k)^{-2}.
+```
+
+The first two terms are those of Sections 5 and 8. For $k = 2$ the right side is $\log\pi + \log(\tan x/x)$ with $x^2 = \pi^2\varepsilon/4$, whose expansion $x^2/3 + 7x^4/90 + 62x^6/2835$ agrees term by term. A least-squares fit of the finite constants for $30 \le n \le 200$, independent of all this, agrees with the third coefficient to a relative $1.4\cdot10^{-3}$, $2\cdot10^{-5}$, $5\cdot10^{-8}$, $2\cdot10^{-6}$ for $k = 3, 4, 5, 6$.
+
+The same scheme gives every further coefficient; we have not computed them.
