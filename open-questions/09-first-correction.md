@@ -233,4 +233,10 @@ The coefficients $r_m$ can be read off at infinity, where $\theta_m'$ is the $m$
 
 The first two terms are those of Sections 5 and 8. For $k = 2$ the right side is $\log\pi + \log(\tan x/x)$ with $x^2 = \pi^2\varepsilon/4$, whose expansion $x^2/3 + 7x^4/90 + 62x^6/2835$ agrees term by term. A least-squares fit of the finite constants for $30 \le n \le 200$, independent of all this, agrees with the third coefficient to a relative $1.4\cdot10^{-3}$, $2\cdot10^{-5}$, $5\cdot10^{-8}$, $2\cdot10^{-6}$ for $k = 3, 4, 5, 6$.
 
-The same scheme gives every further coefficient; we have not computed them.
+The same scheme gives every further coefficient. For the fourth we ran it with random rational values of the top coefficients (`numerics/log_coefficients_general.py`) and reconstructed the rational coefficients from five runs; three further runs agree exactly. With $w''' = w_{k-5}$, the coefficient of $\varepsilon^4$ in the expansion above is
+
+```math
+\frac{k}{340200}\big(1143\thinspace w^4 + 2404\thinspace w^2w' + 446\thinspace w'^2 + 696\thinspace ww'' + 36\thinspace w'''\big).
+```
+
+For $k = 2$ this is $127x^8/18900$ with $x^2 = \pi^2\varepsilon/4$, the next term of $\log(\tan x/x)$; a fit of the finite constants agrees to a relative $2\cdot10^{-4}$, $6\cdot10^{-5}$, $4\cdot10^{-5}$ for $k = 5, 6, 7$. This term rests on computer algebra and rational reconstruction, not on a computation by hand.
