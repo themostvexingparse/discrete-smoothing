@@ -99,7 +99,7 @@ The statements are in [`DiscreteSmoothing/Main.lean`](DiscreteSmoothing/Main.lea
 
 ## State of this work
 
-The results, the proofs and the text were produced with the help of AI systems. **Lean has checked the main theorem, but no specialist has reviewed the work yet.** The methods build on known theory (weighted Chebyshev polynomials, Pell–Abel equations, Zolotarev polynomials). The paper says which parts we did not find in the literature, which is no proof that they are new.
+The results, the proofs and the text were produced with the help of AI systems. The solution was worked out with **Subtractable**, a proof engine in development, which proved key algebraic identities and special cases along the way (see `certificates/`). **Lean has checked the main theorem, but no specialist has reviewed the work yet.** The methods build on known theory (weighted Chebyshev polynomials, Pell–Abel equations, Zolotarev polynomials). The paper says which parts we did not find in the literature, which is no proof that they are new.
 
 ## Contents
 
