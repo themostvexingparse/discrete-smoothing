@@ -73,7 +73,7 @@ The $i = 0$ term is $2s\thinspace w_0\thinspace d_s$, so for any $w$ this recurr
 
 **Theorem E (bounds by Bessel functions).** Let $A(a) = 2^a\Gamma(a+\tfrac12)/\sqrt\pi$ and let $B(a)$ be the height of the first positive peak of $2^{a-1/2}\Gamma(a+\tfrac12)\sqrt{x}\thinspace J_{a-1/2}(x)$. Then $A(a) < E_1(a) \le B(a)$ for $a > 1$, $E_1(1) = 1$, and $B(a) \le E_1(a) \le A(a)$ for $0 < a < 1$. In particular $E_1(a)^{1/a}/a \to 2/e$.
 
-For integer $k$, $A(k) = (2k-1)!!$: so $E_1(k) > 1, 3, 15, 105, 945, \ldots$ for $k = 1, \ldots$ (with equality only for $k = 1$).
+For integer $k$, $A(k) = (2k-1)!!$, so $E_1(k) \ge (2k-1)!! = 1, 3, 15, 105, 945, \ldots$, with equality only for $k = 1$.
 
 ## 2. Proof of Theorem A
 
@@ -224,6 +224,6 @@ Searched (by keyword in the full texts where we had them): Kravitz-Steinerberger
 ## 9. What remains open
 
 - A closed form for $E_1(k)$, $k \ge 5$, or a proof that none of a given kind exists.
-- The rate: the numbers suggest $(n + a/2)^aC_1(a, n) = E_1(a) + c(a)(n + a/2)^{-2} + \cdots$; not proven.
+- The rate for non-integer $a$. For integer orders in class 1 it is settled in [09-first-correction.md](09-first-correction.md): $(n + k/2)^kC_{k,n,1}$ is an analytic function of $(2n+k)^{-2}$, with the first two coefficients proven; [10-even-orders-class-two.md](10-even-orders-class-two.md) does the same for even orders in class 2.
 - The guess $E_1(a) \sim c\thinspace (2a/e)^a$ with $c$ near 2 (the ratio to $2(2a/e)^a$ grows slowly: 0.68, 0.73, ..., 0.82 for $a = 1, \ldots, 10$); Theorem E only gives $E_1(a)^{1/a}/a \to 2/e$.
-- For non-integer $a$ there is no finite system like Theorem D.
+- For non-integer $a$ we have no finite system like Theorem D. For odd $k$ in class 2, $D^2$ does not divide $E^2 - x^kg^2$ at the negative peaks, so the proof of Theorem D does not carry over.

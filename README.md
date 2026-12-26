@@ -108,7 +108,12 @@ The paper ends with open questions. The folder `open-questions/` has what has be
 |---|---|---|
 | [The limit for wide kernels](open-questions/01-limit.md) | $n^kC_{k,n,j}$ converges for every order and both classes. The limit is the sharp constant of an extremal problem for entire functions, with one unique solution. | a closed formula from order 5 on, and how fast it converges |
 | [Marked trees and rational factors](open-questions/03-marked-trees.md) | How the equations of the first class split into rational factors, with all factors and Galois groups for order 2. | whether these factors split further for higher orders |
+| [How fast it converges](open-questions/09-first-correction.md) | For every order of the first class, $(n+k/2)^kC_{k,n,1}$ is an analytic function of $(2n+k)^{-2}$ for large $n$. The first two coefficients are proven by hand, the third and fourth computed with computer algebra. | non-integer exponents |
+| [Even orders of the second class](open-questions/10-even-orders-class-two.md) | The same for even orders of the second class, with one function for even and odd widths. | odd orders of the second class (a conjecture with numerical evidence) |
 | [Factors from critical values](open-questions/04-critical-profiles.md) | A count of the solutions of both classes by their critical values. For even orders of the second class it shows that the algebraic degree of the squared constant is much smaller than the number of solutions suggests, and it gives the exact degree and Galois group for order 4. | the single factors inside these sets |
+| [One free zero](open-questions/05-one-free-zero.md) | Width 1 of the first class and width 2 of the second, for every order: all rational factors, irreducible for odd orders and for almost all even orders; the Galois group is symmetric when the order is an odd prime. | the Galois groups of the other orders |
+| [Width three, second class](open-questions/06-width-three.md) | For every odd order above 1: irreducible, so the squared constant has full degree; symmetric Galois group when the order is prime. | even orders |
+| [Width two, first class](open-questions/07-two-free-zeros.md) and [almost all odd orders](open-questions/08-density-two.md) | All solutions form one Galois orbit when $k+4$ is prime, and for almost all odd orders $k$; the squared constant then has full degree. | the full Galois group; even orders |
 
 ## State of this work
 
