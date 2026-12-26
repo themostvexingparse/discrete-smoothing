@@ -1,0 +1,11 @@
+attempt 007: engine answered; kernel: accepted; Lean: accepted; 5 s
+k1_n1_class1: PROVEN
+k1_n1_class2: PROVEN
+k1_n1_class2_pos: PROVEN
+k2_n1_class2: PROVEN
+k2_n1_class1_div: PROVEN
+k2_n1_class1_root: PROVEN
+k2_n1_class1_bracket: PROVEN
+k3_n1_class1_div: PROVEN
+k3_n1_class1_bracket: PROVEN
+- checked by Lean 4.36.0, independently, without sorry: 11 theorems accepted

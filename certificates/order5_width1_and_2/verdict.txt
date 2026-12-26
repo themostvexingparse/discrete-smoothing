@@ -1,0 +1,10 @@
+attempt 005: engine answered; kernel: accepted; Lean: accepted; 5 s
+div_k5_n1: PROVEN
+boundary_k5_n1: PROVEN
+bracket_lo_k5_n1: PROVEN
+bracket_hi_k5_n1: PROVEN
+mono_k5_n1: PROVEN
+full_id_k5_n2: PROVEN
+brackets_k5_n2: PROVEN
+signs_k5_n2: PROVEN
+- checked by Lean 4.36.0, independently, without sorry: 12 theorems accepted

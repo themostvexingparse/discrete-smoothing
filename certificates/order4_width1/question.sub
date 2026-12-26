@@ -1,0 +1,20 @@
+def poly41 (y : Real) := 4 * y^3 + 27 * y - 27
+
+theorem div_k4_n1_int : forall t y : Real,
+  729 * t^4 * (t - y)^2 - 16 * y^6 =
+    (3 * t - 2 * y)^2 * (81 * t^4 - 54 * t^3 * y - 27 * t^2 * y^2 - 12 * t * y^3 - 4 * y^4)
+
+theorem boundary_k4_n1 : forall y : Real,
+  81 - 54 * y - 27 * y^2 - 12 * y^3 - 4 * y^4 = -(y + 3) * poly41 y
+
+theorem bracket_lo_k4_n1 : poly41 (894/1000) < 0
+theorem bracket_hi_k4_n1 : poly41 (895/1000) > 0
+theorem mono_k4_n1 : forall y : Real, 12 * y^2 + 27 > 0
+
+theorem cardano_k4_n1 : forall u v : Real,
+  u^3 - v^3 = 2 -> u * v = 1 -> poly41 (3 * (u - v) / 2) = 0
+
+theorem equal_peaks_k4_n1 : forall y : Real,
+  poly41 y = 0 ->
+  729 * (2 * y / 3)^4 * (2 * y / 3 - y)^2 = 16 * y^6 and
+  729 * (1 - y)^2 = 16 * y^6

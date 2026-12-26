@@ -1,0 +1,12 @@
+attempt 006: engine answered; kernel: accepted; Lean: accepted; 5 s
+rec_pair_term: PROVEN
+rec_diagonal: PROVEN
+rec_step_pos: PROVEN
+rec_level_vk: PROVEN
+rec_vk_neg: PROVEN
+diff_modulus_sq: PROVEN
+cheb_t2: PROVEN
+cheb_t3: PROVEN
+cheb_t4: PROVEN
+rem_deriv_id: PROVEN
+- checked by Lean 4.36.0, independently, without sorry: 17 theorems accepted

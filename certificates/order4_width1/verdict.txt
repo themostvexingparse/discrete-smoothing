@@ -1,0 +1,9 @@
+attempt 004: engine answered; kernel: accepted; Lean: accepted; 5 s
+div_k4_n1_int: PROVEN
+boundary_k4_n1: PROVEN
+bracket_lo_k4_n1: PROVEN
+bracket_hi_k4_n1: PROVEN
+mono_k4_n1: PROVEN
+cardano_k4_n1: PROVEN
+equal_peaks_k4_n1: PROVEN
+- checked by Lean 4.36.0, independently, without sorry: 10 theorems accepted

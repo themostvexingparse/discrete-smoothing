@@ -1,0 +1,33 @@
+theorem rec_pair_term : forall n k i j p v : Real,
+  2 * (n - i) * ((k + 2 * (n - i)) * p) * v + ((k + 2 * (n - i)) * p) * (k - j) * v =
+  (2 * n + k - 2 * i - j) * (2 * n + k - 2 * i) * p * v
+
+theorem rec_diagonal : forall N r : Real,
+  N^2 - (N - 2 * r)^2 = 4 * r * (N - r)
+
+theorem rec_step_pos : forall r gap k : Real,
+  r >= 1 -> gap >= 0 -> k >= 1 -> 4 * r * (r + 2 * gap + k) > 0
+
+theorem rec_level_vk : forall N k Q0 L vk : Real,
+  N^2 * L + (k * Q0)^2 * vk = 0 -> N^2 * L = k^2 * Q0^2 * (-vk)
+
+theorem rec_vk_neg : forall N k Q0 L vk : Real,
+  N > 0 -> k > 0 -> Q0 != 0 -> L > 0 ->
+  N^2 * L = k^2 * Q0^2 * (-vk) -> vk < 0
+
+theorem diff_modulus_sq : forall c s t : Real,
+  c^2 + s^2 = 1 -> t = (1 - c) / 2 ->
+  (c - 1)^2 + s^2 = 4 * t
+
+theorem cheb_t2 : forall c t : Real,
+  c = 1 - 2 * t -> 2 * c^2 - 1 = 1 - 8 * t + 8 * t^2
+
+theorem cheb_t3 : forall c t : Real,
+  c = 1 - 2 * t -> 4 * c^3 - 3 * c = 1 - 18 * t + 48 * t^2 - 32 * t^3
+
+theorem cheb_t4 : forall c t : Real,
+  c = 1 - 2 * t -> 8 * c^4 - 8 * c^2 + 1 = 1 - 32 * t + 160 * t^2 - 256 * t^3 + 128 * t^4
+
+theorem rem_deriv_id : forall Fp W D Dp H Hp Rp : Real,
+  Fp = W * D -> Fp = 2 * D * Dp * H + D^2 * Hp + Rp ->
+  Rp = D * (W - 2 * Dp * H - D * Hp)

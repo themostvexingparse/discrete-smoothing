@@ -1,0 +1,10 @@
+attempt 002: engine answered; kernel: accepted; Lean: accepted; 15 s
+interp_n1: PROVEN
+weights_sign_n1: PROVEN
+unique_n1: PROVEN
+interp_n2: PROVEN
+weights_sign_n2: PROVEN
+unique_n2: PROVEN
+interp_n3: PROVEN
+unique_n3: PROVEN
+- checked by Lean 4.36.0, independently, without sorry: 26 theorems accepted

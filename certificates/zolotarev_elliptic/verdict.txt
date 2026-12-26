@@ -1,0 +1,10 @@
+attempt 003: engine answered; kernel: accepted; Lean: accepted; 8 s
+dist_minus: PROVEN
+dist_plus: PROVEN
+modulus_recovery: PROVEN
+taylor_double_zero: PROVEN
+taylor_quadruple_zero: PROVEN
+order8_class2_n1_id: PROVEN
+order8_class2_n1_bound: PROVEN
+order8_class2_n1_peak: PROVEN
+- checked by Lean 4.36.0, independently, without sorry: 17 theorems accepted
