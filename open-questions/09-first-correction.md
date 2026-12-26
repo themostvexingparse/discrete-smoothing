@@ -129,7 +129,7 @@ Independent of the proof: the scaled constants from the finite problem (`numeric
 | 7 | 13.309185 | 13.308916 |
 | 8 | 20.110771 | 20.110109 |
 
-The identity of Lemma 1 holds numerically for $(k, n) = (3, 2), (4, 3), (5, 4)$ at seven points, up to the error of the numerical derivative (relative deviation below $10^{-7}$). The polynomial $W_\nu$ of Lemma 1, computed from the finite solutions, is monic of degree $k - 1$ to about $10^{-14}$, and the relative change of its constant coefficient, multiplied by $\nu^2$, tends to $k\thinspace w_{k-2}/12$ (for $k = 4$: 4.54791 at $n = 80$ against 4.54572).
+The identity of Lemma 1 holds numerically for $(k, n) = (3, 2), (4, 3), (5, 4)$ at seven points, up to the error of the numerical derivative (relative deviation below $10^{-7}$). The polynomial $W_\nu$ of Lemma 1, computed from the finite solutions by `numerics/limit_correction.py`, is monic of degree $k - 1$ to about $10^{-14}$, and the relative change of its constant coefficient, multiplied by $\nu^2$, tends to $k\thinspace w_{k-2}/12$ (for $k = 4$: 4.54791 at $n = 80$ against 4.54572).
 
 ## 7. Remarks
 
