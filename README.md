@@ -91,7 +91,7 @@ Some values, rounded to 12 places (`numerics/constants.py` computes them):
 | The theorem above, all orders, widths and both classes | proven in Lean (`main_smoothing_theorem`) |
 | The constant is the infimum over the class | proven in Lean (`smoothingRatio_sInf_eq_optimalConstant`) |
 | The reduction to $k-1$ unknowns for the first class | proven in Lean (`class1_recurrence_theorem`) |
-| Formulas with elliptic functions for order 4 (first class) and order 8 (second class) | agree with the theorem numerically in about 20 digits; the proof is being revised, only its algebraic part is checked in Lean |
+| Formulas with elliptic functions for order 4 (first class) and order 8 (second class) | proven by hand in the paper, only the algebraic part is checked in Lean; numerically they agree with the theorem in more than 35 digits (`numerics/elliptic.py`) |
 
 The statements are in [`DiscreteSmoothing/Main.lean`](DiscreteSmoothing/Main.lean), with the definitions written out from the paper that asks the question. There is no `sorry`, and `DiscreteSmoothing/Verify.lean` prints the axioms used: `propext`, `Classical.choice` and `Quot.sound`, the standard ones.
 
@@ -106,8 +106,8 @@ The results, the proofs and the text were produced with the help of AI systems. 
 | `DiscreteSmoothing/` | the proof in Lean 4.36.0 with Mathlib |
 | `SmoothingCore/` | the algebraic part once more, over any ordered field and without Mathlib |
 | `certificates/` | special cases, also proven with Subtractable, a proof engine in development |
-| `numerics/` | the constants to any number of digits |
-| `paper/` | the paper, in preparation |
+| `numerics/` | the constants in high precision, and the comparison with the elliptic formulas |
+| `paper/` | the paper as [PDF](paper/main.pdf) and in LaTeX |
 
 ## Checking it
 
