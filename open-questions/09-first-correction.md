@@ -30,6 +30,18 @@ and $(n+k/2)^k C_{k,n,1}$ has a convergent expansion in powers of $(2n+k)^{-2}$ 
 \Big(n+\frac k2\Big)^k C_{k,n,1} = E_1(k)\left(1 + c_1\varepsilon + \Big(\frac{c_1^2}{2} + \frac{k\thinspace(7w_{k-2}^2 + 2w_{k-3})}{180}\Big)\varepsilon^2 + O(\varepsilon^3)\right).
 ```
 
+The numbers needed (from `numerics/limit_constants.py`, rounded):
+
+| $k$ | $E_1(k)$ | $w_{k-2}$ | $w_{k-3}$ | $w_{k-4}$ | $c_1$ | $c_2$ |
+|---|---|---|---|---|---|---|
+| 2 | 3.14159265359 | 2.4674011 | 0 | 0 | 0.8224670334 | 0.8117424253 |
+| 3 | 16.1618155826 | 7.027475609 | 29.0226981 | 0 | 3.513737804 | 12.90223152 |
+| 4 | 115.407955246 | 13.63715622 | 141.223024 | 832.4372584 | 9.091437481 | 76.53267899 |
+| 5 | 1054.39610964 | 22.27953792 | 415.4068243 | 5760.605329 | 18.5662816 | 291.9494706 |
+| 6 | 11737.4243488 | 32.94579022 | 954.8121703 | 22820.30815 | 32.94579022 | 859.6325462 |
+| 7 | 154087.794131 | 45.63056835 | 1886.993519 | 67896.57202 | 53.23566307 | 2130.591239 |
+| 8 | 2330470.28072 | 60.33032733 | 3363.751232 | 168531.303 | 80.44043644 | 4666.698184 |
+
 For $k = 1$ this is the exact identity $(n + 1/2)C_{1,n,1} = 1$. For $k = 2$, $w_0 = \pi^2/4$ and the correction is $\pi^2/(48(n+1)^2)$, the second term of Richardson's formula $4(n+1)\tan(\pi/(4(n+1))) = \pi + \pi^3/(48(n+1)^2) + \cdots$. For $k \ge 3$ the coefficient $w_{k-2}$ is computed by `numerics/limit_constants.py` (the last entry of the list it returns): $w_1 = 7.0274756$ for $k = 3$, $w_2 = 13.637156$ for $k = 4$, $w_3 = 22.279538$ for $k = 5$, $w_4 = 32.94579$ for $k = 6$.
 
 ## 2. The finite problem has the same shape as the limit problem
