@@ -1,0 +1,18 @@
+coefficient 1 of log E / k: w1/6  equals paper: True
+coefficient 2 of log E / k: (7*w1**2 + 2*w2)/180  equals paper: True
+coefficient 3 of log E / k: (62*w1**3 + 67*w1*w2 + 6*w3)/5670  equals paper: True
+coefficient 4 of log E / k: (1143*w1**4 + 2404*w1**2*w2 + 696*w1*w3 + 446*w2**2 + 36*w4)/340200  equals paper: True
+coefficient of eps^0 X^0 in P: -w1/6
+coefficient of eps^1 X^0 in P: -7*w1**2/90 - w2/45
+coefficient of eps^2 X^0 in P: -31*w1**3/945 - 67*w1*w2/1890 - w3/315
+coefficient of eps^3 X^0 in P: -127*w1**4/9450 - 1202*w1**2*w2/42525 - 116*w1*w3/14175 - 223*w2**2/42525 - 2*w4/4725
+coefficient of eps^0 X^1 in P: 1/6
+coefficient of eps^1 X^1 in P: w1/30
+coefficient of eps^2 X^1 in P: 11*w1**2/630 - w2/315
+coefficient of eps^3 X^1 in P: 37*w1**3/4725 + 19*w1*w2/9450 - w3/525
+coefficient of eps^1 X^2 in P: 1/15
+coefficient of eps^2 X^2 in P: 2*w1/105
+coefficient of eps^3 X^2 in P: w1**2/105
+coefficient of eps^2 X^3 in P: 4/105
+coefficient of eps^3 X^3 in P: 4*w1/315
+coefficient of eps^3 X^4 in P: 8/315

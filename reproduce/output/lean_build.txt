@@ -1,19 +1,252 @@
-⚠ [5768/5803] Built DiscreteSmoothing.Interpolation (6.8s)
+⚠ [7820/7925] Built DiscreteSmoothing.Interpolation (5.8s)
 warning: DiscreteSmoothing/Interpolation.lean: imports `Mathlib.Algebra.Polynomial.Roots` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
 warning: DiscreteSmoothing/Interpolation.lean: imports `Mathlib.Algebra.Polynomial.Degree.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
 warning: DiscreteSmoothing/Interpolation.lean: imports `Mathlib.Algebra.Polynomial.BigOperators` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
 warning: DiscreteSmoothing/Interpolation.lean: imports `Mathlib.Algebra.Order.Archimedean.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
-⚠ [5769/5803] Ran DiscreteSmoothing.Interpolation:irArts
+⚠ [7821/7925] Ran DiscreteSmoothing.Interpolation:irArts
 warning: DiscreteSmoothing/Interpolation.lean: imports `Mathlib.Algebra.Polynomial.Roots` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
 warning: DiscreteSmoothing/Interpolation.lean: imports `Mathlib.Algebra.Polynomial.Degree.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
 warning: DiscreteSmoothing/Interpolation.lean: imports `Mathlib.Algebra.Polynomial.BigOperators` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
 warning: DiscreteSmoothing/Interpolation.lean: imports `Mathlib.Algebra.Order.Archimedean.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
-✔ [5770/5803] Built SmoothingCore.OrderedField (7.6s)
-✔ [5772/5803] Built SmoothingCore.ZolotarevAlg (1.5s)
-✔ [5774/5803] Built SmoothingCore.Lagrange (1.6s)
-✔ [5776/5803] Built SmoothingCore.PolyAlg (1.3s)
-✔ [5778/5803] Built SmoothingCore.Recurrence (5.1s)
-ℹ [5780/5803] Built SmoothingCore.VerifyAll (546ms)
+✔ [7823/7931] Built SmoothingCore.OrderedField (7.4s)
+⚠ [7825/7967] Built PaperB.Setup (6.0s)
+warning: PaperB/Setup.lean: imports `Mathlib.Algebra.Polynomial.Derivative` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperB/Setup.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: PaperB/Setup.lean:51:0: 'PaperB.Yval' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7826/7967] Ran PaperB.Setup:irArts
+warning: PaperB/Setup.lean: imports `Mathlib.Algebra.Polynomial.Derivative` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperB/Setup.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [7828/7967] Built PaperA.OddDeriv (9.5s)
+warning: PaperA/OddDeriv.lean: imports `Mathlib.Analysis.Calculus.Deriv.Polynomial` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperA/OddDeriv.lean: imports `Mathlib.Analysis.SpecialFunctions.Sqrt` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperA/OddDeriv.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: PaperA/OddDeriv.lean:71:0: 'DiscreteSmoothing.Limit.psi_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [7829/7967] Built SmoothingCore.ZolotarevAlg (3.1s)
+⚠ [7832/7967] Built PaperA.ExpType (10s)
+warning: PaperA/ExpType.lean: imports `Mathlib.Analysis.Complex.PhragmenLindelof` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperA/ExpType.lean: imports `Mathlib.Analysis.Complex.RemovableSingularity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperA/ExpType.lean: imports `Mathlib.Analysis.Complex.Liouville` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperA/ExpType.lean: imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.Sinc` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperA/ExpType.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: PaperA/ExpType.lean:306:0: 'DiscreteSmoothing.Limit.ExpTypeLE.norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperA/ExpType.lean:307:0: 'DiscreteSmoothing.Limit.ExpTypeLE.norm_le_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [7833/7967] Built SmoothingCore.Lagrange (1.7s)
+⚠ [7836/7973] Ran PaperA.ExpType:irArts
+warning: PaperA/ExpType.lean: imports `Mathlib.Analysis.Complex.PhragmenLindelof` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperA/ExpType.lean: imports `Mathlib.Analysis.Complex.RemovableSingularity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperA/ExpType.lean: imports `Mathlib.Analysis.Complex.Liouville` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperA/ExpType.lean: imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.Sinc` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperA/ExpType.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [7837/7973] Built PaperA.PowerRecurrence (12s)
+warning: PaperA/PowerRecurrence.lean: imports `Mathlib.RingTheory.PowerSeries.Derivative` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperA/PowerRecurrence.lean: imports `Mathlib.RingTheory.PowerSeries.NoZeroDivisors` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperA/PowerRecurrence.lean: imports `Mathlib.Data.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperA/PowerRecurrence.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperA/PowerRecurrence.lean:3:0: 'Mathlib.Data.Real.Basic' has been deprecated: please replace this import by
+
+import Mathlib.Basic.Real.Basic
+info: PaperA/PowerRecurrence.lean:144:0: 'DiscreteSmoothing.Limit.power_series_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7838/7973] Ran PaperA.PowerRecurrence:irArts
+warning: PaperA/PowerRecurrence.lean: imports `Mathlib.RingTheory.PowerSeries.Derivative` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperA/PowerRecurrence.lean: imports `Mathlib.RingTheory.PowerSeries.NoZeroDivisors` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperA/PowerRecurrence.lean: imports `Mathlib.Data.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperA/PowerRecurrence.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [7839/7973] Ran PaperA.OddDeriv:irArts
+warning: PaperA/OddDeriv.lean: imports `Mathlib.Analysis.Calculus.Deriv.Polynomial` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperA/OddDeriv.lean: imports `Mathlib.Analysis.SpecialFunctions.Sqrt` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperA/OddDeriv.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [7845/7973] Built PaperA.SeqSpace (14s)
+warning: PaperA/SeqSpace.lean: imports `Mathlib.Analysis.Normed.Operator.Compact.FredholmAlternative` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperA/SeqSpace.lean: imports `Mathlib.Analysis.Normed.Operator.Compact.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperA/SeqSpace.lean: imports `Mathlib.Topology.ContinuousMap.Bounded.Normed` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperA/SeqSpace.lean: imports `Mathlib.Analysis.Normed.Ring.Units` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperA/SeqSpace.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: PaperA/SeqSpace.lean:142:0: 'DiscreteSmoothing.Limit.Seq.compact_of_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperA/SeqSpace.lean:143:0: 'DiscreteSmoothing.Limit.isUnit_of_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [7846/7979] Built SmoothingCore.PolyAlg (3.8s)
+⚠ [7848/7979] Ran PaperA.SeqSpace:irArts
+warning: PaperA/SeqSpace.lean: imports `Mathlib.Analysis.Normed.Operator.Compact.FredholmAlternative` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperA/SeqSpace.lean: imports `Mathlib.Analysis.Normed.Operator.Compact.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperA/SeqSpace.lean: imports `Mathlib.Topology.ContinuousMap.Bounded.Normed` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperA/SeqSpace.lean: imports `Mathlib.Analysis.Normed.Ring.Units` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperA/SeqSpace.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [7854/7979] Built PaperA.SeriesQuotient (13s)
+warning: PaperA/SeriesQuotient.lean: imports `Mathlib.Analysis.Complex.TaylorSeries` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperA/SeriesQuotient.lean: imports `Mathlib.Analysis.Complex.RemovableSingularity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperA/SeriesQuotient.lean: imports `Mathlib.Analysis.Calculus.SmoothSeries` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperA/SeriesQuotient.lean: imports `Mathlib.Analysis.Analytic.OfScalars` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperA/SeriesQuotient.lean: imports `Mathlib.RingTheory.PowerSeries.Inverse` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperA/SeriesQuotient.lean: imports `Mathlib.RingTheory.PowerSeries.Derivative` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperA/SeriesQuotient.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: PaperA/SeriesQuotient.lean:256:0: 'DiscreteSmoothing.Limit.quotient_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7855/7979] Ran PaperA.SeriesQuotient:irArts
+warning: PaperA/SeriesQuotient.lean: imports `Mathlib.Analysis.Complex.TaylorSeries` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperA/SeriesQuotient.lean: imports `Mathlib.Analysis.Complex.RemovableSingularity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperA/SeriesQuotient.lean: imports `Mathlib.Analysis.Calculus.SmoothSeries` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperA/SeriesQuotient.lean: imports `Mathlib.Analysis.Analytic.OfScalars` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperA/SeriesQuotient.lean: imports `Mathlib.RingTheory.PowerSeries.Inverse` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperA/SeriesQuotient.lean: imports `Mathlib.RingTheory.PowerSeries.Derivative` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperA/SeriesQuotient.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [7860/8033] Built PaperA.Residue (13s)
+warning: PaperA/Residue.lean: imports `Mathlib.Analysis.Complex.CauchyIntegral` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperA/Residue.lean: imports `Mathlib.Analysis.Complex.RemovableSingularity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperA/Residue.lean: imports `Mathlib.Analysis.Complex.Trigonometric` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperA/Residue.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperA/Residue.lean:80:70: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+info: PaperA/Residue.lean:144:0: 'DiscreteSmoothing.Limit.residue_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7861/8033] Ran PaperA.Residue:irArts
+warning: PaperA/Residue.lean: imports `Mathlib.Analysis.Complex.CauchyIntegral` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperA/Residue.lean: imports `Mathlib.Analysis.Complex.RemovableSingularity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperA/Residue.lean: imports `Mathlib.Analysis.Complex.Trigonometric` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperA/Residue.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [7884/8033] Built DiscreteSmoothing.Chebyshev (26s)
+warning: DiscreteSmoothing/Chebyshev.lean: imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Orthogonality` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: DiscreteSmoothing/Chebyshev.lean: imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: DiscreteSmoothing/Chebyshev.lean: imports `Mathlib.RingTheory.Polynomial.Chebyshev` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: DiscreteSmoothing/Chebyshev.lean:316:2: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+⚠ [7885/8033] Ran DiscreteSmoothing.Chebyshev:irArts
+warning: DiscreteSmoothing/Chebyshev.lean: imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Orthogonality` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: DiscreteSmoothing/Chebyshev.lean: imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: DiscreteSmoothing/Chebyshev.lean: imports `Mathlib.RingTheory.Polynomial.Chebyshev` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [7886/8033] Built PaperB.A2 (14s)
+warning: PaperB/A2.lean: imports `Mathlib.FieldTheory.Separable` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperB/A2.lean: imports `Mathlib.RingTheory.PrincipalIdealDomain` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperB/A2.lean: imports `Mathlib.RingTheory.Polynomial.UniqueFactorization` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperB/A2.lean:36:0: automatically included section variable(s) unused in theorem `PaperB.derivative_Fpoly`:
+  [CharZero K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CharZero K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PaperB/A2.lean:41:64: This simp argument is unused:
+  derivative_X_pow
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Fpoly, Wpoly, Dpoly, ↓reduceIte, derivative_mul, derivative_pow, derivative_sub, derivative_X,
+    derivative_one, derivative_C, sub_zero, mul_one, Nat.add_sub_cancel, mul_zero, pow_zero, zero_mul, zero_add,
+    one_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PaperB/A2.lean:41:98: This simp argument is unused:
+  derivative_sub
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Fpoly, Wpoly, Dpoly, ↓reduceIte, derivative_mul, derivative_X_pow, derivative_pow, derivative_X,
+    derivative_one, derivative_C, sub_zero, mul_one, Nat.add_sub_cancel, mul_zero, pow_zero, zero_mul, zero_add,
+    one_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PaperB/A2.lean:42:20: This simp argument is unused:
+  derivative_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Fpoly, Wpoly, Dpoly, ↓reduceIte, derivative_mul, derivative_X_pow, derivative_pow, derivative_sub,
+    derivative_X, derivative_C, sub_zero, mul_one, Nat.add_sub_cancel, mul_zero, pow_zero, zero_mul, zero_add, one_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PaperB/A2.lean:42:36: This simp argument is unused:
+  derivative_C
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Fpoly, Wpoly, Dpoly, ↓reduceIte, derivative_mul, derivative_X_pow, derivative_pow, derivative_sub,
+    derivative_X, derivative_one, sub_zero, mul_one, Nat.add_sub_cancel, mul_zero, pow_zero, zero_mul, zero_add,
+    one_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PaperB/A2.lean:42:50: This simp argument is unused:
+  sub_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Fpoly, Wpoly, Dpoly, ↓reduceIte, derivative_mul, derivative_X_pow, derivative_pow, derivative_sub,
+    derivative_X, derivative_one, derivative_C, mul_one, Nat.add_sub_cancel, mul_zero, pow_zero, zero_mul, zero_add,
+    one_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PaperB/A2.lean:43:6: This simp argument is unused:
+  zero_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Fpoly, Wpoly, Dpoly, ↓reduceIte, derivative_mul, derivative_X_pow, derivative_pow, derivative_sub,
+    derivative_X, derivative_one, derivative_C, sub_zero, mul_one, Nat.add_sub_cancel, mul_zero, pow_zero, zero_add,
+    one_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PaperB/A2.lean:43:16: This simp argument is unused:
+  zero_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Fpoly, Wpoly, Dpoly, ↓reduceIte, derivative_mul, derivative_X_pow, derivative_pow, derivative_sub,
+    derivative_X, derivative_one, derivative_C, sub_zero, mul_one, Nat.add_sub_cancel, mul_zero, pow_zero, zero_mul,
+    one_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PaperB/A2.lean:43:26: This simp argument is unused:
+  one_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Fpoly, Wpoly, Dpoly, ↓reduceIte, derivative_mul, derivative_X_pow, derivative_pow, derivative_sub,
+    derivative_X, derivative_one, derivative_C, sub_zero, mul_one, Nat.add_sub_cancel, mul_zero, pow_zero, zero_mul,
+    zero_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PaperB/A2.lean:47:77: This simp argument is unused:
+  derivative_X_pow
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Fpoly, Wpoly, Dpoly, one_ne_zero, ↓reduceIte, derivative_mul, derivative_pow, derivative_sub,
+    derivative_X, derivative_one, derivative_C, sub_zero, mul_one, Nat.add_sub_cancel]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PaperB/A2.lean:48:52: This simp argument is unused:
+  derivative_C
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Fpoly, Wpoly, Dpoly, one_ne_zero, ↓reduceIte, derivative_mul, derivative_X_pow, derivative_pow,
+    derivative_sub, derivative_X, derivative_one, sub_zero, mul_one, Nat.add_sub_cancel]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PaperB/A2.lean:49:28: This simp argument is unused:
+  map_sub
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [map_natCast]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PaperB/A2.lean:53:0: automatically included section variable(s) unused in theorem `PaperB.Fpoly_eq_W_mul`:
+  [CharZero K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CharZero K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PaperB/A2.lean:59:0: automatically included section variable(s) unused in theorem `PaperB.eval_zero_Fpoly`:
+  [CharZero K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CharZero K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PaperB/A2.lean:89:0: automatically included section variable(s) unused in theorem `PaperB.isCoprime_F_D`:
+  [CharZero K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CharZero K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: PaperB/A2.lean:252:0: 'PaperB.a2_step2' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7887/8033] Ran PaperB.A2:irArts
+warning: PaperB/A2.lean: imports `Mathlib.FieldTheory.Separable` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperB/A2.lean: imports `Mathlib.RingTheory.PrincipalIdealDomain` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperB/A2.lean: imports `Mathlib.RingTheory.Polynomial.UniqueFactorization` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [7893/8037] Built SmoothingCore.Recurrence (7.0s)
+ℹ [7895/8037] Built SmoothingCore.VerifyAll (785ms)
 info: SmoothingCore/VerifyAll.lean:16:0: 'SmoothingCore.fofNat_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: SmoothingCore/VerifyAll.lean:17:0: 'SmoothingCore.sumRange_eq_zero_of_nonpos' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: SmoothingCore/VerifyAll.lean:18:0: 'SmoothingCore.Poly.deriv_mul' depends on axioms: [propext, Quot.sound]
@@ -54,40 +287,526 @@ info: SmoothingCore/VerifyAll.lean:60:0: 'SmoothingCore.zolotarev_double_zero_ta
 info: SmoothingCore/VerifyAll.lean:61:0: 'SmoothingCore.zolotarev_quadruple_zero_taylor' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: SmoothingCore/VerifyAll.lean:62:0: 'SmoothingCore.zolotarev_distance_identities' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: SmoothingCore/VerifyAll.lean:63:0: 'SmoothingCore.zolotarev_modulus_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
-✔ [5782/5803] Built SmoothingCore (488ms)
-⚠ [5785/5803] Built DiscreteSmoothing.Chebyshev (18s)
-warning: DiscreteSmoothing/Chebyshev.lean: imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Orthogonality` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
-warning: DiscreteSmoothing/Chebyshev.lean: imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
-warning: DiscreteSmoothing/Chebyshev.lean: imports `Mathlib.RingTheory.Polynomial.Chebyshev` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
-info: DiscreteSmoothing/Chebyshev.lean:316:2: Try this:
-  [apply] ring_nf
-  
-  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
-    
-  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
-⚠ [5786/5803] Ran DiscreteSmoothing.Chebyshev:irArts
-warning: DiscreteSmoothing/Chebyshev.lean: imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Orthogonality` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
-warning: DiscreteSmoothing/Chebyshev.lean: imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
-warning: DiscreteSmoothing/Chebyshev.lean: imports `Mathlib.RingTheory.Polynomial.Chebyshev` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
-⚠ [5787/5803] Built DiscreteSmoothing.Fourier (17s)
+✔ [7899/8090] Built SmoothingCore (657ms)
+⚠ [7936/8090] Built PaperA.Flow (18s)
+warning: PaperA/Flow.lean: imports `Mathlib.RingTheory.PowerSeries.Inverse` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperA/Flow.lean: imports `Mathlib.RingTheory.PowerSeries.Derivative` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperA/Flow.lean: imports `Mathlib.RingTheory.PowerSeries.NoZeroDivisors` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperA/Flow.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperA/Flow.lean:23:8: automatically included section variable(s) unused in theorem `DiscreteSmoothing.Limit.Flow.coeff_dX`:
+  [CharZero K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CharZero K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PaperA/Flow.lean:39:0: automatically included section variable(s) unused in theorem `DiscreteSmoothing.Limit.Flow.dE_mul`:
+  [CharZero K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CharZero K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PaperA/Flow.lean:51:0: automatically included section variable(s) unused in theorem `DiscreteSmoothing.Limit.Flow.dE_const`:
+  [CharZero K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CharZero K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PaperA/Flow.lean:59:0: automatically included section variable(s) unused in theorem `DiscreteSmoothing.Limit.Flow.two_eq`:
+  [CharZero K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CharZero K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: PaperA/Flow.lean:176:0: 'DiscreteSmoothing.Limit.Flow.flow' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperA/Flow.lean:177:0: 'DiscreteSmoothing.Limit.Flow.exists_flow' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7937/8090] Ran PaperA.Flow:irArts
+warning: PaperA/Flow.lean: imports `Mathlib.RingTheory.PowerSeries.Inverse` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperA/Flow.lean: imports `Mathlib.RingTheory.PowerSeries.Derivative` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperA/Flow.lean: imports `Mathlib.RingTheory.PowerSeries.NoZeroDivisors` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperA/Flow.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [7938/8166] Built PaperA.Montel (15s)
+warning: PaperA/Montel.lean: imports `Mathlib.Analysis.Complex.LocallyUniformLimit` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperA/Montel.lean: imports `Mathlib.Analysis.Complex.TaylorSeries` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperA/Montel.lean: imports `Mathlib.Analysis.Normed.Group.Tannery` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: PaperA/Montel.lean:172:0: 'DiscreteSmoothing.Limit.montel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperA/Montel.lean:173:0: 'DiscreteSmoothing.Limit.hurwitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7939/8166] Ran PaperA.Montel:irArts
+warning: PaperA/Montel.lean: imports `Mathlib.Analysis.Complex.LocallyUniformLimit` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperA/Montel.lean: imports `Mathlib.Analysis.Complex.TaylorSeries` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperA/Montel.lean: imports `Mathlib.Analysis.Normed.Group.Tannery` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [7979/8172] Built PaperA.LatticeCount (6.7s)
+warning: PaperA/LatticeCount.lean: imports `Mathlib.Analysis.SpecificLimits.Normed` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperA/LatticeCount.lean: imports `Mathlib.Algebra.BigOperators.Pi` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperA/LatticeCount.lean: imports `Mathlib.Data.Fintype.BigOperators` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: PaperA/LatticeCount.lean:126:0: 'DiscreteSmoothing.Count.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7980/8172] Ran PaperA.LatticeCount:irArts
+warning: PaperA/LatticeCount.lean: imports `Mathlib.Analysis.SpecificLimits.Normed` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperA/LatticeCount.lean: imports `Mathlib.Algebra.BigOperators.Pi` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperA/LatticeCount.lean: imports `Mathlib.Data.Fintype.BigOperators` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [7987/8192] Built PaperB.A2Level (9.3s)
+warning: PaperB/A2Level.lean: imports `Mathlib.FieldTheory.IsAlgClosed.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperB/A2Level.lean:164:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: PaperB/A2Level.lean:166:12: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: PaperB/A2Level.lean:168:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: PaperB/A2Level.lean:175:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+info: PaperB/A2Level.lean:217:0: 'PaperB.a2_step1' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperB/A2Level.lean:218:0: 'PaperB.a2' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7988/8192] Ran PaperB.A2Level:irArts
+warning: PaperB/A2Level.lean: imports `Mathlib.FieldTheory.IsAlgClosed.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [7995/8192] Built PaperA.Linearized (20s)
+info: PaperA/Linearized.lean:309:0: 'DiscreteSmoothing.Limit.linearized' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperA/Linearized.lean:310:0: 'DiscreteSmoothing.Limit.contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperA/Linearized.lean:311:0: 'DiscreteSmoothing.Limit.first_order_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7998/8192] Built PaperA.WeightedBezout (9.5s)
+warning: PaperA/WeightedBezout.lean: imports `Mathlib.RingTheory.Nullstellensatz` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperA/WeightedBezout.lean: imports `Mathlib.RingTheory.Finiteness.Nakayama` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperA/WeightedBezout.lean: imports `Mathlib.RingTheory.MvPolynomial.WeightedHomogeneous` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperA/WeightedBezout.lean: imports `Mathlib.Algebra.MvPolynomial.PDeriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperA/WeightedBezout.lean: imports `Mathlib.LinearAlgebra.Dimension.StrongRankCondition` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperA/WeightedBezout.lean: imports `Mathlib.RingTheory.Polynomial.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperA/WeightedBezout.lean:42:86: `MvPolynomial.monomial_mul` has been deprecated: Use `MvPolynomial.monomial_mul_monomial` instead
+
+Hint: Replace the deprecated name:
+  monomial_mul_̲m̲o̲n̲o̲m̲i̲a̲l̲
+warning: PaperA/WeightedBezout.lean:73:29: Variable name `β` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _β
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+info: PaperA/WeightedBezout.lean:180:0: 'DiscreteSmoothing.Count.generate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperA/WeightedBezout.lean:181:0: 'DiscreteSmoothing.Count.large_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7999/8192] Ran PaperA.WeightedBezout:irArts
+warning: PaperA/WeightedBezout.lean: imports `Mathlib.RingTheory.Nullstellensatz` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperA/WeightedBezout.lean: imports `Mathlib.RingTheory.Finiteness.Nakayama` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperA/WeightedBezout.lean: imports `Mathlib.RingTheory.MvPolynomial.WeightedHomogeneous` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperA/WeightedBezout.lean: imports `Mathlib.Algebra.MvPolynomial.PDeriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperA/WeightedBezout.lean: imports `Mathlib.LinearAlgebra.Dimension.StrongRankCondition` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperA/WeightedBezout.lean: imports `Mathlib.RingTheory.Polynomial.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [8004/8194] Built PaperB.OneZero (12s)
+warning: PaperB/OneZero.lean:24:0: automatically included section variable(s) unused in theorem `PaperB.Fpoly_one`:
+  [CharZero K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CharZero K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PaperB/OneZero.lean:27:0: automatically included section variable(s) unused in theorem `PaperB.Dpoly_one`:
+  [CharZero K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CharZero K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PaperB/OneZero.lean:39:0: automatically included section variable(s) unused in theorem `PaperB.derivative_Fone`:
+  [CharZero K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CharZero K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PaperB/OneZero.lean:44:29: This simp argument is unused:
+  derivative_X_pow
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [derivative_mul, derivative_pow, derivative_sub, derivative_X, derivative_C, sub_zero, mul_one,
+    Nat.add_sub_cancel]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PaperB/OneZero.lean:95:30: This simp argument is unused:
+  add_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [eval_mul, eval_pow, eval_sub, eval_X, eval_C, eval_add, sub_self, mul_zero, zero_pow two_ne_zero,
+    zero_mul, zero_add, h1, one_pow, one_mul] at ex e1
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PaperB/OneZero.lean:137:93: This simp argument is unused:
+  zero_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [eval_add, eval_mul, eval_sub, eval_X, eval_C, sub_self, mul_zero, zero_mul] at this
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: PaperB/OneZero.lean:211:0: 'PaperB.one_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperB/OneZero.lean:212:0: 'PaperB.one_zero_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [8006/8196] Built PaperB.Simple (8.8s)
+warning: PaperB/Simple.lean:31:0: automatically included section variable(s) unused in theorem `PaperB.Dpoly_zero`:
+  [CharZero K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CharZero K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PaperB/Simple.lean:36:0: automatically included section variable(s) unused in theorem `PaperB.coeff_Dpoly`:
+  [CharZero K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CharZero K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PaperB/Simple.lean:112:12: This simp argument is unused:
+  ← hD
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hρ]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: PaperB/Simple.lean:162:0: 'PaperB.natDegree_Dpoly_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperB/Simple.lean:163:0: 'PaperB.Dpoly_eval_one_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperB/Simple.lean:164:0: 'PaperB.simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [8008/8198] Built PaperB.Chebyshev (17s)
+warning: PaperB/Chebyshev.lean: imports `Mathlib.RingTheory.Polynomial.Chebyshev` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperB/Chebyshev.lean: imports `Mathlib.Algebra.Polynomial.Derivative` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperB/Chebyshev.lean: imports `Mathlib.RingTheory.Coprime.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperB/Chebyshev.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperB/Chebyshev.lean:147:70: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PaperB/Chebyshev.lean:147:79: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PaperB/Chebyshev.lean:147:70: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: PaperB/Chebyshev.lean:147:79: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: PaperB/Chebyshev.lean:284:0: 'PaperB.chebyshev_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperB/Chebyshev.lean:285:0: 'PaperB.chebyshev_path_ell' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [8009/8198] Ran PaperB.Chebyshev:irArts
+warning: PaperB/Chebyshev.lean: imports `Mathlib.RingTheory.Polynomial.Chebyshev` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperB/Chebyshev.lean: imports `Mathlib.Algebra.Polynomial.Derivative` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperB/Chebyshev.lean: imports `Mathlib.RingTheory.Coprime.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperB/Chebyshev.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [8011/8198] Built PaperB.Dumas (6.4s)
+warning: PaperB/Dumas.lean: imports `Mathlib.Algebra.Polynomial.BigOperators` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperB/Dumas.lean: imports `Mathlib.NumberTheory.Padics.PadicVal.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperB/Dumas.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: PaperB/Dumas.lean:189:0: 'PaperB.Dumas.dumas' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [8012/8200] Built PaperB.Elementary (5.7s)
+warning: PaperB/Elementary.lean: imports `Mathlib.FieldTheory.Minpoly.Field` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperB/Elementary.lean: imports `Mathlib.FieldTheory.IsAlgClosed.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperB/Elementary.lean: imports `Mathlib.Analysis.Complex.Polynomial.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperB/Elementary.lean: imports `Mathlib.NumberTheory.Zsqrtd.GaussianInt` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: PaperB/Elementary.lean:115:0: 'PaperB.elementary_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperB/Elementary.lean:116:0: 'PaperB.elementary_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [8013/8200] Ran PaperB.Elementary:irArts
+warning: PaperB/Elementary.lean: imports `Mathlib.FieldTheory.Minpoly.Field` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperB/Elementary.lean: imports `Mathlib.FieldTheory.IsAlgClosed.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperB/Elementary.lean: imports `Mathlib.Analysis.Complex.Polynomial.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperB/Elementary.lean: imports `Mathlib.NumberTheory.Zsqrtd.GaussianInt` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [8014/8200] Ran PaperB.Dumas:irArts
+warning: PaperB/Dumas.lean: imports `Mathlib.Algebra.Polynomial.BigOperators` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperB/Dumas.lean: imports `Mathlib.NumberTheory.Padics.PadicVal.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperB/Dumas.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [8017/8200] Built PaperB.Generation (3.4s)
+warning: PaperB/Generation.lean: imports `Mathlib.GroupTheory.GroupAction.Jordan` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: PaperB/Generation.lean:44:0: 'PaperB.generation_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperB/Generation.lean:45:0: 'PaperB.generation_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperB/Generation.lean:46:0: 'PaperB.generation_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [8019/8202] Built DiscreteSmoothing.Fourier (23s)
 warning: DiscreteSmoothing/Fourier.lean: imports `Mathlib.Analysis.Normed.Lp.lpSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
 warning: DiscreteSmoothing/Fourier.lean: imports `Mathlib.Analysis.SpecialFunctions.Integrals.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
 warning: DiscreteSmoothing/Fourier.lean: imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
-⚠ [5788/5803] Ran DiscreteSmoothing.Fourier:irArts
+⚠ [8020/8202] Ran DiscreteSmoothing.Fourier:irArts
 warning: DiscreteSmoothing/Fourier.lean: imports `Mathlib.Analysis.Normed.Lp.lpSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
 warning: DiscreteSmoothing/Fourier.lean: imports `Mathlib.Analysis.SpecialFunctions.Integrals.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
 warning: DiscreteSmoothing/Fourier.lean: imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
-⚠ [5789/5803] Built DiscreteSmoothing.Minimax (33s)
+⚠ [8021/8202] Ran PaperB.Generation:irArts
+warning: PaperB/Generation.lean: imports `Mathlib.GroupTheory.GroupAction.Jordan` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [8024/8206] Built PaperA.RecurrenceMap (11s)
+warning: PaperA/RecurrenceMap.lean: imports `Mathlib.Analysis.Calculus.ImplicitContDiff` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperA/RecurrenceMap.lean:98:15: This simp argument is unused:
+  h1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [h.le, h, h2, ite_true, ite_false, zero_mul, zero_add, lt_irrefl, le_refl, Nat.sub_self]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PaperA/RecurrenceMap.lean:98:19: This simp argument is unused:
+  h.le
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [h1, h, h2, ite_true, ite_false, zero_mul, zero_add, lt_irrefl, le_refl, Nat.sub_self]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PaperA/RecurrenceMap.lean:98:28: This simp argument is unused:
+  h2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [h1, h.le, h, ite_true, ite_false, zero_mul, zero_add, lt_irrefl, le_refl, Nat.sub_self]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: PaperA/RecurrenceMap.lean:211:0: 'DiscreteSmoothing.Limit.recMap_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperA/RecurrenceMap.lean:212:0: 'DiscreteSmoothing.Limit.recMap_partial' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [8025/8206] Ran PaperA.RecurrenceMap:irArts
+warning: PaperA/RecurrenceMap.lean: imports `Mathlib.Analysis.Calculus.ImplicitContDiff` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [8028/8212] Built PaperB.OneZeroOdd (11s)
+warning: PaperB/OneZeroOdd.lean: imports `Mathlib.RingTheory.Polynomial.Eisenstein.Criterion` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperB/OneZeroOdd.lean: imports `Mathlib.RingTheory.Polynomial.GaussLemma` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperB/OneZeroOdd.lean: imports `Mathlib.FieldTheory.Minpoly.Field` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperB/OneZeroOdd.lean: imports `Mathlib.FieldTheory.IntermediateField.Adjoin.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperB/OneZeroOdd.lean: imports `Mathlib.Analysis.Complex.Polynomial.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: PaperB/OneZeroOdd.lean:280:0: 'PaperB.gZ_irreducible' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperB/OneZeroOdd.lean:281:0: 'PaperB.one_zero_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [8029/8212] Ran PaperB.OneZeroOdd:irArts
+warning: PaperB/OneZeroOdd.lean: imports `Mathlib.RingTheory.Polynomial.Eisenstein.Criterion` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperB/OneZeroOdd.lean: imports `Mathlib.RingTheory.Polynomial.GaussLemma` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperB/OneZeroOdd.lean: imports `Mathlib.FieldTheory.Minpoly.Field` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperB/OneZeroOdd.lean: imports `Mathlib.FieldTheory.IntermediateField.Adjoin.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperB/OneZeroOdd.lean: imports `Mathlib.Analysis.Complex.Polynomial.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [8037/8360] Built PaperB.Tangent (10s)
+warning: PaperB/Tangent.lean: imports `Mathlib.Algebra.DualNumber` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperB/Tangent.lean:74:26: This simp argument is unused:
+  Finsupp.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [coeff_monomial, hb]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PaperB/Tangent.lean:76:10: This simp argument is unused:
+  coeff_monomial
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [notMem_support_iff.mp hn]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PaperB/Tangent.lean:80:9: `Polynomial.ext` has been deprecated: Use `AddMonoidAlgebra.ext` instead
+
+Note: The updated constant has a different type:
+  ∀ {R : Type u_1} {M : Type u_4} [inst : Semiring R] {x y : AddMonoidAlgebra R M}, x.coeff = y.coeff → x = y
+instead of
+  ∀ {R : Type u} [inst : Semiring R] {p q : R[X]}, (∀ (n : ℕ), p.coeff n = q.coeff n) → p = q
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.ext` to `AddMonoidAlgebra.ext x`).
+warning: PaperB/Tangent.lean:140:12: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PaperB/Tangent.lean:140:12: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: PaperB/Tangent.lean:184:0: 'PaperB.jacobian_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [8038/8360] Ran PaperB.Tangent:irArts
+warning: PaperB/Tangent.lean: imports `Mathlib.Algebra.DualNumber` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [13267/13448] Built PaperB.Order2 (12s)
+warning: PaperB/Order2.lean: imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.RootsExtrema` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperB/Order2.lean: imports `Mathlib.FieldTheory.IsAlgClosed.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperB/Order2.lean: imports `Mathlib.Analysis.Complex.Polynomial.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: PaperB/Order2.lean:514:0: 'PaperB.order_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperB/Order2.lean:515:0: 'PaperB.Qtwo_isSolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperB/Order2.lean:516:0: 'PaperB.order_two_forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [13268/13448] Ran PaperB.Order2:irArts
+warning: PaperB/Order2.lean: imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.RootsExtrema` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperB/Order2.lean: imports `Mathlib.FieldTheory.IsAlgClosed.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperB/Order2.lean: imports `Mathlib.Analysis.Complex.Polynomial.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [13277/13458] Built PaperB.OneZeroH4 (11s)
+warning: PaperB/OneZeroH4.lean: imports `Mathlib.RingTheory.Polynomial.Content` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperB/OneZeroH4.lean: imports `Mathlib.RingTheory.Polynomial.GaussLemma` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperB/OneZeroH4.lean: imports `Mathlib.Analysis.Complex.Polynomial.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperB/OneZeroH4.lean: imports `Mathlib.Algebra.Order.Ring.Pow` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperB/OneZeroH4.lean:314:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: PaperB/OneZeroH4.lean:330:34: `padicValNat.prime_pow` has been deprecated: Use `Nat.multiplicity_prime_pow` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.prime_pow` to `Nat.multiplicity_prime_pow x`).
+
+Hint: Replace the deprecated name:
+  p̵a̵d̵i̵c̵V̵a̵l̵N̵a̵t̵.̵p̵r̵i̵m̵e̵_̵p̵o̵w̵N̲a̲t̲.̲m̲u̲l̲t̲i̲p̲l̲i̲c̲i̲t̲y̲_̲p̲r̲i̲m̲e̲_̲p̲o̲w̲
+warning: PaperB/OneZeroH4.lean:337:6: Unused tactic linter: `push_cast` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PaperB/OneZeroH4.lean:347:6: Unused tactic linter: `push_cast` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+info: PaperB/OneZeroH4.lean:369:0: 'PaperB.f4_irreducible' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [13278/13458] Ran PaperB.OneZeroH4:irArts
+warning: PaperB/OneZeroH4.lean: imports `Mathlib.RingTheory.Polynomial.Content` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperB/OneZeroH4.lean: imports `Mathlib.RingTheory.Polynomial.GaussLemma` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperB/OneZeroH4.lean: imports `Mathlib.Analysis.Complex.Polynomial.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperB/OneZeroH4.lean: imports `Mathlib.Algebra.Order.Ring.Pow` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [13282/13462] Built DiscreteSmoothing.Minimax (55s)
 warning: DiscreteSmoothing/Minimax.lean: imports `Mathlib.Analysis.Calculus.LocalExtr.Rolle` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
 warning: DiscreteSmoothing/Minimax.lean: imports `Mathlib.Analysis.Calculus.Deriv.Polynomial` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
 warning: DiscreteSmoothing/Minimax.lean: imports `Mathlib.Topology.Order.IntermediateValue` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
 warning: DiscreteSmoothing/Minimax.lean: imports `Mathlib.Topology.MetricSpace.ProperSpace.Real` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
-⚠ [5790/5803] Ran DiscreteSmoothing.Minimax:irArts
+⚠ [13283/13462] Ran DiscreteSmoothing.Minimax:irArts
 warning: DiscreteSmoothing/Minimax.lean: imports `Mathlib.Analysis.Calculus.LocalExtr.Rolle` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
 warning: DiscreteSmoothing/Minimax.lean: imports `Mathlib.Analysis.Calculus.Deriv.Polynomial` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
 warning: DiscreteSmoothing/Minimax.lean: imports `Mathlib.Topology.Order.IntermediateValue` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
 warning: DiscreteSmoothing/Minimax.lean: imports `Mathlib.Topology.MetricSpace.ProperSpace.Real` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
-⚠ [5791/5803] Built DiscreteSmoothing.Recipe (15s)
+⚠ [13291/13462] Built PaperA.FlowTable (39s)
+warning: PaperA/FlowTable.lean: imports `Mathlib.Data.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperA/FlowTable.lean:2:0: 'Mathlib.Data.Real.Basic' has been deprecated: please replace this import by
+
+import Mathlib.Basic.Real.Basic
+warning: PaperA/FlowTable.lean:40:0: automatically included section variable(s) unused in theorem `DiscreteSmoothing.Limit.Flow.step1`:
+  h0
+  h1
+  h2
+  h3
+  h4
+  h5
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit h0 h1 h2 h3 h4 h5 in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PaperA/FlowTable.lean:56:0: automatically included section variable(s) unused in theorem `DiscreteSmoothing.Limit.Flow.step2`:
+  h0
+  h1
+  h2
+  h3
+  h4
+  h5
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit h0 h1 h2 h3 h4 h5 in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PaperA/FlowTable.lean:85:0: automatically included section variable(s) unused in theorem `DiscreteSmoothing.Limit.Flow.step3`:
+  h0
+  h1
+  h2
+  h3
+  h4
+  h5
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit h0 h1 h2 h3 h4 h5 in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PaperA/FlowTable.lean:122:0: automatically included section variable(s) unused in theorem `DiscreteSmoothing.Limit.Flow.step4`:
+  h0
+  h1
+  h2
+  h3
+  h4
+  h5
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit h0 h1 h2 h3 h4 h5 in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: PaperA/FlowTable.lean:209:0: 'DiscreteSmoothing.Limit.Flow.shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [13292/13498] Ran PaperA.FlowTable:irArts
+warning: PaperA/FlowTable.lean: imports `Mathlib.Data.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [13293/13498] Built PaperB.OneZeroY (9.0s)
+warning: PaperB/OneZeroY.lean: imports `Mathlib.RingTheory.IntegralClosure.IntegrallyClosed` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperB/OneZeroY.lean: imports `Mathlib.Algebra.Ring.GeomSum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperB/OneZeroY.lean: imports `Mathlib.FieldTheory.Minpoly.Finite` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperB/OneZeroY.lean: imports `Mathlib.FieldTheory.Perfect` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: PaperB/OneZeroY.lean:289:0: 'PaperB.one_zero_odd_Y_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperB/OneZeroY.lean:290:0: 'PaperB.one_zero_odd_Y_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [13294/13498] Ran PaperB.OneZeroY:irArts
+warning: PaperB/OneZeroY.lean: imports `Mathlib.RingTheory.IntegralClosure.IntegrallyClosed` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperB/OneZeroY.lean: imports `Mathlib.Algebra.Ring.GeomSum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperB/OneZeroY.lean: imports `Mathlib.FieldTheory.Minpoly.Finite` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperB/OneZeroY.lean: imports `Mathlib.FieldTheory.Perfect` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [13744/13922] Built PaperB.Order2Extremal (7.0s)
+info: PaperB/Order2Extremal.lean:154:0: 'PaperB.roots_Qtwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperB/Order2Extremal.lean:155:0: 'PaperB.order_two_extremal' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [17122/17302] Built PaperA.WeightedBezout2 (33s)
+warning: PaperA/WeightedBezout2.lean: imports `Mathlib.RingTheory.MvPolynomial.Ideal` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperA/WeightedBezout2.lean: imports `Mathlib.RingTheory.Finiteness.Ideal` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperA/WeightedBezout2.lean:39:38: This simp argument is unused:
+  Pi.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Ne.symm hl]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: PaperA/WeightedBezout2.lean:293:0: 'DiscreteSmoothing.Count.reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperA/WeightedBezout2.lean:294:0: 'DiscreteSmoothing.Count.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [17123/17302] Ran PaperA.WeightedBezout2:irArts
+warning: PaperA/WeightedBezout2.lean: imports `Mathlib.RingTheory.MvPolynomial.Ideal` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperA/WeightedBezout2.lean: imports `Mathlib.RingTheory.Finiteness.Ideal` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [17172/17336] Built PaperA.ImplicitBranch (23s)
+warning: PaperA/ImplicitBranch.lean:38:25: Unused tactic linter: there are no goals left for `try ring`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+info: PaperA/ImplicitBranch.lean:528:0: 'DiscreteSmoothing.Limit.branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperA/ImplicitBranch.lean:529:0: 'DiscreteSmoothing.Limit.branch_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [17202/17392] Built PaperB.Order2Galois (17s)
+warning: PaperB/Order2Galois.lean: imports `Mathlib.RingTheory.Polynomial.Cyclotomic.Roots` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperB/Order2Galois.lean: imports `Mathlib.RingTheory.RootsOfUnity.Complex` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperB/Order2Galois.lean: imports `Mathlib.FieldTheory.Relrank` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperB/Order2Galois.lean: imports `Mathlib.FieldTheory.Minpoly.Field` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperB/Order2Galois.lean: imports `Mathlib.FieldTheory.IntermediateField.Adjoin.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: PaperB/Order2Galois.lean:279:0: 'PaperB.natDegree_minpoly_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperB/Order2Galois.lean:280:0: 'PaperB.order_two_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperB/Order2Galois.lean:281:0: 'PaperB.order_two_degree_extremal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperB/Order2Galois.lean:282:0: 'PaperB.order_two_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [17203/17392] Ran PaperB.Order2Galois:irArts
+warning: PaperB/Order2Galois.lean: imports `Mathlib.RingTheory.Polynomial.Cyclotomic.Roots` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperB/Order2Galois.lean: imports `Mathlib.RingTheory.RootsOfUnity.Complex` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperB/Order2Galois.lean: imports `Mathlib.FieldTheory.Relrank` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperB/Order2Galois.lean: imports `Mathlib.FieldTheory.Minpoly.Field` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperB/Order2Galois.lean: imports `Mathlib.FieldTheory.IntermediateField.Adjoin.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [17428/17694] Built PaperB.Order4Even (9.3s)
+info: PaperB/Order4Even.lean:110:0: 'PaperB.level_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperB/Order4Even.lean:111:0: 'PaperB.class2_of_class1' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperB/Order4Even.lean:112:0: 'PaperB.order_four_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [17684/17926] Built PaperB.OneZeroMinus (17s)
+warning: PaperB/OneZeroMinus.lean:237:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+info: PaperB/OneZeroMinus.lean:286:0: 'PaperB.gm_irreducible' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18337/18513] Built PaperA.FiniteReal (12s)
+warning: PaperA/FiniteReal.lean: imports `Mathlib.Analysis.Normed.Module.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperA/FiniteReal.lean: imports `Mathlib.Analysis.SpecialFunctions.Pow.Deriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: PaperA/FiniteReal.lean:328:0: 'DiscreteSmoothing.Limit.exists_polyMin' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperA/FiniteReal.lean:329:0: 'DiscreteSmoothing.Limit.polyMin_contacts' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18338/18513] Ran PaperA.FiniteReal:irArts
+warning: PaperA/FiniteReal.lean: imports `Mathlib.Analysis.Normed.Module.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperA/FiniteReal.lean: imports `Mathlib.Analysis.SpecialFunctions.Pow.Deriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18341/18513] Built PaperB.EvenClass2 (6.7s)
+warning: PaperB/EvenClass2.lean:29:0: automatically included section variable(s) unused in theorem `PaperB.Dpoly_double`:
+  [CharZero K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CharZero K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PaperB/EvenClass2.lean:35:0: automatically included section variable(s) unused in theorem `PaperB.Fpoly_double`:
+  [CharZero K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CharZero K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: PaperB/EvenClass2.lean:147:0: 'PaperB.class1_of_class2' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperB/EvenClass2.lean:148:0: 'PaperB.even_class2' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperB/EvenClass2.lean:149:0: 'PaperB.even_class2_Y' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperB/EvenClass2.lean:150:0: 'PaperB.order_four_U' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18343/18513] Built PaperA.Higher (8.3s)
+warning: PaperA/Higher.lean: imports `Mathlib.Analysis.Calculus.MeanValue` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperA/Higher.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Deriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18344/18513] Ran PaperA.Higher:irArts
+warning: PaperA/Higher.lean: imports `Mathlib.Analysis.Calculus.MeanValue` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperA/Higher.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Deriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18345/18513] Built PaperA.WeightedBezout3 (9.4s)
+warning: PaperA/WeightedBezout3.lean: imports `Mathlib.LinearAlgebra.Matrix.Adjugate` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: PaperA/WeightedBezout3.lean:257:0: 'DiscreteSmoothing.Count.weighted_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18346/18513] Ran PaperA.WeightedBezout3:irArts
+warning: PaperA/WeightedBezout3.lean: imports `Mathlib.LinearAlgebra.Matrix.Adjugate` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [18347/18513] Built PaperB.OneZeroY4 (7.2s)
+info: PaperB/OneZeroY4.lean:198:0: 'PaperB.one_zero_four_Y_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18349/18513] Built DiscreteSmoothing.Recipe (26s)
 warning: DiscreteSmoothing/Recipe.lean: imports `Mathlib.Algebra.Polynomial.Div` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
 warning: DiscreteSmoothing/Recipe.lean: imports `Mathlib.Algebra.Polynomial.FieldDivision` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
 warning: DiscreteSmoothing/Recipe.lean:81:61: Variable name `hm` is not explicitly referenced.
@@ -102,10 +821,215 @@ Hint: The binding can be removed (if unused) or named `_` (if used implicitly). 
   [apply] _m
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [5792/5803] Ran DiscreteSmoothing.Recipe:irArts
+⚠ [18350/18513] Ran DiscreteSmoothing.Recipe:irArts
 warning: DiscreteSmoothing/Recipe.lean: imports `Mathlib.Algebra.Polynomial.Div` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
 warning: DiscreteSmoothing/Recipe.lean: imports `Mathlib.Algebra.Polynomial.FieldDivision` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
-⚠ [5793/5803] Built DiscreteSmoothing.Main (8.1s)
+⚠ [18351/18513] Built PaperB.Density (10s)
+warning: PaperB/Density.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperB/Density.lean:40:9: `Finset.prod_le_prod_of_subset_of_one_le'` has been deprecated: Use `Finset.prod_le_prod_of_subset_of_one_le` instead
+
+Hint: Replace the deprecated name:
+  prod_le_prod_of_subset_of_one_le'̵
+warning: PaperB/Density.lean:44:15: Variable name `p` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _p
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: PaperB/Density.lean:54:8: `Nat.prod_pow_factorization_eq_self` has been deprecated: Use `Nat.factorization_prod_pow_eq_self` instead
+
+Hint: Replace the deprecated name:
+  N̵a̵t̵.̵p̵r̵o̵d̵_̵p̵o̵w̵_̵f̵a̵c̵t̵o̵r̵i̵z̵a̵t̵i̵o̵n̵_̵e̵q̵_̵s̵e̵l̵f̵N̲a̲t̲.̲f̲a̲c̲t̲o̲r̲i̲z̲a̲t̲i̲o̲n̲_̲p̲r̲o̲d̲_̲p̲o̲w̲_̲e̲q̲_̲s̲e̲l̲f̲
+warning: PaperB/Density.lean:78:50: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: PaperB/Density.lean:87:30: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: PaperB/Density.lean:151:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: PaperB/Density.lean:151:58: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: PaperB/Density.lean:151:69: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: PaperB/Density.lean:156:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: PaperB/Density.lean:156:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: PaperB/Density.lean:156:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: PaperB/Density.lean:181:11: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: PaperB/Density.lean:216:24: Variable name `hθ0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hθ0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: PaperB/Density.lean:272:68: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+info: PaperB/Density.lean:320:0: 'PaperB.Density.J_mul_rad' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperB/Density.lean:321:0: 'PaperB.Density.lemma_2_5_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18352/18513] Ran PaperB.Density:irArts
+warning: PaperB/Density.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18353/18513] Built PaperA.GenericDivision (6.6s)
+warning: PaperA/GenericDivision.lean:35:125: This simp argument is unused:
+  derivative_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Fw, Ww, Dw, ↓reduceIte, derivative_mul, derivative_X, derivative_pow, mul_zero, pow_zero,
+    Nat.add_sub_cancel, Nat.zero_sub, mul_one, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PaperA/GenericDivision.lean:36:29: This simp argument is unused:
+  add_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Fw, Ww, Dw, ↓reduceIte, derivative_mul, derivative_X, derivative_pow, mul_zero, pow_zero,
+    Nat.add_sub_cancel, derivative_one, Nat.zero_sub, mul_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PaperA/GenericDivision.lean:38:68: This simp argument is unused:
+  derivative_X_pow
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Fw, Ww, Dw, one_ne_zero, ↓reduceIte, derivative_mul, derivative_pow, derivative_sub, derivative_X,
+    derivative_C, Nat.add_sub_cancel, mul_one, sub_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PaperA/GenericDivision.lean:41:66: This simp argument is unused:
+  show (2 : ℕ) - 1 = 1 by rfl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [map_add, map_mul, map_natCast, map_ofNat, map_one, pow_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PaperA/GenericDivision.lean:146:29: Variable name `he` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _he
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: PaperA/GenericDivision.lean:146:42: Variable name `hm` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hm
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: PaperA/GenericDivision.lean:205:12: `Polynomial.ext` has been deprecated: Use `AddMonoidAlgebra.ext` instead
+
+Note: The updated constant has a different type:
+  ∀ {R : Type u_1} {M : Type u_4} [inst : Semiring R] {x y : AddMonoidAlgebra R M}, x.coeff = y.coeff → x = y
+instead of
+  ∀ {R : Type u} [inst : Semiring R] {p q : R[X]}, (∀ (n : ℕ), p.coeff n = q.coeff n) → p = q
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.ext` to `AddMonoidAlgebra.ext x`).
+info: PaperA/GenericDivision.lean:239:0: 'DiscreteSmoothing.Count.eqn_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperA/GenericDivision.lean:240:0: 'DiscreteSmoothing.Count.eqn_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperA/GenericDivision.lean:241:0: 'DiscreteSmoothing.Count.division_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18355/18513] Built PaperB.Orbits (11s)
+warning: PaperB/Orbits.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperB/Orbits.lean:79:34: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: PaperB/Orbits.lean:81:34: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: PaperB/Orbits.lean:77:0: automatically included section variable(s) unused in theorem `PaperB.Orbits.coeff_diffPoly`:
+  [Algebra ℚ Qb]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Algebra ℚ Qb] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PaperB/Orbits.lean:86:0: automatically included section variable(s) unused in theorem `PaperB.Orbits.eval_diffPoly`:
+  [Algebra ℚ Qb]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Algebra ℚ Qb] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: PaperB/Orbits.lean:169:0: 'PaperB.Orbits.ncard_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperB/Orbits.lean:170:0: 'PaperB.Orbits.degree_dvd_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperB/Orbits.lean:171:0: 'PaperB.Orbits.exists_separating_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperB/Orbits.lean:172:0: 'PaperB.Orbits.form_equivariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperB/Orbits.lean:173:0: 'PaperB.Orbits.eliminant' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18356/18513] Ran PaperB.Orbits:irArts
+warning: PaperB/Orbits.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [18357/18513] Built PaperB.OneZeroYGeneral (8.3s)
+info: PaperB/OneZeroYGeneral.lean:204:0: 'PaperB.one_zero_Y_injective_of_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperB/OneZeroYGeneral.lean:205:0: 'PaperB.one_zero_Y_injective_of_odd_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18359/18513] Built PaperB.CosGalois (17s)
+warning: PaperB/CosGalois.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperB/CosGalois.lean:34:0: automatically included section variable(s) unused in theorem `PaperB.zpow_val_eq_self`:
+  [Algebra ℚ L]
+  [IsCyclotomicExtension {N} ℚ L]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Algebra ℚ L] [IsCyclotomicExtension {N} ℚ L] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PaperB/CosGalois.lean:46:0: automatically included section variable(s) unused in theorem `PaperB.zpow_val_eq_inv`:
+  [Algebra ℚ L]
+  [IsCyclotomicExtension {N} ℚ L]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Algebra ℚ L] [IsCyclotomicExtension {N} ℚ L] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PaperB/CosGalois.lean:55:0: automatically included section variable(s) unused in theorem `PaperB.fix_iff`:
+  [IsCyclotomicExtension {N} ℚ L]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsCyclotomicExtension {N} ℚ L] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PaperB/CosGalois.lean:148:0: automatically included section variable(s) unused in theorem `PaperB.val_x`:
+  [NeZero N]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero N] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: PaperB/CosGalois.lean:191:0: 'PaperB.cos_galois' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18360/18513] Ran PaperB.CosGalois:irArts
+warning: PaperB/CosGalois.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18361/18513] Built PaperA.Scaling (7.7s)
+warning: PaperA/Scaling.lean:22:0: automatically included section variable(s) unused in theorem `DiscreteSmoothing.Count.QQ_scale`:
+  [IsDomain B]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsDomain B] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PaperA/Scaling.lean:33:0: automatically included section variable(s) unused in theorem `DiscreteSmoothing.Count.deriv_comp`:
+  [IsDomain B]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsDomain B] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PaperA/Scaling.lean:52:24: Variable name `hμ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hμ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+info: PaperA/Scaling.lean:297:0: 'DiscreteSmoothing.Count.eqn_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperA/Scaling.lean:298:0: 'DiscreteSmoothing.Count.feq_leading' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18363/18513] Built DiscreteSmoothing.Main (11s)
 warning: DiscreteSmoothing/Main.lean: imports `Mathlib.Analysis.Normed.Lp.lpSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
 warning: DiscreteSmoothing/Main.lean: imports `Mathlib.Algebra.Polynomial.Derivative` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
 warning: DiscreteSmoothing/Main.lean: imports `Mathlib.Algebra.Polynomial.Div` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
@@ -114,7 +1038,7 @@ warning: DiscreteSmoothing/Main.lean: imports `Mathlib.RingTheory.Polynomial.Che
 warning: DiscreteSmoothing/Main.lean: imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
 warning: DiscreteSmoothing/Main.lean: imports `Mathlib.Analysis.SpecialFunctions.Sqrt` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
 warning: DiscreteSmoothing/Main.lean: imports `Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
-⚠ [5794/5803] Ran DiscreteSmoothing.Main:irArts
+⚠ [18364/18513] Ran DiscreteSmoothing.Main:irArts
 warning: DiscreteSmoothing/Main.lean: imports `Mathlib.Analysis.Normed.Lp.lpSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
 warning: DiscreteSmoothing/Main.lean: imports `Mathlib.Algebra.Polynomial.Derivative` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
 warning: DiscreteSmoothing/Main.lean: imports `Mathlib.Algebra.Polynomial.Div` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
@@ -123,13 +1047,39 @@ warning: DiscreteSmoothing/Main.lean: imports `Mathlib.RingTheory.Polynomial.Che
 warning: DiscreteSmoothing/Main.lean: imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
 warning: DiscreteSmoothing/Main.lean: imports `Mathlib.Analysis.SpecialFunctions.Sqrt` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
 warning: DiscreteSmoothing/Main.lean: imports `Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
-ℹ [5795/5803] Built DiscreteSmoothing.Verify (3.0s)
+ℹ [18365/18513] Built PaperB.OneZeroYDegree (6.7s)
+info: PaperB/OneZeroYDegree.lean:143:0: 'PaperB.degree_Y_eq_of_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperB/OneZeroYDegree.lean:144:0: 'PaperB.degree_Y_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18367/18513] Built PaperB.OrbitsSolutions (9.6s)
+warning: PaperB/OrbitsSolutions.lean:78:12: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: PaperB/OrbitsSolutions.lean:76:0: automatically included section variable(s) unused in theorem `PaperB.solvesWith_Lfun`:
+  [CharZero K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CharZero K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PaperB/OrbitsSolutions.lean:110:0: automatically included section variable(s) unused in theorem `PaperB.coeffVec_injOn`:
+  [Algebra ℚ Qb]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Algebra ℚ Qb] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: PaperB/OrbitsSolutions.lean:174:0: 'PaperB.L_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperB/OrbitsSolutions.lean:175:0: 'PaperB.Yfun_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperB/OrbitsSolutions.lean:176:0: 'PaperB.lemma_orbits' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18369/18513] Built DiscreteSmoothing.Verify (2.9s)
 info: DiscreteSmoothing/Verify.lean:11:0: 'DiscreteSmoothing.fwdDiffPow_conv_square_summable' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: DiscreteSmoothing/Verify.lean:12:0: 'DiscreteSmoothing.smoothingRatio_set_nonempty_and_bddAbove' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: DiscreteSmoothing/Verify.lean:13:0: 'DiscreteSmoothing.main_smoothing_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: DiscreteSmoothing/Verify.lean:14:0: 'DiscreteSmoothing.smoothingRatio_sInf_eq_optimalConstant' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: DiscreteSmoothing/Verify.lean:15:0: 'DiscreteSmoothing.class1_recurrence_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [5797/5803] Built DiscreteSmoothing.Faithful (4.4s)
+ℹ [18371/18513] Built PaperA.Defs (4.6s)
+info: PaperA/Defs.lean:209:0: 'DiscreteSmoothing.Limit.finiteConst_eq_sInf_sSup' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperA/Defs.lean:210:0: 'DiscreteSmoothing.Limit.finiteConst_eq_smoothing' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18373/18513] Built DiscreteSmoothing.Faithful (4.0s)
 info: DiscreteSmoothing/Faithful.lean:405:0: 'DiscreteSmoothing.answer' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: DiscreteSmoothing/Faithful.lean:406:0: 'DiscreteSmoothing.complex_iff_real' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: DiscreteSmoothing/Faithful.lean:407:0: 'DiscreteSmoothing.class2_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -138,12 +1088,708 @@ info: DiscreteSmoothing/Faithful.lean:409:0: 'DiscreteSmoothing.smoothingRatio_e
 info: DiscreteSmoothing/Faithful.lean:410:0: 'DiscreteSmoothing.division' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: DiscreteSmoothing/Faithful.lean:411:0: 'DiscreteSmoothing.remainder_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: DiscreteSmoothing/Faithful.lean:412:0: 'DiscreteSmoothing.recurrence_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [5799/5803] Built DiscreteSmoothing.Ruleset (5.1s)
+⚠ [18375/18513] Built PaperA.Periodize (6.1s)
+warning: PaperA/Periodize.lean: imports `Mathlib.Analysis.Fourier.PoissonSummation` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperA/Periodize.lean: imports `Mathlib.Analysis.SpecialFunctions.ImproperIntegrals` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: PaperA/Periodize.lean:242:0: 'DiscreteSmoothing.Limit.fourier_vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperA/Periodize.lean:243:0: 'DiscreteSmoothing.Limit.periodize' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18376/18513] Ran PaperA.Periodize:irArts
+warning: PaperA/Periodize.lean: imports `Mathlib.Analysis.Fourier.PoissonSummation` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperA/Periodize.lean: imports `Mathlib.Analysis.SpecialFunctions.ImproperIntegrals` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [18377/18513] Built PaperA.Lower (5.1s)
+info: PaperA/Lower.lean:219:0: 'DiscreteSmoothing.Limit.theoremA_part1_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperA/Lower.lean:220:0: 'DiscreteSmoothing.Limit.theoremA_part1' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperA/Lower.lean:221:0: 'DiscreteSmoothing.Limit.limitConst_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperA/Lower.lean:222:0: 'DiscreteSmoothing.Limit.limitConst_eq_iInf_iSup' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18379/18513] Built DiscreteSmoothing.Ruleset (4.8s)
 info: DiscreteSmoothing/Ruleset.lean:191:0: 'DiscreteSmoothing.equations_written_out' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: DiscreteSmoothing/Ruleset.lean:192:0: 'DiscreteSmoothing.ruleset' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: DiscreteSmoothing/Ruleset.lean:193:0: 'DiscreteSmoothing.ruleset_class1' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: DiscreteSmoothing/Ruleset.lean:194:0: 'DiscreteSmoothing.ruleset_class2_even' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: DiscreteSmoothing/Ruleset.lean:195:0: 'DiscreteSmoothing.ruleset_class2_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: DiscreteSmoothing/Ruleset.lean:196:0: 'DiscreteSmoothing.without_unknown' depends on axioms: [propext, Classical.choice, Quot.sound]
-✔ [5801/5803] Built DiscreteSmoothing (2.9s)
-Build completed successfully (5803 jobs).
+⚠ [18381/18513] Built PaperB.EvenClass2Odd (7.7s)
+warning: PaperB/EvenClass2Odd.lean:60:43: This simp argument is unused:
+  derivative_X_pow
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Ahalf, Dhalf, derivative_mul, derivative_pow, derivative_sub, derivative_X, derivative_one,
+    sub_zero, mul_one, Nat.add_sub_cancel, map_natCast]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PaperB/EvenClass2Odd.lean:63:13: This simp argument is unused:
+  map_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [map_natCast, map_one, C_ofNat]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PaperB/EvenClass2Odd.lean:63:22: This simp argument is unused:
+  map_natCast
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [map_add, map_one, C_ofNat]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PaperB/EvenClass2Odd.lean:63:35: This simp argument is unused:
+  map_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [map_add, map_natCast, C_ofNat]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: PaperB/EvenClass2Odd.lean:164:0: 'PaperB.class2_odd_of_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperB/EvenClass2Odd.lean:165:0: 'PaperB.half_of_class2_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperB/EvenClass2Odd.lean:166:0: 'PaperB.even_class2_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperB/EvenClass2Odd.lean:167:0: 'PaperB.even_class2_odd_Y' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperB/EvenClass2Odd.lean:168:0: 'PaperB.inUOdd_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [18382/18513] Built DiscreteSmoothing (3.4s)
+⚠ [18386/18513] Built PaperB.Headline (6.2s)
+warning: PaperB/Headline.lean:57:22: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: PaperB/Headline.lean:54:89: This simp argument is unused:
+  derivative_map
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Polynomial.map_mul, Polynomial.map_pow, Polynomial.map_add, map_X, map_C, map_natCast,
+    map_ofNat] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: PaperB/Headline.lean:118:0: 'PaperB.C1_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperB/Headline.lean:119:0: 'PaperB.degree_C_order_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperB/Headline.lean:120:0: 'PaperB.degree_C_one_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18388/18513] Built PaperA.OrderFour (9.8s)
+info: PaperA/OrderFour.lean:80:0: 'DiscreteSmoothing.Limit.order_four_width_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18389/18513] Built PaperA.Higher2 (34s)
+warning: PaperA/Higher2.lean:87:81: This simp argument is unused:
+  map_pow
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [zero_add, pow_one, pow_zero, map_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: PaperA/Higher2.lean:461:0: 'DiscreteSmoothing.Limit.approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18392/18513] Built PaperA.SolutionCount (10s)
+warning: PaperA/SolutionCount.lean: imports `Mathlib.Analysis.Complex.Polynomial.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperA/SolutionCount.lean:101:39: `Polynomial.natDegree_eq_zero_of_derivative_eq_zero` has been deprecated: Use `Polynomial.derivative_eq_zero` instead
+
+Note: The updated constant has a different type:
+  ∀ {R : Type u} [inst : Semiring R] {p : R[X]} [HasUniqueDiv R], derivative p = 0 ↔ p.natDegree = 0
+instead of
+  ∀ {R : Type u} [inst : Semiring R] {p : R[X]} [HasUniqueDiv R], derivative p = 0 → p.natDegree = 0
+warning: PaperA/SolutionCount.lean:185:13: `Polynomial.ext` has been deprecated: Use `AddMonoidAlgebra.ext` instead
+
+Note: The updated constant has a different type:
+  ∀ {R : Type u_1} {M : Type u_4} [inst : Semiring R] {x y : AddMonoidAlgebra R M}, x.coeff = y.coeff → x = y
+instead of
+  ∀ {R : Type u} [inst : Semiring R] {p q : R[X]}, (∀ (n : ℕ), p.coeff n = q.coeff n) → p = q
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.ext` to `AddMonoidAlgebra.ext x`).
+info: PaperA/SolutionCount.lean:301:0: 'DiscreteSmoothing.Count.solution_count_of_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperA/SolutionCount.lean:302:0: 'DiscreteSmoothing.Count.solution_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18393/18513] Ran PaperA.SolutionCount:irArts
+warning: PaperA/SolutionCount.lean: imports `Mathlib.Analysis.Complex.Polynomial.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18394/18513] Built PaperA.Upper (14s)
+warning: PaperA/Upper.lean: imports `Mathlib.NumberTheory.LSeries.RiemannZeta` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: PaperA/Upper.lean:374:0: 'DiscreteSmoothing.Limit.theoremA_part2' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperA/Upper.lean:375:0: 'DiscreteSmoothing.Limit.theoremA_part3' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18395/18513] Ran PaperA.Upper:irArts
+warning: PaperA/Upper.lean: imports `Mathlib.NumberTheory.LSeries.RiemannZeta` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18396/18513] Built PaperA.FlowAll (16s)
+warning: PaperA/FlowAll.lean:161:33: Unused tactic linter: `beta_reduce` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PaperA/FlowAll.lean:161:74: Unused tactic linter: `beta_reduce` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+info: PaperA/FlowAll.lean:304:0: 'DiscreteSmoothing.Limit.flow_recursion' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18398/18513] Built PaperA.Higher3 (17s)
+warning: PaperA/Higher3.lean: imports `Mathlib.Analysis.Calculus.Deriv.Polynomial` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperA/Higher3.lean: imports `Mathlib.Topology.Algebra.Polynomial` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: PaperA/Higher3.lean:201:0: 'DiscreteSmoothing.Limit.branch_expansion_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperA/Higher3.lean:202:0: 'DiscreteSmoothing.Limit.branch_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18399/18513] Ran PaperA.Higher3:irArts
+warning: PaperA/Higher3.lean: imports `Mathlib.Analysis.Calculus.Deriv.Polynomial` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperA/Higher3.lean: imports `Mathlib.Topology.Algebra.Polynomial` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18400/18513] Built PaperB.OneZeroTwoOrbits (18s)
+warning: PaperB/OneZeroTwoOrbits.lean:39:4: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+info: PaperB/OneZeroTwoOrbits.lean:175:0: 'PaperB.one_zero_two_orbits' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18402/18513] Built PaperA.OrderFive (32s)
+warning: PaperA/OrderFive.lean: imports `Mathlib.Analysis.Calculus.Deriv.MeanValue` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperA/OrderFive.lean: imports `Mathlib.Analysis.Calculus.Deriv.Pow` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperA/OrderFive.lean:172:36: This simp argument is unused:
+  eval_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hQ, eval_mul, eval_pow, eval_X, eval_sub, eval_C, eval_add, derivative_add, derivative_sub,
+    derivative_mul, derivative_X_pow, derivative_X, derivative_C, eval_zero, zero_mul, zero_add, add_zero, mul_one,
+    eval_natCast, Nat.cast_ofNat, eval_ofNat]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PaperA/OrderFive.lean:172:46: This simp argument is unused:
+  eval_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hQ, eval_mul, eval_pow, eval_X, eval_sub, eval_C, eval_add, derivative_add, derivative_sub,
+    derivative_mul, derivative_X_pow, derivative_X, derivative_C, eval_one, zero_mul, zero_add, add_zero, mul_one,
+    eval_natCast, Nat.cast_ofNat, eval_ofNat]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PaperA/OrderFive.lean:172:96: This simp argument is unused:
+  eval_natCast
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hQ, eval_mul, eval_pow, eval_X, eval_sub, eval_C, eval_add, derivative_add, derivative_sub,
+    derivative_mul, derivative_X_pow, derivative_X, derivative_C, eval_one, eval_zero, zero_mul, zero_add, add_zero,
+    mul_one, Nat.cast_ofNat, eval_ofNat]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PaperA/OrderFive.lean:172:126: This simp argument is unused:
+  eval_ofNat
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hQ, eval_mul, eval_pow, eval_X, eval_sub, eval_C, eval_add, derivative_add, derivative_sub,
+    derivative_mul, derivative_X_pow, derivative_X, derivative_C, eval_one, eval_zero, zero_mul, zero_add, add_zero,
+    mul_one, eval_natCast, Nat.cast_ofNat]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: PaperA/OrderFive.lean:184:0: 'DiscreteSmoothing.Limit.order_five_width_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18403/18513] Ran PaperA.OrderFive:irArts
+warning: PaperA/OrderFive.lean: imports `Mathlib.Analysis.Calculus.Deriv.MeanValue` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperA/OrderFive.lean: imports `Mathlib.Analysis.Calculus.Deriv.Pow` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18404/18513] Built PaperB.Order4Degree (26s)
+warning: PaperB/Order4Degree.lean:184:29: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: PaperB/Order4Degree.lean:191:29: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: PaperB/Order4Degree.lean:184:29: This simp argument is unused:
+  if_pos rfl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Fpoly, Dpoly, mul_zero, pow_zero, mul_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PaperB/Order4Degree.lean:191:29: This simp argument is unused:
+  if_pos rfl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Fpoly, Dpoly, mul_zero, pow_zero, mul_one] at h ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: PaperB/Order4Degree.lean:222:0: 'PaperB.embed_cC' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperB/Order4Degree.lean:223:0: 'PaperB.conj_Y' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperB/Order4Degree.lean:224:0: 'PaperB.natDegree_minpoly_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperB/Order4Degree.lean:225:0: 'PaperB.C2_four_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperB/Order4Degree.lean:226:0: 'PaperB.degree_C_order_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18406/18513] Built PaperB.Order4Odd (30s)
+warning: PaperB/Order4Odd.lean: imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.RootsExtrema` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperB/Order4Odd.lean:118:30: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: PaperB/Order4Odd.lean:164:30: Variable name `j` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _j
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+info: PaperB/Order4Odd.lean:370:0: 'PaperB.Order4Odd.one_sub_T_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperB/Order4Odd.lean:371:0: 'PaperB.Order4Odd.order_four_odd_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperB/Order4Odd.lean:372:0: 'PaperB.Order4Odd.Y_odd_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperB/Order4Odd.lean:373:0: 'PaperB.Order4Odd.order_four_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18407/18513] Built PaperA.Genus (35s)
+warning: PaperA/Genus.lean: imports `Mathlib.Analysis.Complex.Polynomial.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: PaperA/Genus.lean:235:0: 'DiscreteSmoothing.Limit.genus_direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperA/Genus.lean:236:0: 'DiscreteSmoothing.Limit.genus_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18408/18513] Ran PaperA.Genus:irArts
+warning: PaperA/Genus.lean: imports `Mathlib.Analysis.Complex.Polynomial.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18409/18513] Built PaperB.OneZeroParts (19s)
+warning: PaperB/OneZeroParts.lean:105:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: PaperB/OneZeroParts.lean:126:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: PaperB/OneZeroParts.lean:303:15: `Set.mem_diff` has been deprecated: Use `Set.mem_sdiff` instead
+
+Hint: Replace the deprecated name:
+  Set.mem_s̲diff
+warning: PaperB/OneZeroParts.lean:303:29: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+info: PaperB/OneZeroParts.lean:334:0: 'PaperB.one_zero_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18411/18513] Ran PaperB.Order4Odd:irArts
+warning: PaperB/Order4Odd.lean: imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.RootsExtrema` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [18412/18513] Built PaperB.Order2Field (16s)
+info: PaperB/Order2Field.lean:96:0: 'PaperB.order_two_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18413/18513] Built PaperB.Order2Orbits (17s)
+info: PaperB/Order2Orbits.lean:126:0: 'PaperB.gcd_eq_of_embed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperB/Order2Orbits.lean:127:0: 'PaperB.order_two_orbits' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18414/18513] Built PaperA.LimitTheorem (36s)
+info: PaperA/LimitTheorem.lean:305:0: 'DiscreteSmoothing.Limit.theoremA_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperA/LimitTheorem.lean:306:0: 'DiscreteSmoothing.Limit.smoothing_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18418/18513] Built PaperB.OneZeroFour (18s)
+warning: PaperB/OneZeroFour.lean: imports `Mathlib.Algebra.Polynomial.SpecificDegree` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperB/OneZeroFour.lean:88:104: This simp argument is unused:
+  one_pow
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [eval_mul, eval_pow, eval_X, eval_sub, eval_C, eval_add, h1, mul_zero, zero_add, one_mul,
+    pow_one] at this
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PaperB/OneZeroFour.lean:93:30: This simp argument is unused:
+  eval_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [eval_mul, eval_pow, eval_X, eval_sub, eval_C, eval_add, derivative_sub, derivative_X, derivative_C,
+    sub_zero, mul_one, Nat.cast_one, one_mul, pow_one] at this
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: PaperB/OneZeroFour.lean:143:0: 'PaperB.cubic_irreducible' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperB/OneZeroFour.lean:144:0: 'PaperB.C2_one_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperB/OneZeroFour.lean:145:0: 'PaperB.degree_C_one_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18419/18513] Ran PaperB.OneZeroFour:irArts
+warning: PaperB/OneZeroFour.lean: imports `Mathlib.Algebra.Polynomial.SpecificDegree` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18420/18513] Built PaperB.Class2Double (15s)
+warning: PaperB/Class2Double.lean:26:29: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: PaperB/Class2Double.lean:33:29: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: PaperB/Class2Double.lean:26:29: This simp argument is unused:
+  if_pos rfl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Fpoly, Dpoly, mul_zero, pow_zero, mul_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PaperB/Class2Double.lean:33:29: This simp argument is unused:
+  if_pos rfl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Fpoly, Dpoly, mul_zero, pow_zero, mul_one] at h ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: PaperB/Class2Double.lean:97:0: 'PaperB.C2_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperB/Class2Double.lean:98:0: 'PaperB.natDegree_minpoly_sq_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperB/Class2Double.lean:99:0: 'PaperB.degree_C_class2_one_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18421/18513] Built PaperB.OneZeroFourDegree (19s)
+warning: PaperB/OneZeroFourDegree.lean:95:67: This simp argument is unused:
+  aeval_C
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [map_mul, map_pow, map_sub, map_add, aeval_X, map_one, eq_intCast, map_ofNat, map_natCast,
+    Int.cast_add, Int.cast_natCast, Int.cast_ofNat] at hid
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PaperB/OneZeroFourDegree.lean:95:76: This simp argument is unused:
+  eq_intCast
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [map_mul, map_pow, map_sub, map_add, aeval_X, map_one, aeval_C, map_ofNat, map_natCast,
+    Int.cast_add, Int.cast_natCast, Int.cast_ofNat] at hid
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PaperB/OneZeroFourDegree.lean:95:112: This simp argument is unused:
+  Int.cast_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [map_mul, map_pow, map_sub, map_add, aeval_X, map_one, aeval_C, eq_intCast, map_ofNat, map_natCast,
+    Int.cast_natCast, Int.cast_ofNat] at hid
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PaperB/OneZeroFourDegree.lean:96:4: This simp argument is unused:
+  Int.cast_natCast
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [map_mul, map_pow, map_sub, map_add, aeval_X, map_one, aeval_C, eq_intCast, map_ofNat, map_natCast,
+    Int.cast_add, Int.cast_ofNat] at hid
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PaperB/OneZeroFourDegree.lean:96:22: This simp argument is unused:
+  Int.cast_ofNat
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [map_mul, map_pow, map_sub, map_add, aeval_X, map_one, aeval_C, eq_intCast, map_ofNat, map_natCast,
+    Int.cast_add, Int.cast_natCast] at hid
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PaperB/OneZeroFourDegree.lean:254:22: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: PaperB/OneZeroFourDegree.lean:251:89: This simp argument is unused:
+  derivative_map
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Polynomial.map_mul, Polynomial.map_pow, Polynomial.map_add, map_X, map_C, map_natCast,
+    map_ofNat] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PaperB/OneZeroFourDegree.lean:284:4: Unused tactic linter: `try` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+info: PaperB/OneZeroFourDegree.lean:290:0: 'PaperB.minpoly_c_degree4' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperB/OneZeroFourDegree.lean:291:0: 'PaperB.one_zero_four_Y_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperB/OneZeroFourDegree.lean:292:0: 'PaperB.degree_C_one_four_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18422/18513] Built PaperA.Universal (28s)
+warning: PaperA/Universal.lean:527:8: Unused tactic linter: `try` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PaperA/Universal.lean:531:8: Unused tactic linter: there are no goals left for `try ring`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+info: PaperA/Universal.lean:610:0: 'DiscreteSmoothing.Limit.universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18426/18513] Built PaperB.OneZeroEvenDegree (5.5s)
+info: PaperB/OneZeroEvenDegree.lean:73:0: 'PaperB.degree_C_even_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18428/18513] Built PaperB.Order2Count (5.0s)
+info: PaperB/Order2Count.lean:117:0: 'PaperB.order_two_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperB/Order2Count.lean:118:0: 'PaperB.cC_eq_neg_T' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperB/Order2Count.lean:119:0: 'PaperB.order_two_splitting' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18430/18513] Built PaperB.OneZeroPartsFour (7.4s)
+warning: PaperB/OneZeroPartsFour.lean:98:15: `Set.mem_diff` has been deprecated: Use `Set.mem_sdiff` instead
+
+Hint: Replace the deprecated name:
+  Set.mem_s̲diff
+warning: PaperB/OneZeroPartsFour.lean:98:29: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+info: PaperB/OneZeroPartsFour.lean:105:0: 'PaperB.one_zero_four_parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18432/18513] Built PaperA.GenusZero (10s)
+warning: PaperA/GenusZero.lean: imports `Mathlib.FieldTheory.Separable` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperA/GenusZero.lean:103:33: This simp argument is unused:
+  derivative_X_pow
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [derivative_mul, derivative_pow, derivative_sub, derivative_one, derivative_X, map_natCast, C_add,
+    Nat.cast_ofNat, map_ofNat]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: PaperA/GenusZero.lean:194:0: 'DiscreteSmoothing.Limit.genus_width_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperA/GenusZero.lean:195:0: 'DiscreteSmoothing.Limit.genus_width_one_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperA/GenusZero.lean:196:0: 'DiscreteSmoothing.Limit.genus_width_one_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18433/18513] Ran PaperA.GenusZero:irArts
+warning: PaperA/GenusZero.lean: imports `Mathlib.FieldTheory.Separable` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18434/18513] Built PaperA.TwoClasses (8.0s)
+warning: PaperA/TwoClasses.lean: imports `Mathlib.Analysis.Calculus.LocalExtr.Rolle` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: PaperA/TwoClasses.lean:340:0: 'DiscreteSmoothing.Limit.lemma_finite_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperA/TwoClasses.lean:341:0: 'DiscreteSmoothing.Limit.theoremB_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperA/TwoClasses.lean:342:0: 'DiscreteSmoothing.Limit.theoremB_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperA/TwoClasses.lean:343:0: 'DiscreteSmoothing.Limit.smoothing_limit_class2' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18435/18513] Ran PaperA.TwoClasses:irArts
+warning: PaperA/TwoClasses.lean: imports `Mathlib.Analysis.Calculus.LocalExtr.Rolle` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [18436/18513] Built PaperB.OrbitField (10s)
+info: PaperB/OrbitField.lean:129:0: 'PaperB.adjoin_cos_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperB/OrbitField.lean:130:0: 'PaperB.order_two_orbit_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperB/OrbitField.lean:131:0: 'PaperB.order_two_orbit_field_KQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18438/18513] Built PaperB.Order4OddForward (14s)
+info: PaperB/Order4OddForward.lean:245:0: 'PaperB.Order4Odd.T_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperB/Order4OddForward.lean:246:0: 'PaperB.Order4Odd.order_four_odd_forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperB/Order4OddForward.lean:247:0: 'PaperB.Order4Odd.order_four_odd_U' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18440/18513] Built PaperA.Stability (3.6s)
+info: PaperA/Stability.lean:212:0: 'DiscreteSmoothing.Limit.interpolation_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperA/Stability.lean:213:0: 'DiscreteSmoothing.Limit.polyMin_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18442/18513] Built PaperA.Extremal1 (5.2s)
+warning: PaperA/Extremal1.lean: imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.Series` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperA/Extremal1.lean: imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: PaperA/Extremal1.lean:263:0: 'DiscreteSmoothing.Limit.gfun_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperA/Extremal1.lean:264:0: 'DiscreteSmoothing.Limit.product_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18443/18513] Ran PaperA.Extremal1:irArts
+warning: PaperA/Extremal1.lean: imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.Series` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperA/Extremal1.lean: imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [18444/18513] Built PaperB (5.3s)
+ℹ [18447/18513] Built PaperA.JacobiPoly (6.2s)
+info: PaperA/JacobiPoly.lean:348:0: 'DiscreteSmoothing.Limit.jp_zeros' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperA/JacobiPoly.lean:349:0: 'DiscreteSmoothing.Limit.jp_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperA/JacobiPoly.lean:350:0: 'DiscreteSmoothing.Limit.peaks' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18449/18513] Built PaperA.Sonine (3.4s)
+warning: PaperA/Sonine.lean: imports `Mathlib.Analysis.SpecialFunctions.Pow.Deriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: PaperA/Sonine.lean:77:0: 'DiscreteSmoothing.Limit.En_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperA/Sonine.lean:78:0: 'DiscreteSmoothing.Limit.jp_sys' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18450/18513] Ran PaperA.Sonine:irArts
+warning: PaperA/Sonine.lean: imports `Mathlib.Analysis.SpecialFunctions.Pow.Deriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [18451/18513] Built PaperA.Extremal2 (5.2s)
+info: PaperA/Extremal2.lean:149:0: 'DiscreteSmoothing.Limit.unique_of_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18453/18513] Built PaperA.Extremal3 (4.3s)
+info: PaperA/Extremal3.lean:253:0: 'DiscreteSmoothing.Limit.extremal_class1' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18455/18513] Built PaperA.BesselSeries (5.7s)
+warning: PaperA/BesselSeries.lean: imports `Mathlib.Analysis.Normed.Group.Tannery` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: PaperA/BesselSeries.lean:267:0: 'DiscreteSmoothing.Limit.FG_sys' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperA/BesselSeries.lean:268:0: 'DiscreteSmoothing.Limit.P_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperA/BesselSeries.lean:269:0: 'DiscreteSmoothing.Limit.D_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18456/18513] Ran PaperA.BesselSeries:irArts
+warning: PaperA/BesselSeries.lean: imports `Mathlib.Analysis.Normed.Group.Tannery` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [18457/18513] Built PaperA.LowOrders (4.4s)
+info: PaperA/LowOrders.lean:161:0: 'DiscreteSmoothing.Limit.order_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperA/LowOrders.lean:162:0: 'DiscreteSmoothing.Limit.limit_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperA/LowOrders.lean:163:0: 'DiscreteSmoothing.Limit.order_two_class2' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperA/LowOrders.lean:164:0: 'DiscreteSmoothing.Limit.order_one_two_smoothing' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperA/LowOrders.lean:165:0: 'DiscreteSmoothing.Limit.order_eight_width_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18459/18513] Built PaperA.BesselZero (5.8s)
+warning: PaperA/BesselZero.lean: imports `Mathlib.Analysis.Calculus.Deriv.MeanValue` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperA/BesselZero.lean: imports `Mathlib.Analysis.Calculus.Deriv.Slope` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: PaperA/BesselZero.lean:150:0: 'DiscreteSmoothing.Limit.first_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18460/18513] Ran PaperA.BesselZero:irArts
+warning: PaperA/BesselZero.lean: imports `Mathlib.Analysis.Calculus.Deriv.MeanValue` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperA/BesselZero.lean: imports `Mathlib.Analysis.Calculus.Deriv.Slope` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [18461/18513] Built PaperA.Extremal4 (9.8s)
+info: PaperA/Extremal4.lean:244:0: 'DiscreteSmoothing.Limit.node_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperA/Extremal4.lean:245:0: 'DiscreteSmoothing.Limit.zeros_of_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18463/18513] Built PaperA.BesselFinite (4.4s)
+warning: PaperA/BesselFinite.lean:90:0: automatically included section variable(s) unused in theorem `DiscreteSmoothing.Limit.q_pos`:
+  ha
+  hτ
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit ha hτ in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: PaperA/BesselFinite.lean:220:0: 'DiscreteSmoothing.Limit.finite_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperA/BesselFinite.lean:221:0: 'DiscreteSmoothing.Limit.finite_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperA/BesselFinite.lean:222:0: 'DiscreteSmoothing.Limit.BP_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18465/18513] Built PaperA.BesselBounds (4.9s)
+warning: PaperA/BesselBounds.lean: imports `Mathlib.Analysis.SpecialFunctions.Gamma.Beta` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperA/BesselBounds.lean: imports `Mathlib.Analysis.SpecialFunctions.Bessel` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperA/BesselBounds.lean:171:13: This simp argument is unused:
+  Pi.pow_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Pi.mul_apply, Pi.div_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PaperA/BesselBounds.lean:171:27: This simp argument is unused:
+  Pi.mul_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Pi.pow_apply, Pi.div_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: PaperA/BesselBounds.lean:253:0: 'DiscreteSmoothing.Limit.bounds_F' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18466/18513] Ran PaperA.BesselBounds:irArts
+warning: PaperA/BesselBounds.lean: imports `Mathlib.Analysis.SpecialFunctions.Gamma.Beta` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperA/BesselBounds.lean: imports `Mathlib.Analysis.SpecialFunctions.Bessel` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18467/18513] Built PaperA.Extremal5 (7.6s)
+warning: PaperA/Extremal5.lean: imports `Mathlib.Analysis.Real.Pi.Bounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: PaperA/Extremal5.lean:443:0: 'DiscreteSmoothing.Limit.extremal_structure' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperA/Extremal5.lean:444:0: 'DiscreteSmoothing.Limit.extremal_type_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18468/18513] Ran PaperA.Extremal5:irArts
+warning: PaperA/Extremal5.lean: imports `Mathlib.Analysis.Real.Pi.Bounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [18469/18513] Built PaperA.ScaleN (4.0s)
+info: PaperA/ScaleN.lean:54:0: 'DiscreteSmoothing.Limit.extremal_convergence' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18471/18513] Built PaperA.BesselMain (9.1s)
+warning: PaperA/BesselMain.lean: imports `Mathlib.Analysis.SpecialFunctions.Stirling` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperA/BesselMain.lean: imports `Mathlib.Analysis.SpecialFunctions.Gamma.BohrMollerup` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: PaperA/BesselMain.lean:451:0: 'DiscreteSmoothing.Limit.bessel_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperA/BesselMain.lean:452:0: 'DiscreteSmoothing.Limit.double_factorial_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperA/BesselMain.lean:453:0: 'DiscreteSmoothing.Limit.large_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18472/18513] Ran PaperA.BesselMain:irArts
+warning: PaperA/BesselMain.lean: imports `Mathlib.Analysis.SpecialFunctions.Stirling` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperA/BesselMain.lean: imports `Mathlib.Analysis.SpecialFunctions.Gamma.BohrMollerup` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [18473/18513] Built PaperA.Integer1 (7.4s)
+info: PaperA/Integer1.lean:232:0: 'DiscreteSmoothing.Limit.finite_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18475/18513] Built PaperA.Extremal6 (8.4s)
+info: PaperA/Extremal6.lean:203:0: 'DiscreteSmoothing.Limit.extremal_class2' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18477/18513] Built PaperA.OddShape (6.6s)
+warning: PaperA/OddShape.lean:15:5: Variable name `hL` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hL
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: PaperA/OddShape.lean:66:85: This simp argument is unused:
+  derivative_X_pow
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [one_ne_zero, ite_false, derivative_sub, derivative_C, derivative_mul, derivative_pow,
+    derivative_one, derivative_X, Nat.add_sub_cancel, map_natCast, map_ofNat]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: PaperA/OddShape.lean:198:0: 'DiscreteSmoothing.Limit.odd_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18479/18513] Built PaperA.Integer2 (9.3s)
+warning: PaperA/Integer2.lean: imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: PaperA/Integer2.lean:452:0: 'DiscreteSmoothing.Limit.values_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperA/Integer2.lean:453:0: 'DiscreteSmoothing.Limit.monic_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperA/Integer2.lean:454:0: 'DiscreteSmoothing.Limit.integer_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18480/18513] Ran PaperA.Integer2:irArts
+warning: PaperA/Integer2.lean: imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [18481/18513] Built PaperA.Class2Limit (3.9s)
+info: PaperA/Class2Limit.lean:102:0: 'DiscreteSmoothing.Limit.class2_tlu' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperA/Class2Limit.lean:103:0: 'DiscreteSmoothing.Limit.values_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18483/18513] Built PaperA.Expansion (6.1s)
+warning: PaperA/Expansion.lean:93:19: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+warning: PaperA/Expansion.lean:221:28: Unused tactic linter: `try` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+info: PaperA/Expansion.lean:307:0: 'DiscreteSmoothing.Limit.analytic_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperA/Expansion.lean:308:0: 'DiscreteSmoothing.Limit.w_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18485/18513] Built PaperA.Exterior (7.9s)
+warning: PaperA/Exterior.lean: imports `Mathlib.Analysis.Complex.HasPrimitives` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperA/Exterior.lean: imports `Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperA/Exterior.lean: imports `Mathlib.Algebra.Polynomial.Reverse` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperA/Exterior.lean:33:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: PaperA/Exterior.lean:115:101: Variable name `hE` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hE
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: PaperA/Exterior.lean:197:45: This simp argument is unused:
+  pow_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Pi.mul_apply, Nat.cast_ofNat] at d4 ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: PaperA/Exterior.lean:313:0: 'DiscreteSmoothing.Limit.exterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18486/18513] Ran PaperA.Exterior:irArts
+warning: PaperA/Exterior.lean: imports `Mathlib.Analysis.Complex.HasPrimitives` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperA/Exterior.lean: imports `Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperA/Exterior.lean: imports `Mathlib.Algebra.Polynomial.Reverse` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18487/18513] Built PaperA.OddAlgebra (7.8s)
+warning: PaperA/OddAlgebra.lean:224:93: this constant has no effect on the linear combination; it can be dropped from the term
+info: PaperA/OddAlgebra.lean:230:0: 'DiscreteSmoothing.Limit.solves_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperA/OddAlgebra.lean:231:0: 'DiscreteSmoothing.Limit.odd_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18489/18513] Built PaperA.PhaseRoot (9.4s)
+warning: PaperA/PhaseRoot.lean: imports `Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperA/PhaseRoot.lean: imports `Mathlib.MeasureTheory.Integral.IntervalIntegral.MeanValue` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: PaperA/PhaseRoot.lean:228:0: 'DiscreteSmoothing.Limit.ph_expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18490/18513] Ran PaperA.PhaseRoot:irArts
+warning: PaperA/PhaseRoot.lean: imports `Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperA/PhaseRoot.lean: imports `Mathlib.MeasureTheory.Integral.IntervalIntegral.MeanValue` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18491/18513] Built PaperA.Integer3 (17s)
+warning: PaperA/Integer3.lean: imports `Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: PaperA/Integer3.lean:111:0: 'DiscreteSmoothing.Limit.sine_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18492/18513] Ran PaperA.Integer3:irArts
+warning: PaperA/Integer3.lean: imports `Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18493/18513] Built PaperA.Selection (9.9s)
+warning: PaperA/Selection.lean: imports `Mathlib.Analysis.Complex.ExponentialBounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperA/Selection.lean:46:62: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PaperA/Selection.lean:46:62: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: PaperA/Selection.lean:64:45: Variable name `hs` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hs
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+info: PaperA/Selection.lean:203:0: 'DiscreteSmoothing.Limit.asymptotics' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18494/18513] Ran PaperA.Selection:irArts
+warning: PaperA/Selection.lean: imports `Mathlib.Analysis.Complex.ExponentialBounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18495/18513] Built PaperA.Parity (13s)
+warning: PaperA/Parity.lean:37:8: `mul_le_one₀` has been deprecated: No replacement, use constituent lemmas from proof.
+warning: PaperA/Parity.lean:72:24: This simp argument is unused:
+  h4
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [derivative_mul, derivative_sub, derivative_one, derivative_X, derivative_pow, eval_sub, eval_C,
+    eval_mul, eval_pow, eval_X, eval_one, eval_add, eval_zero, Nat.cast_ofNat, Nat.reduceSub, pow_one, eval_ofNat]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PaperA/Parity.lean:72:79: This simp argument is unused:
+  eval_ofNat
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [derivative_mul, derivative_sub, derivative_one, derivative_X, derivative_pow, eval_sub, eval_C,
+    eval_mul, eval_pow, eval_X, eval_one, eval_add, h4, eval_zero, Nat.cast_ofNat, Nat.reduceSub, pow_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PaperA/Parity.lean:79:5: Variable name `hWm` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hWm
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+info: PaperA/Parity.lean:285:0: 'DiscreteSmoothing.Limit.odd_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperA/Parity.lean:286:0: 'DiscreteSmoothing.Limit.parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18497/18513] Built PaperA.PhaseRoot2 (15s)
+warning: PaperA/PhaseRoot2.lean:66:0: automatically included section variable(s) unused in theorem `DiscreteSmoothing.Limit.W_sq_deriv`:
+  hWp
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hWp in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: PaperA/PhaseRoot2.lean:272:0: 'DiscreteSmoothing.Limit.phase_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18499/18513] Built PaperA.OrderTwo (16s)
+info: PaperA/OrderTwo.lean:206:0: 'DiscreteSmoothing.Limit.order_two_class1' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperA/OrderTwo.lean:207:0: 'DiscreteSmoothing.Limit.limit_two_class1' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperA/OrderTwo.lean:208:0: 'DiscreteSmoothing.Limit.limit_four_class2' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperA/OrderTwo.lean:209:0: 'DiscreteSmoothing.Limit.order_four_class2_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperA/OrderTwo.lean:210:0: 'DiscreteSmoothing.Limit.W_order_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18501/18513] Built PaperA.ZeroShift (4.9s)
+info: PaperA/ZeroShift.lean:203:0: 'DiscreteSmoothing.Limit.numbering' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PaperA/ZeroShift.lean:204:0: 'DiscreteSmoothing.Limit.finite_sine' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18503/18513] Built PaperA.SelectionMain (24s)
+warning: PaperA/SelectionMain.lean:119:55: `IsMaxOn.on_subset` has been deprecated: Use `IsMaxOn.of_subset` instead
+warning: PaperA/SelectionMain.lean:299:42: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+warning: PaperA/SelectionMain.lean:456:40: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+warning: PaperA/SelectionMain.lean:465:40: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+info: PaperA/SelectionMain.lean:578:0: 'DiscreteSmoothing.Limit.Sol.selection_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18505/18513] Built PaperA.Displacement (7.3s)
+info: PaperA/Displacement.lean:300:0: 'DiscreteSmoothing.Limit.zero_displacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18507/18513] Built PaperA.SelectionRule (5.8s)
+warning: PaperA/SelectionRule.lean: imports `Mathlib.Analysis.Calculus.Deriv.Star` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PaperA/SelectionRule.lean:164:6: Unused tactic linter: `beta_reduce` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+info: PaperA/SelectionRule.lean:209:0: 'DiscreteSmoothing.Limit.selection_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18508/18513] Ran PaperA.SelectionRule:irArts
+warning: PaperA/SelectionRule.lean: imports `Mathlib.Analysis.Calculus.Deriv.Star` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18509/18513] Built PaperA.SeriesSelection (18s)
+warning: PaperA/SeriesSelection.lean: imports `Mathlib.Analysis.Complex.Polynomial.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: PaperA/SeriesSelection.lean:338:0: 'DiscreteSmoothing.Limit.series_selection' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18510/18513] Ran PaperA.SeriesSelection:irArts
+warning: PaperA/SeriesSelection.lean: imports `Mathlib.Analysis.Complex.Polynomial.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [18511/18513] Built PaperA (2.6s)
+Build completed successfully (18513 jobs).
