@@ -141,5 +141,6 @@ W_\nu(X) = W(X) + \frac{W_1(X)}{4\nu^2} + O(\nu^{-4}), \qquad W_1(X) = \frac{X(X
 
   The terms of degree $k$ and $k - 1$ cancel, so $W_1$ has degree at most $k-2$, and $W_1(0) = k\thinspace w\thinspace W(0)/3$ as in Section 5. Numerically (`numerics/limit_correction.py`), for $k = 4$ this predicts the relative corrections $\nu^2(w_{\nu,i} - w_i)/w_i \to (4.5457, 1.9357, 0.5469)$ for $i = 0, 1, 2$; the finite problem gives $(4.54791, 1.93613, 0.54696)$ at $n = 80$, with differences of order $n^{-2}$.
 
+- A consequence for the limit problem itself: by Theorem A (1) of 01, $E_1(k) \le (n + k/2)^kC_{k,n,1}$ for every $n$, so $\mathcal E(\varepsilon) \ge \mathcal E(0)$ for the infinitely many $\varepsilon = 1/(2n+k)^2$ accumulating at 0, hence $\mathcal E'(0) \ge 0$, that is $w_{k-2} \ge 0$: the roots of $W$ have a nonpositive sum. Numerically $w_{k-2} > 0$ for $2 \le k \le 11$ (from 2.4674 at $k = 2$ to 116.497 at $k = 11$), and then $(n + k/2)^kC_{k,n,1}$ decreases to its limit for large $n$.
 - The class 2 limits at even widths follow from the doubling identity $C_{2k,2m,2} = C_{k,m,1}^2$: $(2m + k)^{2k}C_{2k,2m,2} = 4^k\thinspace \mathcal E_k(1/(2m+k)^2)^2$.
 - We did not find this expansion in the literature searched for 01 (Section 8 there).
