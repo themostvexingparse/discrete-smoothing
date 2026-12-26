@@ -5,7 +5,13 @@ Take a sequence of numbers, replace every entry by a weighted average of its nei
 For a kernel $u$ supported on the integers from $-n$ to $n$, symmetric and with sum 1, roughness of order $k$ is measured by
 
 ```math
-\sup_{0\ne f\in\ell^2(\mathbb Z)}\frac{\lVert\nabla^k(u*f)\rVert_2}{\lVert f\rVert_2},\qquad (\nabla g)(j)=g(j+1)-g(j).
+\sup_{0\ne f\in\ell^2(\mathbb Z)}\frac{\lVert\nabla^k(u*f)\rVert_2}{\lVert f\rVert_2}
+```
+
+where $\nabla$ is the difference of neighbours:
+
+```math
+(\nabla g)(i)=g(i+1)-g(i)
 ```
 
 The smallest possible value, over all such kernels, is the sharp constant $C_{k,n,1}$. If the Fourier transform of $u$ also has to be non-negative, it is $C_{k,n,2}$. Kravitz and Steinerberger, Richardson, and Gaitán, Garzón and Madrid ([arXiv:2604.25074](https://arxiv.org/abs/2604.25074)) found these constants for some orders, and the last paper asks for the others.
@@ -14,7 +20,16 @@ This repository contains an exact algebraic description of the constant and of t
 
 ## The result
 
-Put $(m,h,e)=(n,2,0)$ for the first class and $(\lfloor n/2\rfloor,4,n\bmod2)$ for the second. For a monic polynomial $Q$ of degree $m\ge1$ let
+Three numbers depend on the class $j$ and the width $n$:
+
+```math
+(m,h,e)=\begin{cases}
+(n,\ 2,\ 0) & \text{if } j=1 \cr
+(\lfloor n/2\rfloor,\ 4,\ n\bmod 2) & \text{if } j=2
+\end{cases}
+```
+
+For a monic polynomial $Q$ of degree $m\ge1$ let
 
 ```math
 F(t)=t^k(t-1)^{2e}Q(t)^h
@@ -27,18 +42,37 @@ kQ(t)+htQ'(t) & \text{if } e=0 \cr
 \end{cases}
 ```
 
-and divide with remainder: $F=D^2H+R$. Then $D$ divides $R'$.
+and divide $F$ by $D^2$ with remainder:
 
-- **Equations.** $R'/D=0$, and for $e=0$ also $H(1)=0$. These are $m$ polynomial equations for the $m$ coefficients of $Q$.
-- **Rule.** All $m$ roots of $Q$ are real, distinct and lie in $(0,1)$.
+```math
+F=D^2H+R
+```
+
+Then $D$ divides $R'$.
+
+**Equations.** These are $m$ polynomial equations for the $m$ coefficients of $Q$:
+
+```math
+\frac{R'}{D}=0,\qquad\text{and if } e=0 \text{ also}\quad H(1)=0
+```
+
+**Rule.** All $m$ roots of $Q$ are real, distinct and lie between 0 and 1:
+
+```math
+0\lt y_1\lt y_2\lt\cdots\lt y_m\lt 1
+```
 
 **Theorem.** Exactly one $Q$ satisfies the equations and the rule. For it, $R$ is a positive constant $L$, and
 
 ```math
-C_{k,n,j}=\frac{2^k\sqrt L}{\lvert Q(0)\rvert^{h/2}}.
+C_{k,n,j}=\frac{2^k\sqrt L}{\lvert Q(0)\rvert^{h/2}}
 ```
 
-Exactly one kernel attains the constant. It belongs to the polynomial $(1-t)^e(Q(t)/Q(0))^{h/2}$ with $t=(1-\cos\xi)/2$.
+Exactly one kernel $u$ attains the constant. Its Fourier transform is
+
+```math
+\widehat u(\xi)=(1-t)^e\left(\frac{Q(t)}{Q(0)}\right)^{h/2}\qquad\text{with}\quad t=\frac{1-\cos\xi}{2}
+```
 
 For the first class the equations reduce to $k-1$ equations in $k-1$ unknowns, however large $n$ is. The case $m=0$ is elementary and included in the Lean theorem.
 
