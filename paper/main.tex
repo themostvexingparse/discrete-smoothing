@@ -6,7 +6,14 @@
 \usepackage{microtype}
 \usepackage[hidelinks]{hyperref}
 \usepackage[nameinlink,noabbrev]{cleveref}
-\allowdisplaybreaks
+\allowdisplaybreaks[1]
+
+% Room for formulas within the text: wider lines, and always a gap between a tall formula and its neighbours.
+\linespread{1.12}
+\AtBeginDocument{\setlength{\lineskiplimit}{3pt}\setlength{\lineskip}{4pt}\setlength{\jot}{6pt}}
+\usepackage{enumitem}
+\setlist{itemsep=4pt, topsep=5pt}
+\setlist[enumerate]{label=\textup{(\arabic*)}}
 
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
