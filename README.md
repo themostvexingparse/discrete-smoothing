@@ -16,7 +16,10 @@ where $\nabla$ is the difference of neighbours:
 
 The smallest possible value, over all such kernels, is the sharp constant $C_{k,n,1}$. If the Fourier transform of $u$ also has to be non-negative, it is $C_{k,n,2}$. Kravitz and Steinerberger, Richardson, and Gaitán, Garzón and Madrid ([arXiv:2604.25074](https://arxiv.org/abs/2604.25074)) found these constants for some orders, and the last paper asks for the others.
 
-This repository contains an exact algebraic description of the constant and of the unique best kernel, **for every order $k\ge1$, every width $n\ge0$ and both classes**, with a complete proof in Lean 4.
+This repository contains two things:
+
+- **Explicit formulas** with elliptic functions for two further cases, order 4 in the first class and order 8 in the second, and the limit for order 4. They are close to the formulas of the last paper for orders 3 and 6, and they are proven by hand in [the paper](paper/main.pdf).
+- **One implicit description for every order $k\ge1$, every width $n\ge0$ and both classes**: polynomial equations and a rule that selects the right solution, with a complete proof in Lean 4. It is the classical principle of equal peaks in algebraic form. In general it doesn't give a closed formula, and the number of complex solutions of the equations grows with $n$.
 
 ## The result
 
