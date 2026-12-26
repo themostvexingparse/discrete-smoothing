@@ -145,6 +145,13 @@ W_\nu(X) = W(X) + \frac{W_1(X)}{4\nu^2} + O(\nu^{-4}), \qquad W_1(X) = \frac{X(X
 
   The terms of degree $k$ and $k - 1$ cancel, so $W_1$ has degree at most $k-2$, and $W_1(0) = k\thinspace w\thinspace W(0)/3$ as in Section 5. Numerically (`numerics/limit_correction.py`), for $k = 4$ this predicts the relative corrections $\nu^2(w_{\nu,i} - w_i)/w_i \to (4.5457, 1.9357, 0.5469)$ for $i = 0, 1, 2$; the finite problem gives $(4.54791, 1.93613, 0.54696)$ at $n = 80$, with differences of order $n^{-2}$.
 
+- The zeros and peaks move by an explicit polynomial. Let $x_j$ be the $j$-th positive zero of $g_k$ and $y_j$ the $j$-th zero of $P_n$ in $t$. Then
+
+```math
+(2n+k)\sqrt{y_j} = x_j + \frac{w_{k-2}\thinspace x_j - x_j^3}{6\thinspace(2n+k)^2} + O(n^{-4}) \qquad (j \text{ fixed}),
+```
+
+  and the same holds for the peaks (the points where the phase is an odd multiple of a right angle) with the peaks of $x^k|g_k|$ in place of the $x_j$. Indeed the zeros of $\Phi_\nu$ in $(0, N)$ are the points $z_j(\varepsilon)$ where $\Theta = j\pi$; they depend analytically on $\varepsilon$ because $\theta'(x_j) \ne 0$, and $z_j'(0) = -\dot\theta(x_j)/\theta'(x_j) = -\mathcal P(x_j)/x_j^{k-1} = (w_{k-2}x_j - x_j^3)/6$ by Section 5. Numerically, for $k = 3$ and the first six zeros, $\big((2n+k)\sqrt{y_j} - x_j\big)(2n+k)^2$ is $-23.7753, -112.452, -294.273, -600.068, -1060.70, -1706.99$ at $n = 80$, against the predicted $-23.7743, -112.458, -294.326, -600.278, -1061.29, -1708.35$; the differences shrink by a factor of about 4 from $n = 40$ to $n = 80$.
 - The second coefficient is computed in Section 8.
 - A consequence for the limit problem itself: by Theorem A (1) of 01, $E_1(k) \le (n + k/2)^kC_{k,n,1}$ for every $n$, so $\mathcal E(\varepsilon) \ge \mathcal E(0)$ for the infinitely many $\varepsilon = 1/(2n+k)^2$ accumulating at 0, hence $\mathcal E'(0) \ge 0$, that is $w_{k-2} \ge 0$: the roots of $W$ have a nonpositive sum. Numerically $w_{k-2} > 0$ for $2 \le k \le 11$ (from 2.4674 at $k = 2$ to 116.497 at $k = 11$ in steps that grow), and then $(n + k/2)^kC_{k,n,1}$ decreases to its limit for large $n$.
 - The class 2 limits at even widths follow from the doubling identity $C_{2k,2m,2} = C_{k,m,1}^2$: $(2m + k)^{2k}C_{2k,2m,2} = 4^k\thinspace \mathcal E_k(1/(2m+k)^2)^2$.
