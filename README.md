@@ -89,6 +89,7 @@ Some values, rounded to 12 places (`numerics/constants.py` computes them):
 | Statement | Status |
 |---|---|
 | The theorem above, all orders, widths and both classes | proven in Lean (`main_smoothing_theorem`) |
+| The same with the equations written out, without abbreviations | proven in Lean (`ruleset_class1`, `ruleset_class2_even`, `ruleset_class2_odd`, `without_unknown` in `DiscreteSmoothing/Ruleset.lean`) |
 | The constant is the infimum over the class | proven in Lean (`smoothingRatio_sInf_eq_optimalConstant`) |
 | The reduction to $k-1$ unknowns for the first class | proven in Lean (`class1_recurrence_theorem`) |
 | The definitions in Lean mean what the problem says, also for complex sequences | proven in Lean (`DiscreteSmoothing/Faithful.lean`) |
