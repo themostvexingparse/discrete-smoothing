@@ -133,5 +133,13 @@ The identity of Lemma 1 holds numerically for $(k, n) = (3, 2), (4, 3), (5, 4)$ 
 
 ## 7. Remarks
 
+- The whole first-order correction of the polynomial is explicit. Since $\mathcal P = (z^{k+2} - w_{k-2}z^k)/6$, we know $\dot\theta = \mathcal P/\sqrt{W(z^2)}$ exactly; differentiating and comparing with the formula for $\dot\theta'$ in Section 5 gives, with $X = z^2$ and $w = w_{k-2}$,
+
+```math
+W_\nu(X) = W(X) + \frac{W_1(X)}{4\nu^2} + O(\nu^{-4}), \qquad W_1(X) = \frac{X(X - w)W'(X) - \big((k-1)X - k\thinspace w\big)W(X)}{3} .
+```
+
+  The terms of degree $k$ and $k - 1$ cancel, so $W_1$ has degree at most $k-2$, and $W_1(0) = k\thinspace w\thinspace W(0)/3$ as in Section 5. Numerically (`numerics/limit_correction.py`), for $k = 4$ this predicts the relative corrections $\nu^2(w_{\nu,i} - w_i)/w_i \to (4.5457, 1.9357, 0.5469)$ for $i = 0, 1, 2$; the finite problem gives $(4.54791, 1.93613, 0.54696)$ at $n = 80$, with differences of order $n^{-2}$.
+
 - The class 2 limits at even widths follow from the doubling identity $C_{2k,2m,2} = C_{k,m,1}^2$: $(2m + k)^{2k}C_{2k,2m,2} = 4^k\thinspace \mathcal E_k(1/(2m+k)^2)^2$.
 - We did not find this expansion in the literature searched for 01 (Section 8 there).
