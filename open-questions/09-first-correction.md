@@ -24,7 +24,11 @@ In particular
 \Big(n+\frac k2\Big)^k C_{k,n,1} = E_1(k)\left(1 + \frac{k\thinspace w_{k-2}}{24\thinspace (n+k/2)^2} + O(n^{-4})\right),
 ```
 
-and $(n+k/2)^k C_{k,n,1}$ has a convergent expansion in powers of $(2n+k)^{-2}$ for large $n$.
+and $(n+k/2)^k C_{k,n,1}$ has a convergent expansion in powers of $(2n+k)^{-2}$ for large $n$. Section 8 computes the second coefficient by the same method: with $\varepsilon = (2n+k)^{-2}$, $c_1 = k\thinspace w_{k-2}/6$ and $w_{-1} = 0$,
+
+```math
+\Big(n+\frac k2\Big)^k C_{k,n,1} = E_1(k)\left(1 + c_1\varepsilon + \Big(\frac{c_1^2}{2} + \frac{k\thinspace(7w_{k-2}^2 + 2w_{k-3})}{180}\Big)\varepsilon^2 + O(\varepsilon^3)\right).
+```
 
 For $k = 1$ this is the exact identity $(n + 1/2)C_{1,n,1} = 1$. For $k = 2$, $w_0 = \pi^2/4$ and the correction is $\pi^2/(48(n+1)^2)$, the second term of Richardson's formula $4(n+1)\tan(\pi/(4(n+1))) = \pi + \pi^3/(48(n+1)^2) + \cdots$. For $k \ge 3$ the coefficient $w_{k-2}$ is computed by `numerics/limit_constants.py` (the last entry of the list it returns): $w_1 = 7.0274756$ for $k = 3$, $w_2 = 13.637156$ for $k = 4$, $w_3 = 22.279538$ for $k = 5$, $w_4 = 32.94579$ for $k = 6$.
 
@@ -141,13 +145,55 @@ W_\nu(X) = W(X) + \frac{W_1(X)}{4\nu^2} + O(\nu^{-4}), \qquad W_1(X) = \frac{X(X
 
   The terms of degree $k$ and $k - 1$ cancel, so $W_1$ has degree at most $k-2$, and $W_1(0) = k\thinspace w\thinspace W(0)/3$ as in Section 5. Numerically (`numerics/limit_correction.py`), for $k = 4$ this predicts the relative corrections $\nu^2(w_{\nu,i} - w_i)/w_i \to (4.5457, 1.9357, 0.5469)$ for $i = 0, 1, 2$; the finite problem gives $(4.54791, 1.93613, 0.54696)$ at $n = 80$, with differences of order $n^{-2}$.
 
-- The second coefficient. Write $(n+k/2)^kC_{k,n,1} = E_1(k)(1 + c_1\varepsilon + c_2\varepsilon^2 + O(\varepsilon^3))$ with $\varepsilon = (2n+k)^{-2}$ and $c_1 = k\thinspace w_{k-2}/6$. The method of Section 5 extends to second order, but $\mathcal P_2 = \ddot\theta\sqrt{W(z^2)}$ is no longer entire: it is meromorphic, with a simple pole at each root $\beta$ of $W(z^2)$ of residue $-\beta^{k-3}W_1(\beta^2)^2/(8W'(\beta^2)^2)$, it vanishes to order $k$ at 0, and its polynomial part has degree at most $k + 4$. Together with the formula for $\ddot\theta'$ this gives a linear system for $W_2 = w''(0)$; we only sketch this derivation and solve the system numerically (`numerics/second_order_correction.py`): $c_2 = 0.8117424253$ ($k = 2$; this is $\pi^4/120$, the next term of Richardson's formula), $12.9022315$ for $k = 3$, $76.5326790$ for $k = 4$ and $291.949471$ for $k = 5$. A direct least-squares fit of the finite constants for $30 \le n \le 160$ gives 0.8117486, 12.902227, 76.53268, 291.94948. The linear system can be solved for any monic $W$, not only the extremal one; doing so for random $W$ and fitting with rational coefficients gives, for $k = 2, 3, 4, 5$ exactly (to 13 digits or better),
-
-```math
-c_2 = \frac{c_1^2}{2} + \frac{k}{180}\big(7\thinspace w_{k-2}^2 + 2\thinspace w_{k-3}\big) \qquad (w_{-1} = 0).
-```
-
-  We state this as a conjecture for all $k$: it is obtained numerically from a derivation that we only sketched. It predicts $c_2 = 859.632546$ for $k = 6$ and $2130.591239$ for $k = 7$, where the direct fit of the finite constants gives 859.632578 and 2130.591401 (our numerical solution of the linear system itself becomes unreliable for $k \ge 6$ and was not used there). For $k = 2$ it gives $\pi^4/120$.
+- The second coefficient is computed in Section 8.
 - A consequence for the limit problem itself: by Theorem A (1) of 01, $E_1(k) \le (n + k/2)^kC_{k,n,1}$ for every $n$, so $\mathcal E(\varepsilon) \ge \mathcal E(0)$ for the infinitely many $\varepsilon = 1/(2n+k)^2$ accumulating at 0, hence $\mathcal E'(0) \ge 0$, that is $w_{k-2} \ge 0$: the roots of $W$ have a nonpositive sum. Numerically $w_{k-2} > 0$ for $2 \le k \le 11$ (from 2.4674 at $k = 2$ to 116.497 at $k = 11$ in steps that grow), and then $(n + k/2)^kC_{k,n,1}$ decreases to its limit for large $n$.
 - The class 2 limits at even widths follow from the doubling identity $C_{2k,2m,2} = C_{k,m,1}^2$: $(2m + k)^{2k}C_{2k,2m,2} = 4^k\thinspace \mathcal E_k(1/(2m+k)^2)^2$.
 - We did not find this expansion in the literature searched for 01 (Section 8 there). An additional search for asymptotic expansions of weighted Chebyshev problems found Christiansen and Rubin, *Chebyshev polynomials related to Jacobi weights* (arXiv 2409.02623), on Widom factors for Jacobi weights, building on Bernstein's papers of 1930 and 1931. They treat the norm of the monic weighted Chebyshev polynomial; our constants also involve its value at the zero of the weight, which is where the limit problem of 01 comes from. We did not read Bernstein's original papers, which may contain related results.
+
+## 8. The second coefficient
+
+**Proposition.** With $\varepsilon = (2n+k)^{-2}$, $w = w_{k-2}$, $w' = w_{k-3}$, where $w_{-1} = 0$,
+
+```math
+\Big(n+\frac k2\Big)^k C_{k,n,1} = E_1(k)\big(1 + c_1\varepsilon + c_2\varepsilon^2 + O(\varepsilon^3)\big), \qquad c_1 = \frac{k\thinspace w}{6}, \qquad c_2 = \frac{c_1^2}{2} + \frac{k}{180}\big(7w^2 + 2w'\big).
+```
+
+For $k = 2$ this gives $c_2 = \pi^4/120$, the next term of Richardson's formula.
+
+*Proof.* Let $\ddot\theta$ be the second derivative in $\varepsilon$ of the phase along $w(\varepsilon)$ at $\varepsilon = 0$, and $W_2 = w''(0)$. Differentiating the integrand twice,
+
+```math
+\ddot\theta'(z) = z^{k-1}\left(\frac34\frac{W_1^2}{W^{5/2}} - \frac12\frac{W_2}{W^{3/2}} - \frac{z^2}{2}\frac{W_1}{W^{3/2}} + \frac34\frac{z^4}{W^{1/2}}\right), \qquad W = W(z^2),\ W_j = W_j(z^2).
+```
+
+The function $\ddot\theta\sqrt{W(z^2)}$ is no longer regular at the roots: near a root $\alpha$, with $\rho = \sqrt{z - \alpha}$, the second derivative of $G_\varepsilon(\sqrt{z - \alpha(\varepsilon)})$ (notation of Lemma 3) contains the term $G'(\rho)\cdot(-\dot\alpha^2/(4\rho^3))$, so $\ddot\theta = -\frac{\varphi(\alpha)\dot\alpha^2}{2}\rho^{-3} + O(\rho^{-1})$, odd in the variable $\rho$, where $\sqrt{W(z^2)} = \rho\thinspace h(z)$ and $\varphi = z^{k-1}/h$; the constant term vanishes because $\frac{d^2}{d\varepsilon^2}\Theta(\alpha(\varepsilon)) = 0$. The same singularity is carried by $(\dot\theta^2/\theta')'$: by Section 5, $\dot\theta = \mathcal P/\sqrt{W(z^2)}$ with $\mathcal P = (z^{k+2} - wz^k)/6$, and $\theta' = z^{k-1}/\sqrt{W(z^2)}$, so
+
+```math
+\frac{\dot\theta^2}{\theta'} = \frac{f(z)}{\sqrt{W(z^2)}}, \qquad f(z) = \frac{\mathcal P(z)^2}{z^{k-1}} = \frac{z^{k+1}(z^2 - w)^2}{36},
+```
+
+and near $\alpha$ this is $g(z)\rho^{-1}$ with $g = f/h$, whose derivative has the $\rho^{-3}$ coefficient $-g(\alpha)/2$. Since $\mathcal P(\alpha) = -\dot\alpha\thinspace\alpha^{k-1}$ (the limit of $\dot\theta\sqrt{W}$ at $\alpha$, computed from the same local expansion), $g(\alpha)/2 = \varphi(\alpha)\dot\alpha^2/2$: the two $\rho^{-3}$ terms agree. Both functions change sign under the monodromy around each root (for $\ddot\theta$ because $\frac{d^2}{d\varepsilon^2}\Theta(\alpha(\varepsilon)) = 0$ again), as does $\sqrt{W(z^2)}$. Hence
+
+```math
+\tilde{\mathcal P}(z) = \Big(\ddot\theta - \big(\dot\theta^2/\theta'\big)'\Big)\sqrt{W(z^2)} = \ddot\theta\sqrt{W(z^2)} - f'(z) + f(z)\frac{zW'(z^2)}{W(z^2)}
+```
+
+is single-valued, and at each root its singular part is at most $\rho^{-1}\cdot\rho$, so it is regular: $\tilde{\mathcal P}$ is entire. At infinity it grows like a power, so it is a polynomial, and we can read its coefficients from the expansion at infinity. With $S = z^{k-1}W(z^2)^{-1/2} = 1 - \frac w2 z^{-2} + (\frac38w^2 - \frac12w')z^{-4} + \cdots$, $\sqrt{W(z^2)} = z^{k-1}(1 + \frac w2z^{-2} + (\frac12w' - \frac18w^2)z^{-4} + \cdots)$, and the leading coefficient $\frac23(w^2 - w')$ of $W_1$ (from the formula in Section 7), we get $\ddot\theta' = \frac34z^4 - \frac38wz^2 - \frac{5}{96}w^2 - \frac1{24}w' + O(z^{-2})$, an even Laurent series, so $\ddot\theta = \frac3{20}z^5 - \frac18wz^3 - (\frac{5}{96}w^2 + \frac1{24}w')z + c + O(z^{-1})$. Collecting the coefficient of $z^k$ (the constant $c$ and the $O(z^{-1})$ term only contribute to lower powers):
+
+```math
+[z^k]\big(\ddot\theta\sqrt{W(z^2)}\big)_\infty = -\frac{2}{15}w^2 + \frac{1}{30}w', \qquad [z^k]\Big(f\frac{zW'(z^2)}{W(z^2)}\Big)_\infty = \frac{(k+2)w^2 - 2w'}{36},
+```
+
+using $zW'(z^2)/W(z^2) = (k-1)z^{-1} - wz^{-3} + (w^2 - 2w')z^{-5} + \cdots$. At $z = 0$, $f\thinspace zW'/W = O(z^{k+2})$, and $f'$ is the same polynomial in both expansions. Comparing the coefficient of $z^k$ of the polynomial $\tilde{\mathcal P}$ at infinity and at 0 gives
+
+```math
+p_k := [z^k]\big(\ddot\theta\sqrt{W(z^2)}\big)_0 = -\frac{2}{15}w^2 + \frac{1}{30}w' + \frac{(k+2)w^2 - 2w'}{36} = \frac{(5k - 14)w^2 - 4w'}{180}.
+```
+
+On the other hand, near 0 only the first two terms of $\ddot\theta'$ contribute to order $z^{k-1}$, so $p_k = \frac1k\big(\frac34(W_1(0)/w_0)^2 - W_2(0)/(2w_0)\big)$ with $W_1(0)/w_0 = kw/3$. Finally $\mathcal E = k\sqrt{w_0(\varepsilon)}$ gives $\mathcal E''/\mathcal E = W_2(0)/(2w_0) - k^2w^2/36$ at 0, so
+
+```math
+c_2 = \frac{\mathcal E''(0)}{2\mathcal E(0)} = \frac{k^2w^2}{36} - \frac{k\thinspace p_k}{2} = \frac{k^2w^2}{72} + \frac{7k\thinspace w^2}{180} + \frac{k\thinspace w'}{90}. \qquad\square
+```
+
+*Test.* The proposition gives $c_2 = 0.8117424253 = \pi^4/120$, then $12.9022315$, $76.5326790$, $291.949471$, $859.632546$, $2130.591239$ for $k = 2, \dots, 7$. A least-squares fit of the finite constants for $30 \le n \le 160$ (independent of the proof) gives 0.8117486, 12.902227, 76.53268, 291.94948, 859.632578, 2130.591401. An earlier numerical route through the poles of $\ddot\theta\sqrt{W}$ (`numerics/second_order_correction.py`, reliable only for small orders, here up to 5) gives the same values to 10 digits; fitting it over random polynomials $W$ is how the formula was found.
