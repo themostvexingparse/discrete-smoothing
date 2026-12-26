@@ -19,7 +19,7 @@ A rational linear form in those coefficients which separates the solutions gives
 Y(Q)=4^k L/Q(0)^2 .
 ```
 
-It too factors over the invariant subsets below, counting any repetitions. For the extremal solution $Q_*$, $Y(Q_*)=C_{k,n,1}^2$. We show that $Y$ separates all solutions when $k=2$.
+It too factors over the invariant subsets below, counting any repetitions. For the extremal solution $Q_{\ast}$ we have $Y(Q_{\ast})=C_{k,n,1}^2$. We show that $Y$ separates all solutions when $k=2$.
 
 ## Reading the tree
 
@@ -68,7 +68,7 @@ Label the vertices of the path by $\cos(j\pi/G)$ for $0\le j\le G$. As an arm tr
 
 Following the marked arm from the leaf to the center gives $f(0)=\cos(\ell_1\pi/G)$. This is an interior vertex since $G$ is even and $\ell_1$ odd. The degree of $f$ there is $k/2$. Locally it is a power map of this degree in suitable coordinates, so consecutive arms alternate between the two outgoing directions. For odd $i$ the endpoint index is $\ell_1-\ell_i$, and for even $i$ it is $\ell_1+\ell_i$, in the unrestricted cosine parametrization. Thus $s$ counts exactly the white leaves with $f=1$. Algebraically these are the roots of $H$ at which $f=1$, so their number is invariant.
 
-Finally $\exp(\pi i\ell_1/G)$ has order $2G/d$ because $\ell_1$ is odd. Its unordered pair with its inverse is determined by $f(0)$ as the roots of $Z^2-2f(0)Z+1$. Conjugation preserves the order, proving invariance of $d$. The resulting real cyclotomic subfield has degree $\varphi(2G/d)/2$ since $2G/d\ge4$. This proves the divisibility statement. The remaining factor and bound assertions follow by taking products over invariant sets and using $Y(Q_*)\in K_{Q_*}$.
+Finally $\exp(\pi i\ell_1/G)$ has order $2G/d$ because $\ell_1$ is odd. Its unordered pair with its inverse is determined by $f(0)$ as the roots of $Z^2-2f(0)Z+1$. Conjugation preserves the order, proving invariance of $d$. The resulting real cyclotomic subfield has degree $\varphi(2G/d)/2$ since $2G/d\ge4$. This proves the divisibility statement. The remaining factor and bound assertions follow by taking products over invariant sets and using $Y(Q_{\ast})\in K_{Q_{\ast}}$.
 
 ## Complete answer for order two
 
