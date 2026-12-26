@@ -12,7 +12,7 @@ F=t^k(t-1)^{2e}Q^h,\quad
 F-L=D^2 H,\quad Y(Q)=4^k L/Q(0)^h .
 ```
 
-Here $Q$ is monic of degree $m$, $D$ is the reduced derivative from the paper, and $H(1)=0$ if $e=0$. For $m=0$ take the paper's $L_*$ and the same reduced derivative formula. In particular $D=k$ for $m=e=0$. The squared sharp constant equals $Y(Q_*)$ for the unique solution whose free zeros all lie in $(0,1)$.
+Here $Q$ is monic of degree $m$, $D$ is the reduced derivative from the paper, and $H(1)=0$ if $e=0$. For $m=0$ take the paper's $L_{\ast}$ and the same reduced derivative formula. In particular $D=k$ for $m=e=0$. The squared sharp constant equals $Y(Q_{\ast})$ for the unique solution whose free zeros all lie in $(0,1)$.
 
 The complex count in Proposition 5.1 of the paper gives a finite reduced set of $B=\binom{N-d-1}{m}$ solutions over $\overline{\mathbb Q}$. In particular $L\ne0$, the zeros of $Q$ are simple and away from 0 and 1, the $d$ zeros of $D$ are simple with $F=L$ there, and $H$ has simple zeros disjoint from those of $D$. The same facts for $m=0$ follow directly. For a rational linear form separating the solutions, each invariant subset contributes a rational factor of its characteristic polynomial of degree the size of the subset. For the product of $X-Y(Q)$ the same assertion holds with multiplicities. We do not assume that $Y$ separates the solutions.
 
@@ -68,7 +68,7 @@ In class 1 with $r=2$ the profile counts bivalent white vertices by their image 
 
 ## Class 2 at even order
 
-Let $k=2a$ and take $r=2$. Use the subset $U$ with all $d$ critical points over $+1$ if $e=0$, or all over one value if $e=1$. For $e=1$ this is the unordered profile $(m+1,0)$. The extremal solution lies in $U$. On the open interval where the peaks occur, $A=t^a(t-1)^eQ^2$ has the same sign at each peak and, for $e=0$, at the endpoint 1. Thus the orbit of $Q_*$ lies in $U$ and $Y(Q_*)$ belongs to its coefficient field. Inserting $b=a+2m+e$ in the theorem gives
+Let $k=2a$ and take $r=2$. Use the subset $U$ with all $d$ critical points over $+1$ if $e=0$, or all over one value if $e=1$. For $e=1$ this is the unordered profile $(m+1,0)$. The extremal solution lies in $U$. On the open interval where the peaks occur, $A=t^a(t-1)^eQ^2$ has the same sign at each peak and, for $e=0$, at the endpoint 1. Thus the orbit of $Q_{\ast}$ lies in $U$ and $Y(Q_{\ast})$ belongs to its coefficient field. Inserting $b=a+2m+e$ in the theorem gives
 
 ```math
 [\mathbb Q(C_{2a,n,2}^2):\mathbb Q]

@@ -108,6 +108,7 @@ The paper ends with open questions. The folder `open-questions/` has what has be
 |---|---|---|
 | [The limit for wide kernels](open-questions/01-limit.md) | $n^kC_{k,n,j}$ converges for every order and both classes. The limit is the sharp constant of an extremal problem for entire functions, with one unique solution. | a closed formula from order 5 on, and how fast it converges |
 | [Marked trees and rational factors](open-questions/03-marked-trees.md) | How the equations of the first class split into rational factors, with all factors and Galois groups for order 2. | whether these factors split further for higher orders |
+| [Factors from critical values](open-questions/04-critical-profiles.md) | A count of the solutions of both classes by their critical values. For even orders of the second class it shows that the algebraic degree of the squared constant is much smaller than the number of solutions suggests, and it gives the exact degree and Galois group for order 4. | the single factors inside these sets |
 
 ## State of this work
 
