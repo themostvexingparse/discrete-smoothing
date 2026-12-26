@@ -24,7 +24,7 @@ In particular
 \Big(n+\frac k2\Big)^k C_{k,n,1} = E_1(k)\left(1 + \frac{k\thinspace w_{k-2}}{24\thinspace (n+k/2)^2} + O(n^{-4})\right),
 ```
 
-and $(n+k/2)^k C_{k,n,1}$ has a convergent expansion in powers of $(2n+k)^{-2}$ for large $n$. Section 8 computes the second coefficient by the same method: with $\varepsilon = (2n+k)^{-2}$, $c_1 = k\thinspace w_{k-2}/6$ and $w_{-1} = 0$,
+and $(n+k/2)^k C_{k,n,1}$ has a convergent expansion in powers of $(2n+k)^{-2}$ for large $n$. Section 8 computes the second coefficient by the same method, and Section 9 the third (with a computer-algebra step): with $\varepsilon = (2n+k)^{-2}$, $c_1 = k\thinspace w_{k-2}/6$ and $w_{-1} = 0$,
 
 ```math
 \Big(n+\frac k2\Big)^k C_{k,n,1} = E_1(k)\left(1 + c_1\varepsilon + \Big(\frac{c_1^2}{2} + \frac{k\thinspace(7w_{k-2}^2 + 2w_{k-3})}{180}\Big)\varepsilon^2 + O(\varepsilon^3)\right).
