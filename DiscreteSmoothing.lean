@@ -5,3 +5,4 @@ import DiscreteSmoothing.Minimax
 import DiscreteSmoothing.Recipe
 import DiscreteSmoothing.Main
 import DiscreteSmoothing.Verify
+import DiscreteSmoothing.Faithful
