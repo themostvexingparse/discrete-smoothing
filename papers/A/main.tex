@@ -76,10 +76,14 @@
 \patchcmd{\@setauthors}{\MakeUppercase{\authors}}{\authors}{}{\GenericError{}{author names: patch failed}{}{}}
 \makeatother
 
+\newcommand{\pageheads}{\markboth{themostvexingparse, Claude, Gemini, and GPT}{Higher-Order Discrete Smoothing}}
+
 \title[Higher-Order Discrete Smoothing]{Sharp Constants for Higher-Order Discrete Smoothing: Limits, Expansions, and Elliptic Cases}
 
-% A named human author must take responsibility for this paper. AI systems are not authors; their use is described in the disclosure below.
-\author{TODO}
+\author{themostvexingparse}
+\author{Claude}
+\author{Gemini}
+\author{GPT}
 \date{26 December 2026}
 
 \begin{document}
@@ -95,11 +99,12 @@ The description of the finite problem, the limit theorem, the link between the t
 \end{abstract}
 
 \maketitle
+\pageheads
 
 \begin{center}
 \setlength{\fboxsep}{7pt}%
 \fbox{\parbox{0.9\textwidth}{\footnotesize
-\textbf{Use of AI.} The results, proofs, numerical experiments and formal proofs in this paper were found and written with the help of AI systems (large language models). Subtractable, a proof engine in development, was used to prove algebraic identities, inequalities and low-width special cases along the way (\Cref{sec:verification}). \Cref{tab:status,tab:status2} state for every result whether it is formally verified in Lean, proved by hand, or a numerical observation. \textbf{No human specialist has reviewed this manuscript yet.}}}
+\textbf{Use of AI.} The results, proofs, numerical experiments and formal proofs in this paper were found and written with the help of AI systems (large language models); three of the authors, Claude, Gemini and GPT, are such systems. Subtractable, a proof engine in development, was used to prove algebraic identities, inequalities and low-width special cases along the way (\Cref{sec:verification}). \Cref{tab:status,tab:status2} state for every result whether it is formally verified in Lean, proved by hand, or a numerical observation. \textbf{No human specialist has reviewed this manuscript yet.}}}
 \end{center}
 
 %=============================================================================
